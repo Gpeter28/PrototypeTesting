@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b87f57122708a94297cf972990bc7e2, type: 3}
+  m_Name: StarterProjectile
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.ProjectileDefinition
+  speed: 18
+  lifetime: 2
+  maxDistance: 36
+  pierce: 0
+  trajectory: {fileID: 11400000, guid: e0bea6eddb0fdae48a1e0152a7c5667b, type: 2}
+  sprite: {fileID: 7482667652216324306, guid: 3f6d2f88aee761049b1037d9ab8d9949, type: 3}
+  tint: {r: 0.25, g: 0.95, b: 0.86, a: 1}

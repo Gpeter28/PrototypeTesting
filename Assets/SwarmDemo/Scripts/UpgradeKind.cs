@@ -1,0 +1,15 @@
+namespace SwarmDemo
+{
+    public enum UpgradeKind
+    {
+        Multishot,
+        Pierce,
+        Split,
+        Power,
+        Haste,
+        Mobility,
+        Repair,
+        FollowUpCount,
+        FollowUpPower
+    }
+}

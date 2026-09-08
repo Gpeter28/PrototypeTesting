@@ -7,6 +7,9 @@ namespace SwarmDemo
         Upgrade,
         Paused,
         Won,
-        Lost
+        Lost,
+        EnteringTown,
+        Town,
+        LeavingTown
     }
 }

@@ -10,7 +10,8 @@ namespace SwarmDemo
         DemoGame game;
         ProjectilePool pool;
         HitResolver hits;
-        ProjectileView view;
+        [SerializeField] private ProjectileView view;
+        private bool viewInitialized;
         public ProjectileContext Context { get; private set; }
         public ProjectileState State { get; } = new ProjectileState();
         public bool IsSpawned { get; private set; }
@@ -21,13 +22,13 @@ namespace SwarmDemo
             this.game = game;
             this.pool = pool;
             this.hits = hits;
-            if (view)
+            if (viewInitialized)
             {
                 return;
             }
 
-            view = gameObject.AddComponent<ProjectileView>();
-            view.Initialize(game.square);
+            view.Initialize();
+            viewInitialized = true;
         }
 
         internal void Launch(SpawnRequest request)

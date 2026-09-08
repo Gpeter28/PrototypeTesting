@@ -34,7 +34,9 @@ namespace SwarmDemo
                 direction = hit.Direction;
             }
 
-            var child = new ProjectileContext(parent.Owner, parent.Team, parent.FollowUpDamage, parent.Speed, parent.Lifetime, parent.MaxDistance, 0, 0, parent.Generation + 1, new StraightTrajectory(), parent.Sprite, new Color(.55f, .7f, 1));
+            var child = new ProjectileContext(parent.Owner, parent.Team, parent.FollowUpDamage, parent.Speed,
+                parent.Lifetime, parent.MaxDistance, 0, 0, parent.Generation + 1,
+                new StraightTrajectory(), parent.Sprite, parent.FollowUpTint);
             for (int i = 0; i < parent.FollowUpCount; i++)
             {
                 spawner.Spawn(new SpawnRequest(hit.Position, direction, child, hit.TargetId));

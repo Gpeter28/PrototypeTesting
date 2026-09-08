@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
+  m_Name: GeneralCamp
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  kind: 14
+  displayName: "\u589E\u5EFA \xB7 \u5C06\u519B\u8425\u5730"
+  description: "\u589E\u5EFA\u5C06\u519B\u8425\u5730\uFF0C\u6D3E\u51FA 1 \u540D\u91CD\u7532\u5C06\u519B\uFF0C\u8FD1\u6218\u8303\u56F4\u4F24\u5BB3 {damage}\u3002\u5728\u573A\u4E0A\u9650 {cap}\uFF0C\u9635\u4EA1\u540E\u6309 {spawn} \u79D2\u95F4\u9694\u8865\u5145\u3002"
+  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  accent: {r: 0.94, g: 0.8, b: 0.39, a: 1}
+  maxRank: 1
+  repeatable: 0
+  prerequisite: {fileID: 0}
+  valuePerRank: 1
+  baseValue: 0
+  spreadPerRank: 0
+  projectileTint: {r: 0.55, g: 0.7, b: 1, a: 1}
+  splitDamageMultiplier: 0.5
+  splitSpread: 50
+  supportPrefab: {fileID: 8370206429382531443, guid: 1154b2e30085c064fa08f8ab0681e648, type: 3}
+  attackMode: 3
+  supportDamage: 30
+  attackInterval: 1.2
+  supportRange: 1.1
+  projectileSpeed: 25
+  supportProjectileSprite: {fileID: 7482667652216324306, guid: 3f6d2f88aee761049b1037d9ab8d9949, type: 3}
+  projectileSize: {x: 0.42, y: 0.085}
+  areaRadius: 1.6
+  chainTargets: 4
+  chainRange: 4
+  chainDamageMultiplier: 0.8
+  unitPrefab: {fileID: 6915565054864736243, guid: 1ff726c86709aea43b2cecc2bb99a853, type: 3}
+  unitsPerWave: 1
+  maxUnits: 1
+  spawnInterval: 14
+  unitHealth: 220
+  unitSpeed: 2.7

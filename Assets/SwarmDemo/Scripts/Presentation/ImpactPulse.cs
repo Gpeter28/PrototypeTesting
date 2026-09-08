@@ -4,15 +4,16 @@ namespace SwarmDemo
 {
     public sealed class ImpactPulse : MonoBehaviour
     {
-        SpriteRenderer visual;
+        [SerializeField] private SpriteRenderer visual;
         Color tint;
         float age;
         float size;
-        public void Initialize(SpriteRenderer renderer, Color color, float scale)
+        public void Initialize(Color color, float scale)
         {
-            visual = renderer;
             tint = color;
             size = scale;
+            age = 0;
+            visual.color = color;
         }
 
         void Update()

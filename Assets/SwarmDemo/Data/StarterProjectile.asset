@@ -17,5 +17,3 @@ MonoBehaviour:
   maxDistance: 36
   pierce: 0
   trajectory: {fileID: 11400000, guid: e0bea6eddb0fdae48a1e0152a7c5667b, type: 2}
-  sprite: {fileID: 7482667652216324306, guid: 3f6d2f88aee761049b1037d9ab8d9949, type: 3}
-  tint: {r: 0.25, g: 0.95, b: 0.86, a: 1}

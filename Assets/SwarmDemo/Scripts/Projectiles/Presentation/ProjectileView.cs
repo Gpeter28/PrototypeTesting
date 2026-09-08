@@ -4,22 +4,28 @@ namespace SwarmDemo
 {
     public sealed class ProjectileView : MonoBehaviour
     {
-        SpriteRenderer body;
-        SpriteRenderer tail;
+        [SerializeField] private SpriteRenderer body;
+        [SerializeField] private SpriteRenderer tail;
         Sprite fallback;
-        public void Initialize(Sprite defaultSprite)
+        private Color bodyTint;
+        private Color trailTint;
+        private Vector3 bodySize;
+        public void Initialize()
         {
-            fallback = defaultSprite;
-            body = DemoVisuals.Sprite("Bolt", transform, fallback, Vector2.zero, new Vector2(.38f, .12f), Color.white, 8);
-            tail = DemoVisuals.Sprite("Trail", transform, fallback, new Vector2(-.3f, 0), new Vector2(.6f, .055f), Color.white, 7);
+            fallback = body.sprite;
+            bodyTint = body.color;
+            trailTint = tail.color;
+            bodySize = body.transform.localScale;
         }
 
         public void OnSpawn(ProjectileContext context)
         {
             body.enabled = tail.enabled = true;
             body.sprite = context.Sprite ? context.Sprite : fallback;
-            body.color = context.Tint;
-            tail.color = new Color(context.Tint.r, context.Tint.g, context.Tint.b, .25f);
+            body.color = context.HasTintOverride ? context.Tint : bodyTint;
+            body.transform.localScale = context.Size.HasValue ? (Vector3)context.Size.Value : bodySize;
+            tail.color = context.HasTintOverride
+                ? new Color(context.Tint.r, context.Tint.g, context.Tint.b, trailTint.a) : trailTint;
         }
 
         public void OnPositionChanged(Vector2 direction)

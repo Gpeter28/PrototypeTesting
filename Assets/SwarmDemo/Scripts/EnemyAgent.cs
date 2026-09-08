@@ -5,16 +5,16 @@ namespace SwarmDemo
     public sealed class EnemyAgent : MonoBehaviour
     {
         DemoGame game;
-        SpriteRenderer body;
+        [SerializeField] private SpriteRenderer body;
         Color color;
         float health;
         float speed;
         float flash;
         int reward;
+        private float allyAttackCooldown;
         public int SpawnId { get; private set; }
         public float Radius { get; private set; }
         public bool Alive { get; private set; }
-
         public CombatTeam Team
         {
             get
@@ -41,12 +41,8 @@ namespace SwarmDemo
             speed = kind == 2 ? 1.25f : kind == 1 ? 3.3f : 1.8f;
             speed += Mathf.Min(.9f, game.Elapsed / 180);
             reward = kind == 2 ? 5 : 2;
-            color = kind == 2 ? new Color(.78f, .38f, .96f) : kind == 1 ? new Color(1, .72f, .3f) : DemoVisuals.Orange;
-            DemoVisuals.Sprite("Shadow", transform, game.disc, new Vector2(.1f, -.13f), Vector2.one * Radius * 2.2f, new Color(0, 0, 0, .45f), 1);
-            body = DemoVisuals.Sprite("Body", transform, kind == 1 ? game.diamond : game.disc, Vector2.zero, Vector2.one * Radius * 2, color, 3);
-            DemoVisuals.Sprite("Eye", transform, game.square, new Vector2(0, .06f), new Vector2(Radius, .1f), new Color(.16f, .06f, .1f), 4);
+            color = body.color;
         }
-
         void Update()
         {
             if (!Alive || !game.Running)
@@ -55,6 +51,12 @@ namespace SwarmDemo
             }
 
             Vector2 direction = game.Player.Position - Position;
+            AllyAgent ally = game.supportDirector ? game.supportDirector.FindClosestAlly(Position, direction.magnitude) : null;
+            if (ally)
+            {
+                direction = ally.Position - Position;
+            }
+            allyAttackCooldown -= Time.deltaTime;
             // Lightweight separation prevents a whole wave collapsing into a single point.
             Vector2 separation = Vector2.zero;
             foreach (var other in game.Enemies)
@@ -71,11 +73,25 @@ namespace SwarmDemo
                     separation += delta.normalized * .7f;
                 }
             }
-
             transform.position += (Vector3)(Vector2.ClampMagnitude(direction.normalized + separation, 1.3f) * speed * Time.deltaTime);
+            if (game.battlefield)
+            {
+                transform.position = game.battlefield.ClampEnemy(transform.position, Radius);
+            }
             if (direction.sqrMagnitude < (Radius + .35f) * (Radius + .35f))
             {
-                game.Player.Damage(10);
+                if (ally)
+                {
+                    if (allyAttackCooldown <= 0)
+                    {
+                        ally.TakeDamage(10);
+                        allyAttackCooldown = .9f;
+                    }
+                }
+                else
+                {
+                    game.Player.Damage(10);
+                }
             }
 
             flash -= Time.deltaTime;

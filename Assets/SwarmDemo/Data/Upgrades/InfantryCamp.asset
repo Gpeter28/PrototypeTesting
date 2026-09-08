@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
+  m_Name: InfantryCamp
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  kind: 12
+  displayName: "\u589E\u5EFA \xB7 \u6B65\u5175\u8425\u5730"
+  description: "\u589E\u5EFA\u6B65\u5175\u8425\u5730\uFF0C\u6BCF {spawn} \u79D2\u6D3E\u51FA {wave} \u540D\u53CB\u519B\uFF0C\u6BCF\u8425\u5728\u573A\u4E0A\u9650 {cap}\u3002\u5355\u6B21\u4F24\u5BB3 {damage}\uFF0C\u9635\u4EA1\u540E\u8865\u5145\u3002"
+  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  accent: {r: 0.27, g: 0.61, b: 0.63, a: 1}
+  maxRank: 2
+  repeatable: 0
+  prerequisite: {fileID: 0}
+  valuePerRank: 1
+  baseValue: 0
+  spreadPerRank: 0
+  projectileTint: {r: 0.55, g: 0.7, b: 1, a: 1}
+  splitDamageMultiplier: 0.5
+  splitSpread: 50
+  supportPrefab: {fileID: 2497918164854186116, guid: 4a6a5ba55b1a2ca41b07265dc8438a08, type: 3}
+  attackMode: 3
+  supportDamage: 10
+  attackInterval: 0.8
+  supportRange: 0.85
+  projectileSpeed: 25
+  supportProjectileSprite: {fileID: 7482667652216324306, guid: 3f6d2f88aee761049b1037d9ab8d9949, type: 3}
+  projectileSize: {x: 0.42, y: 0.085}
+  areaRadius: 0
+  chainTargets: 4
+  chainRange: 4
+  chainDamageMultiplier: 0.8
+  unitPrefab: {fileID: 1670968564411408940, guid: 978198d0b95ae414dada12007d4dae8d, type: 3}
+  unitsPerWave: 3
+  maxUnits: 6
+  spawnInterval: 8
+  unitHealth: 45
+  unitSpeed: 3.2

@@ -11,7 +11,6 @@ namespace SwarmDemo
         {
             game = owner;
             value = amount;
-            DemoVisuals.Sprite("XP", transform, game.diamond, Vector2.zero, Vector2.one * .22f, DemoVisuals.Cyan, 2);
         }
 
         void Update()

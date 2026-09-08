@@ -10,6 +10,12 @@ namespace SwarmDemo
         Mobility,
         Repair,
         FollowUpCount,
-        FollowUpPower
+        FollowUpPower,
+        ArrowTower,
+        CannonTower,
+        LightningTower,
+        InfantryCamp,
+        ArcherCamp,
+        GeneralCamp
     }
 }

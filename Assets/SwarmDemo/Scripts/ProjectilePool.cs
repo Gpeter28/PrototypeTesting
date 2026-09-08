@@ -9,6 +9,7 @@ namespace SwarmDemo
         readonly Stack<Projectile> available = new Stack<Projectile>();
         readonly HashSet<Projectile> leased = new HashSet<Projectile>();
         readonly Transform root;
+        readonly Projectile prefab;
         public int ActiveCount
         {
             get
@@ -19,9 +20,10 @@ namespace SwarmDemo
 
         public int TotalSpawned { get; private set; }
 
-        public ProjectilePool(Transform parent)
+        public ProjectilePool(Transform parent, Projectile prefab)
         {
             root = parent;
+            this.prefab = prefab;
         }
 
         internal Projectile Rent()
@@ -38,10 +40,8 @@ namespace SwarmDemo
             }
             else
             {
-                var go = new GameObject("Projectile");
-                go.SetActive(false);
-                go.transform.SetParent(root);
-                projectile = go.AddComponent<Projectile>();
+                projectile = Object.Instantiate(prefab, root);
+                projectile.gameObject.SetActive(false);
             }
 
             leased.Add(projectile);

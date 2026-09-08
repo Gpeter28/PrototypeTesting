@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
+  m_Name: Power
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  kind: 3
+  displayName: "\u9AD8\u80FD\u5F39\u836F"
+  description: "\u589E\u52A0 {percent}% \u57FA\u7840\u4F24\u5BB3\uFF0C\u4E5F\u4F1A\u589E\u5F3A\u5206\u88C2\u7BAD\u3002"
+  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  accent: {r: 0.84, g: 0.68, b: 0.35, a: 1}
+  maxRank: 8
+  repeatable: 0
+  prerequisite: {fileID: 0}
+  valuePerRank: 0.25
+  baseValue: 0
+  spreadPerRank: 0
+  projectileTint: {r: 0.55, g: 0.7, b: 1, a: 1}
+  splitDamageMultiplier: 0.5
+  splitSpread: 50

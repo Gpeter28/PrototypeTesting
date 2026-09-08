@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace SwarmDemo
 {
@@ -6,6 +7,7 @@ namespace SwarmDemo
     public sealed class WeaponState
     {
         readonly ProjectileDefinition projectile;
+        readonly Dictionary<UpgradeKind, UpgradeDefinition> definitions = new Dictionary<UpgradeKind, UpgradeDefinition>();
         public float Damage;
         public float Interval;
         public float Range;
@@ -22,7 +24,8 @@ namespace SwarmDemo
         {
             get
             {
-                return 7f * (1 + FollowUpPower * .5f);
+                var definition = Definition(UpgradeKind.FollowUpPower);
+                return definition.baseValue + FollowUpPower * definition.valuePerRank;
             }
         }
 
@@ -30,7 +33,7 @@ namespace SwarmDemo
         {
             get
             {
-                return 1 + Multishot * 2;
+                return 1 + Mathf.RoundToInt(Multishot * Definition(UpgradeKind.Multishot).valuePerRank);
             }
         }
 
@@ -38,21 +41,67 @@ namespace SwarmDemo
         {
             get
             {
-                return Multishot * 18;
+                return Multishot * Definition(UpgradeKind.Multishot).spreadPerRank;
             }
         }
 
-        public WeaponState(WeaponDefinition definition)
+        public int PierceCount
+        {
+            get
+            {
+                return Mathf.RoundToInt(Pierce * Definition(UpgradeKind.Pierce).valuePerRank);
+            }
+        }
+
+        public int SplitCount
+        {
+            get
+            {
+                var definition = Definition(UpgradeKind.Split);
+                return Split == 0 ? 0 : Mathf.RoundToInt(definition.baseValue + Split * definition.valuePerRank);
+            }
+        }
+
+        public int FollowUpShots
+        {
+            get
+            {
+                return Mathf.RoundToInt(FollowUpCount * Definition(UpgradeKind.FollowUpCount).valuePerRank);
+            }
+        }
+
+        public float MovementBonus
+        {
+            get
+            {
+                return Mobility * Definition(UpgradeKind.Mobility).valuePerRank;
+            }
+        }
+
+        public UpgradeDefinition Definition(UpgradeKind kind)
+        {
+            return definitions[kind];
+        }
+
+        public WeaponState(WeaponDefinition definition, UpgradeDefinition[] upgrades)
         {
             Damage = definition.damage;
             Interval = definition.fireInterval;
             Range = definition.range;
             projectile = definition.projectile;
+            foreach (var upgrade in upgrades)
+            {
+                definitions.Add(upgrade.kind, upgrade);
+            }
         }
 
         public ProjectileContext Snapshot(Transform owner = null, CombatTeam team = CombatTeam.Player)
         {
-            return new ProjectileContext(owner, team, Damage, projectile.speed, projectile.lifetime, projectile.maxDistance, projectile.pierce + Pierce, Split == 0 ? 0 : Split + 1, 0, projectile.trajectory.CreateTrajectory(), projectile.sprite, projectile.tint, FollowUpCount, FollowUpDamage);
+            var split = Definition(UpgradeKind.Split);
+            return new ProjectileContext(owner, team, Damage, projectile.speed, projectile.lifetime, projectile.maxDistance,
+                projectile.pierce + PierceCount, SplitCount, 0, projectile.trajectory.CreateTrajectory(),
+                null, null, FollowUpShots, FollowUpDamage, split.splitDamageMultiplier, split.splitSpread,
+                split.projectileTint, Definition(UpgradeKind.FollowUpCount).projectileTint);
         }
     }
 }

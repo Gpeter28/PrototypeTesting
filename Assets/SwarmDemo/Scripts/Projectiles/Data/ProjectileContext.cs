@@ -19,8 +19,19 @@ namespace SwarmDemo
         public IProjectileTrajectory Trajectory { get; }
         public Sprite Sprite { get; }
         public Color Tint { get; }
+        public bool HasTintOverride { get; }
+        public float SplitDamageMultiplier { get; }
+        public float SplitSpread { get; }
+        public Color SplitTint { get; }
+        public Color FollowUpTint { get; }
+        public float BlastRadius { get; }
+        public Vector2? Size { get; }
 
-        public ProjectileContext(Transform owner, CombatTeam team, float damage, float speed, float lifetime, float maxDistance, int pierce, int splitCount, int generation, IProjectileTrajectory trajectory, Sprite sprite = null, Color? tint = null, int followUpCount = 0, float followUpDamage = 0)
+        public ProjectileContext(Transform owner, CombatTeam team, float damage, float speed, float lifetime, float maxDistance,
+            int pierce, int splitCount, int generation, IProjectileTrajectory trajectory, Sprite sprite = null,
+            Color? tint = null, int followUpCount = 0, float followUpDamage = 0,
+            float splitDamageMultiplier = .5f, float splitSpread = 50, Color? splitTint = null, Color? followUpTint = null,
+            float blastRadius = 0, Vector2? size = null)
         {
             Owner = owner;
             Team = team;
@@ -36,6 +47,13 @@ namespace SwarmDemo
             FollowUpDamage = Mathf.Max(0, followUpDamage);
             Sprite = sprite;
             Tint = tint ?? DemoVisuals.Cyan;
+            HasTintOverride = tint.HasValue;
+            SplitDamageMultiplier = splitDamageMultiplier;
+            SplitSpread = splitSpread;
+            SplitTint = splitTint ?? new Color(1, .83f, .38f);
+            FollowUpTint = followUpTint ?? new Color(.55f, .7f, 1);
+            BlastRadius = Mathf.Max(0, blastRadius);
+            Size = size;
         }
     }
 }

@@ -8,14 +8,22 @@ namespace SwarmDemo
     public sealed class DemoGame : MonoBehaviour
     {
         public WeaponDefinition weaponDefinition;
-        public Sprite square;
-        public Sprite disc;
-        public Sprite ring;
-        public Sprite diamond;
         public Camera arenaCamera;
         public float runDuration = 180;
+        public PlayerController playerPrefab;
+        public EnemyAgent[] enemyPrefabs;
+        public Projectile projectilePrefab;
+        public ExperienceOrb experiencePrefab;
+        public ImpactPulse impactPrefab;
+        public DemoHud hud;
+        public Transform actorRoot;
+        public Transform projectileRoot;
+        public UpgradeDefinition[] upgrades;
+        public BattlefieldLayout battlefield;
+        public TownVisitController townVisit;
+        public SupportDirector supportDirector;
         public readonly List<EnemyAgent> Enemies = new List<EnemyAgent>();
-        public readonly List<UpgradeKind> Choices = new List<UpgradeKind>();
+        public readonly List<UpgradeDefinition> Choices = new List<UpgradeDefinition>();
         public WeaponState Weapon { get; private set; }
         public PlayerController Player { get; private set; }
         public ProjectilePool Projectiles { get; private set; }
@@ -34,6 +42,8 @@ namespace SwarmDemo
         public int Kills { get; private set; }
         public int Level { get; private set; } = 1;
         public int Experience { get; private set; }
+        public int ChoiceRevision { get; private set; }
+        public bool SupportSelection { get; private set; }
 
         public int NextLevel
         {
@@ -53,20 +63,27 @@ namespace SwarmDemo
         void Awake()
         {
             Time.timeScale = 1;
-            Weapon = new WeaponState(weaponDefinition);
-            actors = new GameObject("Runtime actors").transform;
-            actors.SetParent(transform);
-            var projectileRoot = new GameObject("Projectile pool").transform;
-            projectileRoot.SetParent(transform);
-            Projectiles = new ProjectilePool(projectileRoot);
+            Weapon = new WeaponState(weaponDefinition, upgrades);
+            actors = actorRoot;
+            Projectiles = new ProjectilePool(projectileRoot, projectilePrefab);
             ProjectileSpawner = new ProjectileSpawner(this, Projectiles);
-            var pilot = new GameObject("Player");
-            pilot.transform.SetParent(actors);
-            Player = pilot.AddComponent<PlayerController>();
+            Player = Instantiate(playerPrefab, actors);
             Player.Initialize(this);
-            audioSource = gameObject.AddComponent<AudioSource>();
+            if (battlefield)
+            {
+                Player.transform.position = battlefield.playerStart.position;
+            }
+            if (townVisit)
+            {
+                townVisit.Initialize(this);
+            }
+            audioSource = GetComponent<AudioSource>();
             audioSource.playOnAwake = false;
-            gameObject.AddComponent<DemoHud>().Initialize(this);
+            if (supportDirector)
+            {
+                supportDirector.Initialize(this);
+            }
+            hud.Initialize(this);
         }
 
         void Update()
@@ -89,7 +106,26 @@ namespace SwarmDemo
                 }
                 else if (keyboard.escapeKey.wasPressedThisFrame)
                 {
-                    TogglePause();
+                    if (Phase == RunPhase.Town)
+                    {
+                        ReturnToBattle();
+                    }
+                    else
+                    {
+                        TogglePause();
+                    }
+                }
+
+                if (keyboard.tKey.wasPressedThisFrame)
+                {
+                    if (Phase == RunPhase.Town)
+                    {
+                        ReturnToBattle();
+                    }
+                    else if (Running)
+                    {
+                        EnterTown();
+                    }
                 }
 
                 if (Phase == RunPhase.Upgrade)
@@ -111,6 +147,10 @@ namespace SwarmDemo
                 if (Running && keyboard.f1Key.wasPressedThisFrame)
                 {
                     GrantDemoCombo();
+                }
+                if (Running && keyboard.f2Key.wasPressedThisFrame)
+                {
+                    OfferSupportCards();
                 }
             }
 
@@ -140,7 +180,7 @@ namespace SwarmDemo
 
         void LateUpdate()
         {
-            if (!Player || !arenaCamera)
+            if (!Player || !arenaCamera || townVisit)
             {
                 return;
             }
@@ -177,6 +217,40 @@ namespace SwarmDemo
             }
         }
 
+        public void EnterTown()
+        {
+            if (!Running || !townVisit)
+            {
+                return;
+            }
+            Phase = RunPhase.EnteringTown;
+            Time.timeScale = 0;
+            townVisit.MoveToTown();
+        }
+
+        public void ReturnToBattle()
+        {
+            if (Phase != RunPhase.Town || !townVisit)
+            {
+                return;
+            }
+            Phase = RunPhase.LeavingTown;
+            townVisit.MoveToBattle();
+        }
+
+        public void CompleteTownTravel()
+        {
+            if (Phase == RunPhase.EnteringTown)
+            {
+                Phase = RunPhase.Town;
+            }
+            else if (Phase == RunPhase.LeavingTown)
+            {
+                Phase = RunPhase.Playing;
+                Time.timeScale = 1;
+            }
+        }
+
         public void End(bool won)
         {
             Phase = won ? RunPhase.Won : RunPhase.Lost;
@@ -191,14 +265,15 @@ namespace SwarmDemo
 
         public EnemyAgent SpawnEnemy(Vector2? at = null, int forceKind = -1)
         {
-            Vector2 p = at ?? Player.Position + Random.insideUnitCircle.normalized * Random.Range(12f, 17f);
-            p.x = Mathf.Clamp(p.x, -29, 29);
-            p.y = Mathf.Clamp(p.y, -29, 29);
-            var go = new GameObject("Enemy " + nextEnemyId);
-            go.transform.SetParent(actors);
-            go.transform.position = p;
+            Vector2 p = at ?? (battlefield ? battlefield.SpawnPosition() : Player.Position + Random.insideUnitCircle.normalized * Random.Range(12f, 17f));
+            if (!battlefield)
+            {
+                p.x = Mathf.Clamp(p.x, -29, 29);
+                p.y = Mathf.Clamp(p.y, -29, 29);
+            }
             int kind = forceKind >= 0 ? forceKind : Elapsed > 45 && Random.value < .18f ? 2 : Elapsed > 20 && Random.value < .3f ? 1 : 0;
-            var enemy = go.AddComponent<EnemyAgent>();
+            var enemy = Instantiate(enemyPrefabs[kind], p, Quaternion.identity, actors);
+            enemy.name = "Enemy " + nextEnemyId;
             enemy.Initialize(this, nextEnemyId++, kind, 1 + Elapsed / 240);
             Enemies.Add(enemy);
             return enemy;
@@ -230,10 +305,8 @@ namespace SwarmDemo
         {
             Kills++;
             Enemies.Remove(enemy);
-            var orb = new GameObject("Experience");
-            orb.transform.SetParent(actors);
-            orb.transform.position = enemy.Position;
-            orb.AddComponent<ExperienceOrb>().Initialize(this, experience);
+            var orb = Instantiate(experiencePrefab, enemy.Position, Quaternion.identity, actors);
+            orb.Initialize(this, experience);
         }
 
         public void GainExperience(int amount)
@@ -249,18 +322,36 @@ namespace SwarmDemo
         {
             Experience -= NextLevel;
             Level++;
+            ShowUpgradeChoices(false);
+        }
+
+        public void OfferSupportCards()
+        {
+            if (Running && supportDirector)
+            {
+                ShowUpgradeChoices(true);
+            }
+        }
+
+        private void ShowUpgradeChoices(bool supportOnly)
+        {
+            var candidates = new List<UpgradeDefinition>();
+            foreach (var definition in upgrades)
+            {
+                if (CanOffer(definition.kind) && (!supportOnly || definition.supportPrefab))
+                {
+                    candidates.Add(definition);
+                }
+            }
+            if (candidates.Count == 0)
+            {
+                return;
+            }
             Phase = RunPhase.Upgrade;
             Time.timeScale = 0;
             Choices.Clear();
-            var candidates = new List<UpgradeKind>();
-            foreach (UpgradeKind kind in System.Enum.GetValues(typeof(UpgradeKind)))
-            {
-                if (CanOffer(kind))
-                {
-                    candidates.Add(kind);
-                }
-            }
-
+            SupportSelection = supportOnly;
+            ChoiceRevision++;
             while (Choices.Count < 3 && candidates.Count > 0)
             {
                 int index = Random.Range(0, candidates.Count);
@@ -273,6 +364,10 @@ namespace SwarmDemo
 
         public int Rank(UpgradeKind kind)
         {
+            if (supportDirector && Weapon.Definition(kind).supportPrefab)
+            {
+                return supportDirector.Rank(kind);
+            }
             switch (kind)
             {
                 case UpgradeKind.Multishot:
@@ -298,12 +393,16 @@ namespace SwarmDemo
 
         public int MaxRank(UpgradeKind kind)
         {
-            return kind == UpgradeKind.Repair ? int.MaxValue : kind == UpgradeKind.Power || kind == UpgradeKind.FollowUpPower ? 8 : kind == UpgradeKind.FollowUpCount ? 5 : 3;
+            var definition = Weapon.Definition(kind);
+            return definition.repeatable ? int.MaxValue : definition.maxRank;
         }
 
         public bool CanOffer(UpgradeKind kind)
         {
-            return Rank(kind) < MaxRank(kind) && (kind != UpgradeKind.FollowUpPower || Weapon.FollowUpCount > 0);
+            var definition = Weapon.Definition(kind);
+            return Rank(kind) < MaxRank(kind)
+                && (!definition.supportPrefab || (supportDirector && supportDirector.CanBuild(definition)))
+                && (!definition.prerequisite || Rank(definition.prerequisite.kind) > 0);
         }
 
         public void Choose(int index)
@@ -313,7 +412,7 @@ namespace SwarmDemo
                 return;
             }
 
-            Apply(Choices[index]);
+            Apply(Choices[index].kind);
             Choices.Clear();
             Phase = RunPhase.Playing;
             Time.timeScale = 1;
@@ -325,8 +424,15 @@ namespace SwarmDemo
 
         public void Apply(UpgradeKind kind)
         {
-            if (Rank(kind) >= MaxRank(kind))
+            if (!CanOffer(kind))
             {
+                return;
+            }
+            var definition = Weapon.Definition(kind);
+
+            if (definition.supportPrefab)
+            {
+                supportDirector.Build(definition);
                 return;
             }
 
@@ -343,11 +449,11 @@ namespace SwarmDemo
                     break;
                 case UpgradeKind.Power:
                     Weapon.Power++;
-                    Weapon.Damage = weaponDefinition.damage * (1 + Weapon.Power * .25f);
+                    Weapon.Damage = weaponDefinition.damage * (1 + Weapon.Power * definition.valuePerRank);
                     break;
                 case UpgradeKind.Haste:
                     Weapon.Haste++;
-                    Weapon.Interval = weaponDefinition.fireInterval / (1 + Weapon.Haste * .2f);
+                    Weapon.Interval = weaponDefinition.fireInterval / (1 + Weapon.Haste * definition.valuePerRank);
                     break;
                 case UpgradeKind.Mobility:
                     Weapon.Mobility++;
@@ -359,7 +465,7 @@ namespace SwarmDemo
                     Weapon.FollowUpPower++;
                     break;
                 case UpgradeKind.Repair:
-                    Player.Heal(30);
+                    Player.Heal(Mathf.RoundToInt(definition.valuePerRank));
                     break;
             }
 
@@ -384,8 +490,8 @@ namespace SwarmDemo
 
         public void Pulse(Vector2 position, Color color, float scale)
         {
-            var renderer = DemoVisuals.Sprite("Impact", actors, ring, position, Vector2.one, color, 9);
-            renderer.gameObject.AddComponent<ImpactPulse>().Initialize(renderer, color, scale);
+            var pulse = Instantiate(impactPrefab, position, Quaternion.identity, actors);
+            pulse.Initialize(color, scale);
         }
 
         public void Sound(int frequency, float duration, float volume)

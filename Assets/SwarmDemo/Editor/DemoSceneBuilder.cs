@@ -18,6 +18,7 @@ namespace SwarmDemo.Editor
                 if (EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                 {
                     EditorSceneManager.OpenScene(scenePath);
+                    DemoPrefabMigration.Migrate();
                 }
 
                 return;
@@ -47,16 +48,13 @@ namespace SwarmDemo.Editor
             camera.backgroundColor = new Color(.018f, .035f, .05f);
             cameraObject.AddComponent<AudioListener>();
             var arena = new GameObject("Arena · 60 x 60");
-            DemoVisuals.Arena(arena.transform, square, ring);
+            DemoArtBuilder.Arena(arena.transform, square, ring);
             var root = new GameObject("Fission Demo");
             var game = root.AddComponent<DemoGame>();
             game.weaponDefinition = weapon;
-            game.square = square;
-            game.disc = disc;
-            game.ring = ring;
-            game.diamond = diamond;
             game.arenaCamera = camera;
             EditorSceneManager.SaveScene(scene, scenePath);
+            DemoPrefabMigration.Migrate();
             AssetDatabase.SaveAssets();
             // Put the demo first while retaining the existing build scene entries.
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>

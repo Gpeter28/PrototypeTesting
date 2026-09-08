@@ -15,7 +15,5 @@ namespace SwarmDemo
         [Min(0)]
         public int pierce;
         public TrajectoryTemplate trajectory;
-        public Sprite sprite;
-        public Color tint = new Color(.25f, .95f, .86f);
     }
 }

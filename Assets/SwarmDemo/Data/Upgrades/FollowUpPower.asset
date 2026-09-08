@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
+  m_Name: FollowUpPower
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  kind: 8
+  displayName: "\u8FFD\u51FB\u589E\u4F24"
+  description: "\u6BCF\u9897\u8FFD\u51FB\u7BAD\u4F24\u5BB3 +{value}\uFF0C\u57FA\u7840\u4F24\u5BB3 {base}\u3002\u6570\u91CF\u548C\u4E3B\u5F39\u4F24\u5BB3\u4E0D\u53D8\u3002"
+  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  accent: {r: 0.84, g: 0.68, b: 0.35, a: 1}
+  maxRank: 8
+  repeatable: 0
+  prerequisite: {fileID: 11400000, guid: 79d93f8db65422546a003d4a6bfa07ea, type: 2}
+  valuePerRank: 3.5
+  baseValue: 7
+  spreadPerRank: 0
+  projectileTint: {r: 0.55, g: 0.7, b: 1, a: 1}
+  splitDamageMultiplier: 0.5
+  splitSpread: 50

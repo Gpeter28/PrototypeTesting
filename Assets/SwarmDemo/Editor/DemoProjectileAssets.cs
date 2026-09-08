@@ -21,7 +21,6 @@ namespace SwarmDemo.Editor
             {
                 var projectile = LoadOrCreate<ProjectileDefinition>(folder + "StarterProjectile.asset");
                 projectile.trajectory = straight;
-                projectile.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/SwarmDemo/Art/Square.png");
                 // 原始 Demo 参数已核对：18 单位/秒、2 秒，飞行距离上限相同。
                 projectile.speed = 18;
                 projectile.lifetime = 2;

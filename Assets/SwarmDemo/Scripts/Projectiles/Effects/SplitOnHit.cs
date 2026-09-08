@@ -20,10 +20,12 @@ namespace SwarmDemo
             }
 
             state.SplitTriggered = true;
-            var child = new ProjectileContext(parent.Owner, parent.Team, parent.Damage * .5f, parent.Speed, parent.Lifetime, parent.MaxDistance, 0, 0, parent.Generation + 1, parent.Trajectory, parent.Sprite, new Color(1, .83f, .38f));
+            var child = new ProjectileContext(parent.Owner, parent.Team, parent.Damage * parent.SplitDamageMultiplier,
+                parent.Speed, parent.Lifetime, parent.MaxDistance, 0, 0, parent.Generation + 1,
+                parent.Trajectory, parent.Sprite, parent.SplitTint);
             for (int i = 0; i < parent.SplitCount; i++)
             {
-                Vector2 direction = ShotPattern.Rotate(hit.Direction, ShotPattern.Angle(i, parent.SplitCount, 50));
+                Vector2 direction = ShotPattern.Rotate(hit.Direction, ShotPattern.Angle(i, parent.SplitCount, parent.SplitSpread));
                 spawner.Spawn(new SpawnRequest(hit.Position, direction, child, hit.TargetId));
             }
         }

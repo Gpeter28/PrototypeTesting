@@ -101,12 +101,13 @@ F2 提供最多三张未满上限的支援卡，方便反复测试。全满后�
 
 - 双击 `Prefabs/Hud.prefab` 修改开始页、顶部状态栏、强化面板、暂停页和结算页。编辑隐藏面板时可临时开启其 GameObject；游戏运行时会按阶段切换。保留根节点 DemoHud 的组件引用。
 - 双击 `Prefabs/UpgradeCard.prefab` 修改卡片公共样式，Hud 内的三张卡片是它的嵌套实例。
+- 界面布局统一在 Prefab 中维护，旧界面生成、TMP 转换及字体生成工具已移除。场景工具直接引用现有 `Hud.prefab`；`DemoHud`、`TownHud`、`SupportHud` 和 `UpgradeCardView` 继续负责运行时刷新及交互。中文字体资源保留。
 - 玩家、三种敌人、子弹、经验球、命中光圈和场地也分别有 Prefab。Sprite、颜色、子节点布局可直接在 Inspector 编辑，场景中的 DemoGame 已引用对应资源。
 - 15 种强化统一使用 `Scripts/Upgrades/UpgradeDefinition.cs` 这个 ScriptableObject 类型，每种强化一个 `Data/Upgrades/*.asset`。名称、描述、图标、主题颜色、等级上限、前置强化、每级数值、次级子弹和城防支援参数均在资产中配置。
 - `FollowUpCount.asset` 控制追击数量和弹色；`FollowUpPower.asset` 控制基础伤害与每级增伤，并引用数量强化作为解锁前置。`Split.asset` 控制分裂数量、伤害比例、角度和弹色。
 - 描述支持 `{value}`（每级数值）、`{percent}`（比例乘 100）、`{base}`（基础值）、`{angle}`（每级角度）、`{firstCount}`（首次分裂数量）和 `{splitPercent}`（分裂伤害百分数）。百分号由描述文本自行添加。
 - Create 菜单中的 `Swarm Demo/Upgrade` 可创建同类型资产。当前 15 种机制各对应唯一 UpgradeKind；新增机制仍需扩展枚举和应用逻辑。武器等级保存在 WeaponState，已部署建筑数量保存在 SupportDirector，不写回共享资产。
-- `Tools/Swarm Demo/Create Prefabs and Upgrade Assets` 可补建缺失资源；已存在的 Prefab 和强化资产会保留，不覆盖手工调整。
+- `Tools/Swarm Demo/Create Prefabs and Upgrade Assets` 可补建非界面资源；已存在的 Prefab 和强化资产会保留。界面 Prefab 不再由代码重建，缺失时需恢复已保存的资源。
 
 本文列出的强化数值为当前资产默认值，可在 Inspector 调整。
 

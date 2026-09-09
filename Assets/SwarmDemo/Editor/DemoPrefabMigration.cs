@@ -55,7 +55,12 @@ namespace SwarmDemo.Editor
             }
             if (!game.hud)
             {
-                var hud = (GameObject)PrefabUtility.InstantiatePrefab(DemoUiPrefabBuilder.Build(), scene);
+                var hudPrefab = PrefabAuthoring.Load("Hud");
+                if (!hudPrefab)
+                {
+                    throw new System.InvalidOperationException("Missing Assets/SwarmDemo/Prefabs/Hud.prefab. Restore the saved HUD prefab before migrating.");
+                }
+                var hud = (GameObject)PrefabUtility.InstantiatePrefab(hudPrefab, scene);
                 Undo.RegisterCreatedObjectUndo(hud, "Create prefab HUD");
                 game.hud = hud.GetComponent<DemoHud>();
             }

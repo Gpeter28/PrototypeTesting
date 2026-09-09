@@ -23,7 +23,6 @@ namespace SwarmDemo.Editor
             }
             var game = Object.FindAnyObjectByType<DemoGame>();
             CitadelActorsBuilder.Apply();
-            CitadelHudBuilder.Apply();
             if (!game.battlefield)
             {
                 var world = (GameObject)PrefabUtility.InstantiatePrefab(CitadelWorldBuilder.Build(), scene);

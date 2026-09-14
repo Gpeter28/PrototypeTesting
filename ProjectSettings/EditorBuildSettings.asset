@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/SwarmDemo/Scenes/FissionDemo.unity
+    path: Assets/Scenes/FissionDemo.unity
     guid: 3b886a86d453bb64c9017a5d8395f373
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity

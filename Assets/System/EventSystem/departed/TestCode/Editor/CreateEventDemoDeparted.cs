@@ -6,7 +6,7 @@ namespace Peter28.System.EventSystem
 {
     public static class CreateEventDemoDeparted
     {
-        public const string ScenePath = "Assets/System/EventSystem/departed/TestCode/EventSystemDemoDeparted.unity";
+        public const string ScenePath = "Assets/Scenes/EventSystemDemoDeparted.unity";
 
         [MenuItem("Tools/Event System/Play Departed Demo")]
         public static void Play()

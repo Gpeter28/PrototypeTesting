@@ -4,7 +4,7 @@ Unity 6000.6.0f1，2D 俯视角骑士守城生存 Demo。地图、城墙和人�
 
 ## 启动
 
-打开 `Assets/SwarmDemo/Scenes/FissionDemo.unity`，点击 Unity Play，再按 Enter 或点击「出城迎敌」。
+打开 `Assets/Scenes/FissionDemo.unity`，点击 Unity Play，再按 Enter 或点击「出城迎敌」。
 也可以从 `Tools > Swarm Demo > Create or Open Demo` 打开场景。
 
 | 操作 | 按键 |

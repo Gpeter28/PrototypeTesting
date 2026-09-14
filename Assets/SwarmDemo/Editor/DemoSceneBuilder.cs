@@ -11,7 +11,7 @@ namespace SwarmDemo.Editor
         [MenuItem("Tools/Swarm Demo/Create or Open Demo")]
         public static void Build()
         {
-            const string scenePath = "Assets/SwarmDemo/Scenes/FissionDemo.unity";
+            const string scenePath = "Assets/Scenes/FissionDemo.unity";
             if (File.Exists(scenePath))
             {
                 DemoProjectileAssets.Ensure();

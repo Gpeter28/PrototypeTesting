@@ -75,7 +75,7 @@ namespace Peter28.System.BuffSystem
                 SetReference(demo, "settings", settings);
                 SetReference(demo, "target", target.GetComponent<BuffComponent>());
                 SetReference(demo, "nearbyEnemy", enemy.GetComponent<BuffDemoActor>());
-                EditorSceneManager.SaveScene(scene, Root + "/BuffSystemDemo.unity");
+                EditorSceneManager.SaveScene(scene, "Assets/Scenes/BuffSystemDemo.unity");
             }
             finally
             {
@@ -88,7 +88,7 @@ namespace Peter28.System.BuffSystem
             }
 
             AssetDatabase.SaveAssets();
-            Debug.Log("Created Buff demo: " + Root + "/BuffSystemDemo.unity");
+            Debug.Log("Created Buff demo: " + "Assets/Scenes/BuffSystemDemo.unity");
         }
 
         private static GameObject Actor(string name, Vector3 position, BuffDemoSettings settings, int team)

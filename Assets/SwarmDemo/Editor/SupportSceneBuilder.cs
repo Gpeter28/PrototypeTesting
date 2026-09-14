@@ -17,7 +17,7 @@ namespace SwarmDemo.Editor
             }
             StageUtility.GoToMainStage();
             var scene = SceneManager.GetActiveScene();
-            if (scene.path != "Assets/SwarmDemo/Scenes/FissionDemo.unity")
+            if (scene.path != "Assets/Scenes/FissionDemo.unity")
             {
                 throw new System.InvalidOperationException("Open FissionDemo first.");
             }

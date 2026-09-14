@@ -74,8 +74,8 @@ events.UnregisterAll(this);
 - `Tools > Event System > Verify Old Delegate Version`：验证最简 Old 版本，无需进入 Play 模式。
 - `Tools > Event System > Clear Demo Play Override`：清除固定演示启动场景。
 
-主场景：`Assets/System/EventSystem/TestCode/EventSystemDemo.unity`。
-保留场景：`Assets/System/EventSystem/departed/TestCode/EventSystemDemoDeparted.unity`。
+主场景：`Assets/Scenes/EventSystemDemo.unity`。
+保留场景：`Assets/Scenes/EventSystemDemoDeparted.unity`。
 
 两版均可点击伤害、治疗、面板开关、暂停/恢复 HUD。正式 SwarmDemo 战斗逻辑尚未迁移。
 

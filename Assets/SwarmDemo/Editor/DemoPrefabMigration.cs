@@ -16,7 +16,7 @@ namespace SwarmDemo.Editor
                 throw new System.InvalidOperationException("Exit Play mode before migrating.");
             }
             var scene = SceneManager.GetActiveScene();
-            if (scene.path != "Assets/SwarmDemo/Scenes/FissionDemo.unity")
+            if (scene.path != "Assets/Scenes/FissionDemo.unity")
             {
                 throw new System.InvalidOperationException("Open FissionDemo.unity before migrating.");
             }

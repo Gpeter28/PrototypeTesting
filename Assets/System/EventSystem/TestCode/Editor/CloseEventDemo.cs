@@ -14,7 +14,7 @@ namespace Peter28.System.EventSystem
                 throw new InvalidOperationException("Stop Play mode first.");
             }
 
-            const string path = "Assets/System/EventSystem/TestCode/EventSystemDemo.unity";
+            const string path = "Assets/Scenes/EventSystemDemo.unity";
             Scene scene = SceneManager.GetSceneByPath(path);
             if (scene.IsValid() && scene.isDirty)
             {

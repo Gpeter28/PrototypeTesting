@@ -4,7 +4,7 @@
 
 ## 运行演示
 
-打开 `TestCode/Demo/BuffSystemDemo.unity`，进入 Play 模式。
+打开 `Assets/Scenes/BuffSystemDemo.unity`，进入 Play 模式。
 
 - A / B 中毒按钮：同来源叠到 3 层，不同来源各有实例。
 - Increase attack：注册攻击力百分比加成。

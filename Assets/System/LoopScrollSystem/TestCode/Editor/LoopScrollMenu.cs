@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
 using UnityEditor.SceneManagement;
@@ -10,19 +11,19 @@ namespace Peter28.System.LoopScrollSystem
 {
     public static class LoopScrollMenu
     {
-        [MenuItem("GameObject/UI/Vertical Loop Scroll", false, 2060)]
-        public static void Vertical(MenuCommand command)
-        {
-            CreateFromMenu(command, false);
-        }
-
-        [MenuItem("GameObject/UI/Horizontal Loop Scroll", false, 2061)]
+        [MenuItem("GameObject/UI/Loop Horizontal Scroll Rect", false, 2151)]
         public static void Horizontal(MenuCommand command)
         {
-            CreateFromMenu(command, true);
+            CreateExFromMenu(command, true);
         }
 
-        private static void CreateFromMenu(MenuCommand command, bool horizontal)
+        [MenuItem("GameObject/UI/Loop Vertical Scroll Rect", false, 2152)]
+        public static void Vertical(MenuCommand command)
+        {
+            CreateExFromMenu(command, false);
+        }
+
+        private static void CreateExFromMenu(MenuCommand command, bool horizontal)
         {
             GameObject parent = command.context as GameObject;
             if (parent == null)
@@ -36,14 +37,18 @@ namespace Peter28.System.LoopScrollSystem
                 Undo.RegisterCreatedObjectUndo(canvas.gameObject, "Create Loop Canvas");
                 parent = canvas.gameObject;
             }
-            PooledLoopDemo demo = CreateScroll(parent.transform, horizontal);
-            RectTransform rect = demo.transform as RectTransform;
+            LoopScrollRectBase scroll = CreateExScroll(parent.transform, horizontal);
+            RectTransform rect = (RectTransform)scroll.transform;
             rect.anchorMin = new Vector2(0.5f, 0.5f);
             rect.anchorMax = rect.anchorMin;
             rect.pivot = rect.anchorMin;
-            Undo.RegisterCreatedObjectUndo(demo.gameObject, "Create Loop Scroll");
+            foreach (Transform child in scroll.GetComponentsInChildren<Transform>(true))
+            {
+                child.gameObject.layer = parent.layer;
+            }
+            Undo.RegisterCreatedObjectUndo(scroll.gameObject, "Create Loop Scroll Ex");
             EnsureEvents();
-            Selection.activeGameObject = demo.gameObject;
+            Selection.activeGameObject = scroll.gameObject;
         }
 
         public static void BuildDemo()
@@ -85,6 +90,68 @@ namespace Peter28.System.LoopScrollSystem
             // The previous experimental implementation is explicitly replaced by this demo.
             AssetDatabase.DeleteAsset("Assets/Scripts/System/InventorySystem");
             AssetDatabase.SaveAssets();
+        }
+
+        public static LoopScrollExExample CreatePooledScroll(Transform parent, bool horizontal)
+        {
+            LoopScrollRectBase scroll = CreateExScroll(parent, horizontal);
+            return scroll.gameObject.AddComponent<LoopScrollExExample>();
+        }
+
+        public static LoopScrollRectBase CreateExScroll(Transform parent, bool horizontal)
+        {
+            RectTransform root = Rect(horizontal ? "LoopHScrollRectEx" : "LoopVScrollRectEx", parent, Vector2.zero, new Vector2(600f, 400f));
+            root.gameObject.SetActive(false);
+            root.gameObject.AddComponent<Image>().color = new Color(0.05f, 0.08f, 0.12f);
+            root.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Rect("Content", root, Vector2.zero, root.sizeDelta);
+            GridLayoutGroup layout = content.gameObject.AddComponent<GridLayoutGroup>();
+            layout.cellSize = new Vector2(114f, 74f);
+            layout.spacing = new Vector2(6f, 6f);
+            layout.constraint = horizontal ? GridLayoutGroup.Constraint.FixedRowCount : GridLayoutGroup.Constraint.FixedColumnCount;
+            layout.constraintCount = 5;
+            layout.startAxis = horizontal ? GridLayoutGroup.Axis.Vertical : GridLayoutGroup.Axis.Horizontal;
+            ContentSizeFitter fitter = content.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = horizontal ? ContentSizeFitter.FitMode.PreferredSize : ContentSizeFitter.FitMode.Unconstrained;
+            fitter.verticalFit = horizontal ? ContentSizeFitter.FitMode.Unconstrained : ContentSizeFitter.FitMode.PreferredSize;
+            RectTransform template = Rect("Cell Template", root, Vector2.zero, layout.cellSize);
+            template.gameObject.AddComponent<Image>().color = new Color(0.1f, 0.3f, 0.35f);
+            LayoutElement element = template.gameObject.AddComponent<LayoutElement>();
+            element.preferredWidth = layout.cellSize.x;
+            element.preferredHeight = layout.cellSize.y;
+            TextMeshProUGUI label = Rect("Label", template, Vector2.zero, layout.cellSize).gameObject.AddComponent<TextMeshProUGUI>();
+            label.font = TMP_Settings.defaultFontAsset;
+            label.fontSize = 18f;
+            label.text = "Item";
+            label.color = new Color(0.88f, 0.94f, 0.98f);
+            label.alignment = TextAlignmentOptions.Center;
+            label.raycastTarget = false;
+            template.gameObject.SetActive(false);
+            LoopScrollRectPrefab entry = new LoopScrollRectPrefab
+            {
+                Key = "Item",
+                Prefab = template.gameObject
+            };
+            LoopScrollRectBase scroll;
+            if (horizontal)
+            {
+                LoopHScrollRectEx wrapper = root.gameObject.AddComponent<LoopHScrollRectEx>();
+                wrapper.PrefabItems.Add(entry);
+                scroll = wrapper;
+            }
+            else
+            {
+                LoopVScrollRectEx wrapper = root.gameObject.AddComponent<LoopVScrollRectEx>();
+                wrapper.PrefabItems.Add(entry);
+                scroll = wrapper;
+            }
+            scroll.content = content;
+            scroll.viewport = root;
+            scroll.horizontal = horizontal;
+            scroll.vertical = !horizontal;
+            scroll.scrollSensitivity = 35f;
+            root.gameObject.SetActive(true);
+            return scroll;
         }
 
         public static PooledLoopDemo CreateScroll(Transform parent, bool horizontal)

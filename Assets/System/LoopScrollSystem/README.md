@@ -19,7 +19,7 @@ LoopScrollRect 检查可见区边界，维护当前数据索引区间，补充�
 
 ## 创建菜单
 
-在 Hierarchy 对 Canvas 或其子对象右键：`UI > Vertical Loop Scroll` / `UI > Horizontal Loop Scroll`。主菜单 `GameObject > UI` 下也有相同入口。
+Demo 的 Vertical Loop Scroll / Horizontal Loop Scroll 右键及主菜单创建入口已移除。
 
 创建结果包含开源组件、Viewport/RectMask2D、GridLayoutGroup、ContentSizeFitter、隐藏模板、对象池以及演示控制按钮。无 Canvas 时自动创建 Canvas，并补充 EventSystem。支持 Undo。这是附带可运行数据源的演示控件，接正式业务时替换 ProvideData 中的演示数据即可。
 

@@ -17,10 +17,22 @@ namespace Peter28.System.LoopScrollSystem
         private bool infinite;
         private int lastBindings = -1;
 
-        public int Created { get; private set; }
-        public int Acquired { get; private set; }
-        public int Returned { get; private set; }
-        public int Bindings { get; private set; }
+        public int Created
+        {
+            get; private set;
+        }
+        public int Acquired
+        {
+            get; private set;
+        }
+        public int Returned
+        {
+            get; private set;
+        }
+        public int Bindings
+        {
+            get; private set;
+        }
         public int IdleCount
         {
             get

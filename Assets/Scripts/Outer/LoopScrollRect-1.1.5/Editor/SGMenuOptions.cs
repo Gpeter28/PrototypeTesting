@@ -134,14 +134,14 @@ namespace UnityEditor.UI
         }
         #endregion
         
-        [MenuItem("GameObject/UI/Loop Horizontal Scroll Rect", false, 2151)]
+        [MenuItem("GameObject/UI/Loop Horizontal Scroll Rect (origin)", false, 2153)]
         static public void AddLoopHorizontalScrollRect(MenuCommand menuCommand)
         {
             GameObject go = SGDefaultControls.CreateLoopHorizontalScrollRect(GetStandardResources());
             PlaceUIElementRoot(go, menuCommand);
         }
 
-        [MenuItem("GameObject/UI/Loop Vertical Scroll Rect", false, 2152)]
+        [MenuItem("GameObject/UI/Loop Vertical Scroll Rect (origin)", false, 2154)]
         static public void AddLoopVerticalScrollRect(MenuCommand menuCommand)
         {
             GameObject go = SGDefaultControls.CreateLoopVerticalScrollRect(GetStandardResources());

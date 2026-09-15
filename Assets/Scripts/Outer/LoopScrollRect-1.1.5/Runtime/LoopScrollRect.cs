@@ -12,12 +12,12 @@ namespace UnityEngine.UI
         [HideInInspector]
         [NonSerialized]
         public LoopScrollDataSource dataSource = null;
-        
+
         protected override void ProvideData(Transform transform, int index)
         {
             dataSource.ProvideData(transform, index);
         }
-        
+
         protected override RectTransform GetFromTempPool(int itemIdx)
         {
             RectTransform nextItem = null;

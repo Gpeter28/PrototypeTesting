@@ -1,0 +1,104 @@
+.upgrade-editor
+{
+    flex-grow: 1;
+    background-color: rgb(18, 29, 35);
+    color: rgb(221, 226, 221);
+    -unity-font: url("project://database/Assets/SwarmDemo/Art/DemoChinese.ttf");
+}
+
+.upgrade-toolbar
+{
+    flex-direction: row;
+    align-items: center;
+    height: 38px;
+    padding-left: 8px;
+    padding-right: 8px;
+    background-color: rgb(31, 43, 49);
+}
+
+.upgrade-toolbar Button
+{
+    height: 27px;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.upgrade-asset-field
+{
+    flex-grow: 1;
+    min-width: 260px;
+}
+
+.upgrade-editor-body
+{
+    flex-grow: 1;
+    flex-direction: row;
+}
+
+.upgrade-inspector
+{
+    width: 370px;
+    min-width: 320px;
+    border-left-width: 1px;
+    border-left-color: rgb(58, 79, 87);
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-top: 12px;
+}
+
+.upgrade-inspector Label
+{
+    white-space: normal;
+}
+
+.upgrade-inspector-title
+{
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: rgb(245, 208, 135);
+}
+
+.upgrade-inspector-section
+{
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: rgb(203, 211, 205);
+    -unity-font-style: bold;
+}
+
+.upgrade-prerequisite-row
+{
+    flex-direction: row;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.upgrade-parent-picker
+{
+    flex-grow: 1;
+    min-width: 120px;
+}
+
+.upgrade-rank-field
+{
+    width: 44px;
+}
+
+.upgrade-editor-status
+{
+    height: 34px;
+    padding-left: 12px;
+    -unity-text-align: middle-left;
+    color: rgb(165, 197, 194);
+    background-color: rgb(28, 41, 48);
+}
+
+.upgrade-validation
+{
+    color: rgb(255, 183, 129);
+    white-space: normal;
+    margin-top: 10px;
+}

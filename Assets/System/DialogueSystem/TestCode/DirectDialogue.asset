@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce0d8aa86ceb5144b8513a8806db024, type: 3}
+  m_Name: DirectDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.DialogueSystem.DialogueDefinition
+  Mode: 0
+  StartNode: start
+  Nodes:
+  - Id: start
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u8FD9\u662F\u4E00\u6BB5\u76F4\u63A5\u5BF9\u8BDD\u3002\u6B64\u65F6 WASD \u65E0\u6CD5\u79FB\u52A8\u73A9\u5BB6\u3002\u7EE7\u7EED\u67E5\u770B\u53F3\u4FA7\u7684\u53EF\u6EDA\u52A8\u9009\u9879\u3002"
+    Next: choices
+    Choices: []
+    Actions: []
+  - Id: answer-1
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 1 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-2
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 2 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-3
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 3 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-4
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 4 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-5
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 5 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-6
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 6 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-7
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 7 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-8
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 8 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-9
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 9 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-10
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 10 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-11
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 11 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: answer-12
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F60\u9009\u62E9\u4E86\u7B2C 12 \u4E2A\u8BDD\u9898\u3002\u7EE7\u7EED\u5C06\u7ED3\u675F\u5BF9\u8BDD\uFF0C\u5E76\u6062\u590D\u73A9\u5BB6\u64CD\u4F5C\u3002"
+    Next: 
+    Choices: []
+    Actions: []
+  - Id: choices
+    Speaker: "\u5F15\u5BFC\u5458"
+    Text: "\u4F7F\u7528\u4E0A\u4E0B\u65B9\u5411\u952E\u3001W/S \u6216\u9F20\u6807\u6EDA\u8F6E\u6D4F\u89C8\u3002\u6BCF\u4E2A\u9009\u9879\u90FD\u6709\u72EC\u7ACB\u7684\u540E\u7EED\u8282\u70B9\u3002"
+    Next: 
+    Choices:
+    - Text: "\u8BDD\u9898 01 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-1
+    - Text: "\u8BDD\u9898 02 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-2
+    - Text: "\u8BDD\u9898 03 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-3
+    - Text: "\u8BDD\u9898 04 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-4
+    - Text: "\u8BDD\u9898 05 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-5
+    - Text: "\u8BDD\u9898 06 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-6
+    - Text: "\u8BDD\u9898 07 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-7
+    - Text: "\u8BDD\u9898 08 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-8
+    - Text: "\u8BDD\u9898 09 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-9
+    - Text: "\u8BDD\u9898 10 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-10
+    - Text: "\u8BDD\u9898 11 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-11
+    - Text: "\u8BDD\u9898 12 \xB7 \u67E5\u770B\u5206\u652F\u5185\u5BB9"
+      Next: answer-12
+    Actions: []

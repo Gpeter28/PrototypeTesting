@@ -1,0 +1,372 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a31b81e10a118de488631b18dd2b40f7, type: 3}
+  m_Name: FishingUpgradeTree
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.UpgradeTreeSystem.UpgradeTreeAsset
+  Title: "\u6F6E\u6C50\u9493\u573A \xB7 \u9493\u624B\u6210\u957F\u56FE"
+  RootId: origin
+  Nodes:
+  - Id: origin
+    Title: "\u521D\u5B66\u9493\u624B"
+    Description: "\u4ECE\u7801\u5934\u51FA\u53D1\u3002\u8FDE\u63A5\u4E2D\u5FC3\u7684\u56DB\u6761\u8DEF\u7EBF\u53EF\u4EE5\u81EA\u7531\u9009\u62E9\u3002"
+    Symbol: "\u9493"
+    Icon: {fileID: 0}
+    Position: {x: 0, y: 0}
+    Cost: 0
+    CostGrowth: 1.65
+    MaxLevel: 1
+    StartsUnlocked: 1
+    PrerequisiteMode: 0
+    Prerequisites: []
+    ConditionMode: 0
+    Conditions: []
+    Effects: []
+  - Id: efficient_hook
+    Title: "\u8F7B\u5DE7\u9C7C\u94A9"
+    Description: "\u8BA9\u6BCF\u4E00\u6B21\u54AC\u94A9\u90FD\u5C11\u6D88\u8017\u4E00\u70B9\u80FD\u91CF\u3002"
+    Symbol: "\u94A9"
+    Icon: {fileID: 0}
+    Position: {x: -180, y: -115}
+    Cost: 45
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: origin
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: efficiency
+      Amount: 1
+  - Id: polished_hook
+    Title: "\u7CBE\u78E8\u94A9\u5C16"
+    Description: "\u94A9\u5C16\u8D8A\u950B\u5229\uFF0C\u9C7C\u9975\u8D8A\u8010\u7528\u3002"
+    Symbol: "\u94A9"
+    Icon: {fileID: 0}
+    Position: {x: -360, y: -235}
+    Cost: 135
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: efficient_hook
+      Level: 2
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: efficiency
+      Amount: 1
+  - Id: tide_hook
+    Title: "\u6F6E\u6C50\u8F7B\u94A9"
+    Description: "\u7B2C\u4E8C\u7AE0\u89E3\u9501\u7684\u8282\u80FD\u5DE5\u827A\u3002"
+    Symbol: "\u94A9"
+    Icon: {fileID: 0}
+    Position: {x: -555, y: -295}
+    Cost: 320
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: polished_hook
+      Level: 2
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 2
+    Effects:
+    - Stat: efficiency
+      Amount: 1
+  - Id: rich_bait
+    Title: "\u6D53\u9999\u9C7C\u9975"
+    Description: "\u7ED9\u6BCF\u4EFD\u9C7C\u9975\u589E\u52A0\u80FD\u91CF\u50A8\u5907\u3002"
+    Symbol: "\u9975"
+    Icon: {fileID: 0}
+    Position: {x: -505, y: -90}
+    Cost: 110
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: efficient_hook
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: energy
+      Amount: 15
+  - Id: fast_reel
+    Title: "\u987A\u6ED1\u5377\u7EBF"
+    Description: "\u7F29\u77ED\u7B49\u5F85\u54AC\u94A9\u7684\u65F6\u95F4\u3002"
+    Symbol: "\u901F"
+    Icon: {fileID: 0}
+    Position: {x: 180, y: -115}
+    Cost: 45
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: origin
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: speed
+      Amount: 1
+  - Id: precision_reel
+    Title: "\u7CBE\u5BC6\u9F7F\u8F6E"
+    Description: "\u66F4\u5FEB\u586B\u6EE1\u54AC\u94A9\u8FDB\u5EA6\u3002"
+    Symbol: "\u901F"
+    Icon: {fileID: 0}
+    Position: {x: 360, y: -235}
+    Cost: 135
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: fast_reel
+      Level: 2
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: speed
+      Amount: 1
+  - Id: tide_reel
+    Title: "\u6F6E\u6C50\u5377\u7EBF\u5668"
+    Description: "\u7B2C\u4E8C\u7AE0\u7684\u8FDB\u9636\u5377\u7EBF\u6280\u672F\u3002"
+    Symbol: "\u901F"
+    Icon: {fileID: 0}
+    Position: {x: 555, y: -295}
+    Cost: 320
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: precision_reel
+      Level: 2
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 2
+    Effects:
+    - Stat: speed
+      Amount: 1
+  - Id: spare_case
+    Title: "\u5907\u7528\u9975\u76D2"
+    Description: "\u643A\u5E26\u66F4\u591A\u5907\u7528\u9C7C\u9975\uFF0C\u5EF6\u957F\u6BCF\u8F6E\u9493\u9C7C\u65F6\u95F4\u3002"
+    Symbol: "\u76D2"
+    Icon: {fileID: 0}
+    Position: {x: 505, y: -90}
+    Cost: 180
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: fast_reel
+      Level: 1
+    ConditionMode: 0
+    Conditions:
+    - Kind: 2
+      Label: "\u7D2F\u8BA1\u9493\u8D77\u9C7C\u7C7B"
+      Key: total_fish
+      Amount: 20
+    Effects:
+    - Stat: bait
+      Amount: 1
+  - Id: helper_one
+    Title: "\u7801\u5934\u4F19\u4F34"
+    Description: "\u96C7\u4E00\u4F4D\u81EA\u52A8\u9493\u624B\u3002\u54AC\u94A9\u6D88\u8017\u5171\u4EAB\u9C7C\u9975\u80FD\u91CF\u3002"
+    Symbol: "\u4F34"
+    Icon: {fileID: 0}
+    Position: {x: -180, y: 115}
+    Cost: 100
+    CostGrowth: 1.65
+    MaxLevel: 1
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: origin
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: helpers
+      Amount: 1
+  - Id: helper_two
+    Title: "\u53CC\u4EBA\u642D\u6863"
+    Description: "\u7B2C\u4E8C\u7AE0\u518D\u62DB\u52DF\u4E00\u4F4D\u9493\u624B\u3002"
+    Symbol: "\u4F34"
+    Icon: {fileID: 0}
+    Position: {x: -360, y: 235}
+    Cost: 260
+    CostGrowth: 1.65
+    MaxLevel: 1
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: helper_one
+      Level: 1
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 2
+    Effects:
+    - Stat: helpers
+      Amount: 1
+  - Id: helper_three
+    Title: "\u6D77\u6E7E\u5C0F\u961F"
+    Description: "\u7B2C\u4E09\u7AE0\u7EC4\u6210\u4E09\u4EBA\u9493\u624B\u961F\u4F0D\u3002"
+    Symbol: "\u4F34"
+    Icon: {fileID: 0}
+    Position: {x: -555, y: 295}
+    Cost: 520
+    CostGrowth: 1.65
+    MaxLevel: 1
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: helper_two
+      Level: 1
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 3
+    Effects:
+    - Stat: helpers
+      Amount: 1
+  - Id: shared_supplies
+    Title: "\u4F19\u4F34\u8865\u7ED9"
+    Description: "\u4E3A\u5171\u4EAB\u80FD\u91CF\u6C60\u8865\u5145\u66F4\u5145\u8DB3\u7684\u9C7C\u9975\u3002"
+    Symbol: "\u9975"
+    Icon: {fileID: 0}
+    Position: {x: -505, y: 90}
+    Cost: 150
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: helper_one
+      Level: 1
+    ConditionMode: 0
+    Conditions:
+    - Kind: 2
+      Label: "\u5B8C\u6210\u9493\u9C7C\u8F6E\u6B21"
+      Key: completed_trips
+      Amount: 2
+    Effects:
+    - Stat: energy
+      Amount: 20
+  - Id: scent_cloud
+    Title: "\u8BF1\u9C7C\u9999\u6C14"
+    Description: "\u6269\u5927\u9C7C\u94A9\u5468\u56F4\u7684\u8BF1\u9C7C\u8303\u56F4\u3002"
+    Symbol: "\u57DF"
+    Icon: {fileID: 0}
+    Position: {x: 180, y: 115}
+    Cost: 45
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: origin
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: radius
+      Amount: 1
+  - Id: wide_scent
+    Title: "\u6269\u6563\u9999\u6C14"
+    Description: "\u66F4\u5BB9\u6613\u8986\u76D6\u6E38\u52A8\u4E2D\u7684\u9C7C\u7FA4\u3002"
+    Symbol: "\u57DF"
+    Icon: {fileID: 0}
+    Position: {x: 360, y: 235}
+    Cost: 135
+    CostGrowth: 1.65
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: scent_cloud
+      Level: 2
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: radius
+      Amount: 1
+  - Id: ocean_scent
+    Title: "\u6D77\u6E7E\u56DE\u54CD"
+    Description: "\u7B2C\u4E09\u7AE0\u89E3\u9501\u7684\u5927\u8303\u56F4\u8BF1\u9C7C\u80FD\u529B\u3002"
+    Symbol: "\u57DF"
+    Icon: {fileID: 0}
+    Position: {x: 555, y: 295}
+    Cost: 320
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: wide_scent
+      Level: 2
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 3
+    Effects:
+    - Stat: radius
+      Amount: 1
+  - Id: secret_blend
+    Title: "\u590D\u5408\u9C7C\u9975"
+    Description: "\u8303\u56F4\u4E0E\u901F\u5EA6\u8DEF\u7EBF\u4EFB\u4E00\u5165\u95E8\uFF0C\u4E14\u5230\u8FBE\u7B2C\u4E8C\u7AE0\u540E\u5373\u53EF\u7814\u53D1\u3002"
+    Symbol: "\u5408"
+    Icon: {fileID: 0}
+    Position: {x: 505, y: 90}
+    Cost: 220
+    CostGrowth: 1.65
+    MaxLevel: 2
+    StartsUnlocked: 0
+    PrerequisiteMode: 1
+    Prerequisites:
+    - NodeId: scent_cloud
+      Level: 1
+    - NodeId: fast_reel
+      Level: 1
+    ConditionMode: 0
+    Conditions:
+    - Kind: 0
+      Label: 
+      Key: 
+      Amount: 2
+    Effects:
+    - Stat: radius
+      Amount: 0.5
+    - Stat: speed
+      Amount: 0.5

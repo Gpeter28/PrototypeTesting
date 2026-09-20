@@ -1,0 +1,256 @@
+.performance-editor
+{
+    flex-grow: 1;
+    background-color: rgb(20, 26, 34);
+    color: rgb(224, 232, 240);
+    padding: 10px;
+    min-width: 560px;
+}
+.performance-runtime
+{
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    height: 70%;
+    max-height: 720px;
+}
+.performance-title
+{
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+.performance-row
+{
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+.performance-editor Button
+{
+    background-color: rgb(43, 57, 73);
+    color: rgb(230, 237, 243);
+    border-width: 0;
+    margin-right: 5px;
+    padding: 5px 10px;
+    min-height: 26px;
+}
+.performance-editor Button:hover
+{
+    background-color: rgb(55, 90, 103);
+}
+.performance-editor .primary
+{
+    background-color: rgb(34, 110, 120);
+}
+.performance-editor .record
+{
+    background-color: rgb(133, 64, 53);
+}
+.performance-editor .unity-base-field
+{
+    color: rgb(217, 227, 236);
+    margin-right: 8px;
+}
+.performance-editor .unity-base-field__label
+{
+    min-width: 65px;
+    color: rgb(185, 204, 218);
+}
+.performance-time
+{
+    width: 145px;
+}
+.performance-pose
+{
+    flex-grow: 1;
+    min-width: 240px;
+}
+.performance-scrubber
+{
+    flex-grow: 1;
+    min-width: 200px;
+}
+.performance-tracks
+{
+    min-height: 85px;
+    max-height: 175px;
+    margin-bottom: 5px;
+}
+.performance-strip
+{
+    height: 38px;
+    min-height: 38px;
+    flex-shrink: 0;
+    background-color: rgb(27, 35, 46);
+    margin-bottom: 1px;
+}
+.performance-ruler
+{
+    background-color: rgb(17, 23, 31);
+}
+.performance-status
+{
+    color: rgb(139, 191, 193);
+    white-space: normal;
+    margin-top: 4px;
+}
+.performance-help
+{
+    color: rgb(160, 178, 192);
+    white-space: normal;
+    margin-top: 3px;
+}
+.performance-editor .unity-text-field__input,
+.performance-editor .unity-base-field__input
+{
+    background-color: rgb(38, 48, 61);
+    color: rgb(232, 240, 245);
+    min-height: 22px;
+}
+.performance-editor .unity-base-text-field__input
+{
+    -unity-text-align: middle-left;
+    padding: 2px 5px;
+}
+.performance-editor .unity-base-field
+{
+    flex-direction: row;
+    align-items: center;
+}
+.performance-pose > .unity-base-field__input
+{
+    flex-direction: row;
+    flex-grow: 1;
+}
+.performance-pose .unity-float-field
+{
+    flex-grow: 1;
+    flex-basis: 0;
+    min-width: 0;
+    margin-right: 3px;
+}
+.performance-pose .unity-float-field > .unity-base-field__label
+{
+    min-width: 14px;
+    width: 14px;
+}
+.performance-pose .unity-float-field > .unity-base-field__input
+{
+    flex-grow: 1;
+    min-width: 0;
+}
+.performance-body
+{
+    flex-grow: 1;
+    min-height: 0;
+}
+.performance-flow
+{
+    margin-bottom: 8px;
+}
+.flow-heading
+{
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(226, 236, 241);
+    margin-top: 4px;
+}
+.flow-chart
+{
+    height: 300px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    background-color: rgb(15, 21, 29);
+}
+.flow-table
+{
+    align-self: flex-start;
+    min-width: 100%;
+}
+.flow-chart-row
+{
+    flex-direction: row;
+    align-items: stretch;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}
+.flow-time-cell
+{
+    width: 105px;
+    flex-shrink: 0;
+    white-space: normal;
+    color: rgb(176, 199, 213);
+    padding: 10px 8px;
+    -unity-font-style: bold;
+}
+.performance-editor .flow-column
+{
+    width: 268px;
+    min-width: 268px;
+    flex-grow: 1;
+    flex-shrink: 0;
+    margin: 0 4px 0 0;
+    padding: 10px;
+    white-space: normal;
+    -unity-text-align: upper-left;
+    border-radius: 3px;
+    font-size: 14px;
+}
+.performance-editor .flow-header .flow-column
+{
+    background-color: rgb(38, 52, 66);
+    color: rgb(199, 227, 238);
+    -unity-font-style: bold;
+}
+.performance-editor .flow-pose-cell
+{
+    background-color: rgb(28, 37, 47);
+    color: rgb(181, 200, 212);
+}
+.performance-editor .flow-card
+{
+    border-left-width: 3px;
+    background-color: rgb(27, 40, 52);
+}
+.performance-editor .flow-move
+{
+    border-left-color: rgb(70, 169, 206);
+}
+.performance-editor .flow-turn
+{
+    border-left-color: rgb(225, 174, 78);
+}
+.performance-editor .flow-hold
+{
+    border-left-color: rgb(118, 136, 149);
+}
+.performance-editor .flow-continuation
+{
+    background-color: rgb(24, 31, 41);
+    color: rgb(160, 180, 196);
+}
+.performance-editor .flow-active
+{
+    background-color: rgb(31, 64, 72);
+}
+.performance-editor .flow-selected
+{
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-right-width: 1px;
+    border-top-color: rgb(109, 213, 202);
+    border-bottom-color: rgb(109, 213, 202);
+    border-right-color: rgb(109, 213, 202);
+}
+.flow-details
+{
+    padding: 6px;
+    background-color: rgb(29, 39, 49);
+}
+.performance-timeline-foldout
+{
+    margin-bottom: 8px;
+}

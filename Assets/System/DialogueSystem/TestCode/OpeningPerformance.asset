@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb2335b6d70fcbb4aaccd0d2fa5a7cb4, type: 3}
+  m_Name: OpeningPerformance
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.DialogueSystem.ParallelDialogueAction
+  Actions:
+  - {fileID: 11400000, guid: 8b1f6742b98e30045acaaa7a39951348, type: 2}
+  - {fileID: 11400000, guid: 591a63c48bc906e4e85bcc7a225ce289, type: 2}
+  - {fileID: 11400000, guid: b8d5e2c0a4c42704190511d0560200e0, type: 2}

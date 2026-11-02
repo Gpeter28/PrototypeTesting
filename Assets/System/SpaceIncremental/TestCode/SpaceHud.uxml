@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="SpaceHud.uss" />
+    <ui:VisualElement name="screen" class="screen" picking-mode="Ignore">
+        <ui:VisualElement class="header" picking-mode="Ignore">
+            <ui:Label text="P28 / SALVAGE DIVISION" class="brand" />
+            <ui:Label name="status" text="ORBITAL DOCK / READY" class="status" />
+            <ui:Label name="bank" text="0 CR" class="bank" />
+        </ui:VisualElement>
+        <ui:VisualElement name="hero" class="hero" picking-mode="Ignore">
+            <ui:Label name="expedition" text="EXPEDITION 01 / OUTER BELT" class="eyebrow" />
+            <ui:Label name="heading" text="SALVAGE PROTOCOL" class="hero-title" />
+            <ui:Label name="description" class="description" />
+            <ui:Button name="launch" text="开始出航  /  SPACE" class="primary" />
+            <ui:Button name="return" text="返航出售  /  R" class="primary hidden" />
+        </ui:VisualElement>
+        <ui:VisualElement class="sidebar">
+            <ui:Label text="01 / SHIPYARD" class="eyebrow" />
+            <ui:Label text="永久改装" class="side-title" />
+            <ui:Label text="返航后使用残骸收入改装战机。" class="muted wrap" />
+            <ui:ScrollView class="upgrade-scroll" horizontal-scroller-visibility="Hidden">
+                <ui:VisualElement name="upgrades" />
+            </ui:ScrollView>
+            <ui:Label name="telemetry" class="telemetry" />
+            <ui:Label name="notice" class="notice wrap" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bottom" picking-mode="Ignore">
+            <ui:VisualElement class="meters" picking-mode="Ignore">
+                <ui:ProgressBar name="fuel" title="FUEL" value="100" class="fuel" />
+                <ui:ProgressBar name="hull" title="HULL" value="100" class="hull" />
+                <ui:ProgressBar name="cargo" title="CARGO" value="0" class="cargo" />
+            </ui:VisualElement>
+            <ui:Label text="WASD / 方向键 移动     自动射击与打捞     R / ESC 返航     船体耗尽保留 50% 收益" class="controls" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

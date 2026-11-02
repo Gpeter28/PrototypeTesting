@@ -974,7 +974,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d72c16a74dab0984fadfafab20477bf5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.PlayerController
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.PlayerController
   body: {fileID: 2572093395852393197}
   gun: {fileID: 8704641993232729655}
   weapon: {fileID: 4296679462875417823}
@@ -989,7 +989,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13eea3aa88326d447bdc9107bfa967c3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.WeaponController
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.WeaponController
 --- !u!1 &7572346492562545346
 GameObject:
   m_ObjectHideFlags: 0

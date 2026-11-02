@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="FogDemo.uss" />
+    <ui:VisualElement class="screen" picking-mode="Ignore">
+        <ui:VisualElement class="header">
+            <ui:Label text="FOG OF WAR / 2.5D LAB" class="eyebrow" />
+            <ui:Label name="title" text="WALLS &amp; SHADOWS" class="title" />
+            <ui:Label name="subtitle" text="A grid-based line of sight experiment." class="subtitle" />
+        </ui:VisualElement>
+        <ui:VisualElement class="bottom" picking-mode="Ignore">
+            <ui:VisualElement class="controls">
+                <ui:Label name="mode" text="PLANAR LOS" class="eyebrow" />
+                <ui:Label text="WASD / arrows to move. Right-click open ground to relocate." />
+                <ui:VisualElement class="row">
+                    <ui:Button name="overview" text="Fog: ON [F]" />
+                    <ui:Button name="height" text="Height: OFF" />
+                    <ui:Button name="beacon" text="Ally beacon: OFF" />
+                    <ui:Button name="reset" text="Reset [R]" />
+                </ui:VisualElement>
+                <ui:VisualElement class="row">
+                    <ui:Button name="west" text="West courtyard" />
+                    <ui:Button name="summit" text="Ridge summit" />
+                    <ui:Button name="east" text="East plateau" />
+                </ui:VisualElement>
+                <ui:Label text="Teal: visible / slate: remembered / dark: unexplored. Coral units hide outside LOS." class="help" />
+            </ui:VisualElement>
+            <ui:VisualElement class="map-panel">
+                <ui:Label text="LOGICAL VISIBILITY" class="eyebrow" />
+                <ui:Image name="minimap" class="minimap" />
+                <ui:Label name="stats" class="stats" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

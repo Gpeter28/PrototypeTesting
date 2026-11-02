@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="TalentTreeDemo.uss" />
+    <ui:VisualElement name="talentRoot" class="talent-root">
+        <ui:VisualElement class="page-header">
+            <ui:VisualElement class="heading-copy">
+                <ui:Label text="TALENT TREE  /  星火计划" class="eyebrow" />
+                <ui:Label name="treeTitle" text="星火 · 冒险者天赋" class="page-title" />
+                <ui:Label text="左键学习 / 右键降级返还点数 · 每一次投入，都决定下一段旅程。" class="subtitle" />
+            </ui:VisualElement>
+            <ui:VisualElement class="source-block">
+                <ui:Label text="配置来源" class="muted" />
+                <ui:Label name="sourceLabel" text="ScriptableObject" class="source-name" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="workspace">
+            <ui:VisualElement class="tree-column">
+                <ui:VisualElement class="branch-header">
+                    <ui:Label text="锋芒 / 进攻" class="branch-name" />
+                    <ui:Label text="壁垒 / 生存" class="branch-name" />
+                    <ui:Label text="灵光 / 奥术" class="branch-name" />
+                </ui:VisualElement>
+                <ui:ScrollView name="treeView" class="tree-scroll" mode="Vertical" />
+            </ui:VisualElement>
+            <ui:ScrollView class="sidebar" mode="Vertical">
+                <ui:Label text="构筑状态" class="section-title" />
+                <ui:Label text="角色等级" class="muted" />
+                <ui:Label name="levelLabel" text="01 / 70" class="level-number" />
+                <ui:Label text="可用天赋点" class="muted" />
+                <ui:Label name="pointLabel" text="01" class="point-number" />
+                <ui:Label name="spentLabel" text="已投入 0 点" class="body-copy" />
+                <ui:VisualElement class="control-row">
+                    <ui:Button name="levelOne" text="升级 +1" />
+                    <ui:Button name="levelFive" text="升级 +5" />
+                </ui:VisualElement>
+                <ui:VisualElement class="control-row">
+                    <ui:Button name="levelTen" text="10 级" />
+                    <ui:Button name="levelThirty" text="30 级" />
+                    <ui:Button name="levelSixty" text="满级" />
+                </ui:VisualElement>
+                <ui:Button name="resetButton" text="重置天赋 / 返还全部点数" class="reset-button" />
+                <ui:Label name="ruleLabel" class="rule-copy" />
+                <ui:Label text="当前效果" class="section-title" />
+                <ui:ScrollView class="effect-scroll" mode="Vertical">
+                    <ui:Label name="effectLabel" class="effect-copy" />
+                </ui:ScrollView>
+                <ui:Label text="配置与存档" class="section-title" />
+                <ui:VisualElement class="control-row">
+                    <ui:Button name="sourceSo" text="使用 SO" />
+                    <ui:Button name="sourceJson" text="JSON 示例" />
+                </ui:VisualElement>
+                <ui:VisualElement class="control-row">
+                    <ui:Button name="exportConfig" text="导出配置" />
+                    <ui:Button name="loadConfig" text="读取配置" />
+                </ui:VisualElement>
+                <ui:VisualElement class="control-row">
+                    <ui:Button name="saveProgress" text="保存进度" />
+                    <ui:Button name="loadProgress" text="读取进度" />
+                </ui:VisualElement>
+            </ui:ScrollView>
+        </ui:VisualElement>
+        <ui:Label name="statusLabel" text="选择卡片投入天赋点。" class="status-message" />
+    </ui:VisualElement>
+</ui:UXML>

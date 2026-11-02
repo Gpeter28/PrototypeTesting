@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: GeneralCamp
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 14
   displayName: "\u589E\u5EFA \xB7 \u5C06\u519B\u8425\u5730"
   description: "\u589E\u5EFA\u5C06\u519B\u8425\u5730\uFF0C\u6D3E\u51FA 1 \u540D\u91CD\u7532\u5C06\u519B\uFF0C\u8FD1\u6218\u8303\u56F4\u4F24\u5BB3 {damage}\u3002\u5728\u573A\u4E0A\u9650 {cap}\uFF0C\u9635\u4EA1\u540E\u6309 {spawn} \u79D2\u95F4\u9694\u8865\u5145\u3002"

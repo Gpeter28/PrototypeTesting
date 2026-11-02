@@ -38255,7 +38255,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7288852e5da79d04cbaf4390dfe89c7d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.CityGate
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.CityGate
   clickArea: {fileID: 9128475863511117191}
   highlight: {fileID: 4975254273697868908}
 --- !u!61 &9128475863511117191
@@ -42678,7 +42678,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b9dc075b58a1a94e8124748f9513982, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.BattlefieldLayout
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.BattlefieldLayout
   playerBounds:
     serializedVersion: 2
     x: -9.7
@@ -42697,7 +42697,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8aa0cdfa3767616488b263358e7228ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.TownVisitController
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TownVisitController
   battleView: {fileID: 1377357702621565410}
   townView: {fileID: 2843971301186544345}
   travelDuration: 0.85

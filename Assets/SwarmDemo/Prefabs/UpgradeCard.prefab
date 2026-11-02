@@ -274,7 +274,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfc139f1faf6d444972728344a92dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeCardView
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
   button: {fileID: 7262028714391127942}
   title: {fileID: 3674009569102575874}
   description: {fileID: 6085959301257086870}

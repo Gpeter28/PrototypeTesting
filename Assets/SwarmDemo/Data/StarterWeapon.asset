@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce8346457ba302745b81aeb336182ccd, type: 3}
   m_Name: StarterWeapon
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.WeaponDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.WeaponDefinition
   damage: 14
   fireInterval: 0.42
   range: 16

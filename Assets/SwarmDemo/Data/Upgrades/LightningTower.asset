@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: LightningTower
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 11
   displayName: "\u589E\u5EFA \xB7 \u95EA\u7535\u5854"
   description: "\u57CE\u5899\u4E0A\u65B0\u589E 1 \u5EA7\u95EA\u7535\u5854\u3002\u6BCF {interval} \u79D2\u653B\u51FB\uFF0C\u521D\u59CB\u4F24\u5BB3 {damage}\uFF0C\u6700\u591A\u547D\u4E2D {chains} \u4E2A\u4E0D\u540C\u654C\u4EBA\uFF0C\u9010\u8DF3\u8870\u51CF\u3002"

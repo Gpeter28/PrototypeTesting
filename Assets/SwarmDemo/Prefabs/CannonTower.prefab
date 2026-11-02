@@ -483,7 +483,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f05d5780e74f54a4b851962bb9d4cde0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.SupportBuilding
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportBuilding
 --- !u!114 &2140448698832512792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,7 +495,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3cabbe9152fe5f748b4a55e143e2898c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.TowerWeapon
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TowerWeapon
   turret: {fileID: 2801330659209392992}
   muzzle: {fileID: 4392241033693390399}
 --- !u!1 &5314530041347760075

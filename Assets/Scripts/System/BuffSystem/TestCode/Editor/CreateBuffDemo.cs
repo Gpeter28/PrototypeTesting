@@ -9,7 +9,7 @@ namespace Peter28.System.BuffSystem
 {
     public static class CreateBuffDemo
     {
-        public const string Root = "Assets/System/BuffSystem/TestCode/Demo";
+        public const string Root = "Assets/Scripts/System/BuffSystem/TestCode/Demo";
 
         [MenuItem("Tools/Peter28/Buff System/Create Demo Assets And Scene")]
         public static void Create()
@@ -25,7 +25,7 @@ namespace Peter28.System.BuffSystem
                 return;
             }
 
-            AssetDatabase.CreateFolder("Assets/System/BuffSystem/TestCode", "Demo");
+            AssetDatabase.CreateFolder("Assets/Scripts/System/BuffSystem/TestCode", "Demo");
             var dot = BuffTestAssets.Make<DotDamageEffectDefinition>("{\"interval\":1,\"damage\":10,\"scaleWithStacks\":true}");
             var attribute = BuffTestAssets.Make<AttributeModifierEffectDefinition>("{\"attribute\":\"Attack\",\"percent\":0.2,\"scaleWithStacks\":true}");
             var area = BuffTestAssets.Make<PeriodicAreaDamageEffectDefinition>("{\"interval\":1,\"damage\":10,\"radius\":3,\"scaleWithStacks\":true}");

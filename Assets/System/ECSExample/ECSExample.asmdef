@@ -1,0 +1,10 @@
+{
+    "name": "Peter28.System.ECSExample",
+    "rootNamespace": "Peter28.System.ECSExample",
+    "references": [
+        "Unity.Entities",
+        "Unity.Mathematics",
+        "Unity.Collections"
+    ],
+    "allowUnsafeCode": true
+}

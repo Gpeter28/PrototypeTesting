@@ -1,0 +1,852 @@
+{
+    "Version": 1,
+    "Id": "adventurer",
+    "Name": "星火 · 冒险者天赋",
+    "MaxPlayerLevel": 70,
+    "FirstPointLevel": 1,
+    "PointsPerLevel": 1,
+    "PointsPerTier": 5,
+    "NormalTalentMaxRank": 8,
+    "Tiers": [
+        {
+            "Id": "tier_0",
+            "Name": "第 1 层 · 初燃",
+            "TierIndex": 0,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_0",
+                    "Name": "锋刃训练",
+                    "Description": "每级提升 1.5% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 1.5
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_0",
+                    "Name": "坚韧体魄",
+                    "Description": "每级提升 2% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_0",
+                    "Name": "灵能感知",
+                    "Description": "每级提升 1% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_1",
+            "Name": "第 2 层 · 磨砺",
+            "TierIndex": 1,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_1",
+                    "Name": "猎手直觉",
+                    "Description": "每级提升 1.6% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 1.600000023841858
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_1",
+                    "Name": "铁壁姿态",
+                    "Description": "每级提升 2.1% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.0999999046325684
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_1",
+                    "Name": "流光步法",
+                    "Description": "每级提升 1.1% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.100000023841858
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "major_10",
+            "Name": "大技能 · 10 级 / 初次觉醒",
+            "TierIndex": 0,
+            "RequiredSpentPoints": 10,
+            "RequiredPlayerLevel": 10,
+            "IsMajorSkillRow": true,
+            "Exclusive": true,
+            "Talents": [
+                {
+                    "Id": "major_10_0",
+                    "Name": "疾风斩",
+                    "Description": "解锁主动爆发技，对敌人造成范围打击。（演示只记录技能解锁）",
+                    "Symbol": "斩",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_10_0",
+                            "Label": "疾风斩 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_10_1",
+                    "Name": "圣盾术",
+                    "Description": "解锁主动守护技，获得护盾与减伤。（演示只记录技能解锁）",
+                    "Symbol": "御",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_10_1",
+                            "Label": "圣盾术 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_10_2",
+                    "Name": "雷霆印记",
+                    "Description": "解锁主动奥术技，触发持续法术领域。（演示只记录技能解锁）",
+                    "Symbol": "术",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_10_2",
+                            "Label": "雷霆印记 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_2",
+            "Name": "第 3 层 · 远行",
+            "TierIndex": 2,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_2",
+                    "Name": "穿甲技艺",
+                    "Description": "每级提升 1.7% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 1.7000000476837158
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_2",
+                    "Name": "生存本能",
+                    "Description": "每级提升 2.2% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.200000047683716
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_2",
+                    "Name": "回响符文",
+                    "Description": "每级提升 1.2% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.2000000476837158
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_3",
+            "Name": "第 4 层 · 聚势",
+            "TierIndex": 3,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_3",
+                    "Name": "破晓之刃",
+                    "Description": "每级提升 1.8% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 1.7999999523162842
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_3",
+                    "Name": "磐石之心",
+                    "Description": "每级提升 2.3% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.299999952316284
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_3",
+                    "Name": "凝神咏唱",
+                    "Description": "每级提升 1.3% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.2999999523162842
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_4",
+            "Name": "第 5 层 · 破阵",
+            "TierIndex": 4,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_4",
+                    "Name": "战意积蓄",
+                    "Description": "每级提升 1.9% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 1.899999976158142
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_4",
+                    "Name": "重甲精通",
+                    "Description": "每级提升 2.4% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.4000000953674316
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_4",
+                    "Name": "元素共鸣",
+                    "Description": "每级提升 1.4% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.399999976158142
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_5",
+            "Name": "第 6 层 · 精进",
+            "TierIndex": 5,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_5",
+                    "Name": "迅捷连击",
+                    "Description": "每级提升 2% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_5",
+                    "Name": "复苏呼吸",
+                    "Description": "每级提升 2.5% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.5
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_5",
+                    "Name": "法力泉涌",
+                    "Description": "每级提升 1.5% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.5
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "major_30",
+            "Name": "大技能 · 30 级 / 进阶觉醒",
+            "TierIndex": 0,
+            "RequiredSpentPoints": 30,
+            "RequiredPlayerLevel": 30,
+            "IsMajorSkillRow": true,
+            "Exclusive": true,
+            "Talents": [
+                {
+                    "Id": "major_30_0",
+                    "Name": "战神降临",
+                    "Description": "解锁主动爆发技，对敌人造成范围打击。（演示只记录技能解锁）",
+                    "Symbol": "斩",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_30_0",
+                            "Label": "战神降临 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_30_1",
+                    "Name": "不屈堡垒",
+                    "Description": "解锁主动守护技，获得护盾与减伤。（演示只记录技能解锁）",
+                    "Symbol": "御",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_30_1",
+                            "Label": "不屈堡垒 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_30_2",
+                    "Name": "奥术风暴",
+                    "Description": "解锁主动奥术技，触发持续法术领域。（演示只记录技能解锁）",
+                    "Symbol": "术",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_30_2",
+                            "Label": "奥术风暴 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_6",
+            "Name": "第 7 层 · 觉醒",
+            "TierIndex": 6,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_6",
+                    "Name": "弱点洞察",
+                    "Description": "每级提升 2.1% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.0999999046325684
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_6",
+                    "Name": "守护誓约",
+                    "Description": "每级提升 2.6% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.5999999046325684
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_6",
+                    "Name": "秘术穿透",
+                    "Description": "每级提升 1.6% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.600000023841858
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_7",
+            "Name": "第 8 层 · 铸魂",
+            "TierIndex": 7,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_7",
+                    "Name": "烈焰锋芒",
+                    "Description": "每级提升 2.2% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.200000047683716
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_7",
+                    "Name": "不灭护盾",
+                    "Description": "每级提升 2.7% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.700000047683716
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_7",
+                    "Name": "时序掌握",
+                    "Description": "每级提升 1.7% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.7000000476837158
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_8",
+            "Name": "第 9 层 · 星轨",
+            "TierIndex": 8,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_8",
+                    "Name": "星陨冲击",
+                    "Description": "每级提升 2.3% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.299999952316284
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_8",
+                    "Name": "大地庇护",
+                    "Description": "每级提升 2.8% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.799999952316284
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_8",
+                    "Name": "奥术潮汐",
+                    "Description": "每级提升 1.8% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.7999999523162842
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_9",
+            "Name": "第 10 层 · 无畏",
+            "TierIndex": 9,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_9",
+                    "Name": "绝境反击",
+                    "Description": "每级提升 2.4% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.4000000953674316
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_9",
+                    "Name": "荆棘壁垒",
+                    "Description": "每级提升 2.9% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 2.9000000953674316
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_9",
+                    "Name": "星界回响",
+                    "Description": "每级提升 1.9% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 1.899999976158142
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_10",
+            "Name": "第 11 层 · 天穹",
+            "TierIndex": 10,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_10",
+                    "Name": "裂空之刃",
+                    "Description": "每级提升 2.5% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.5
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_10",
+                    "Name": "群星守望",
+                    "Description": "每级提升 3% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 3.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_10",
+                    "Name": "灵魂共振",
+                    "Description": "每级提升 2% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 2.0
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "tier_11",
+            "Name": "第 12 层 · 终焰",
+            "TierIndex": 11,
+            "RequiredSpentPoints": -1,
+            "RequiredPlayerLevel": 1,
+            "IsMajorSkillRow": false,
+            "Exclusive": false,
+            "Talents": [
+                {
+                    "Id": "offense_11",
+                    "Name": "无尽战意",
+                    "Description": "每级提升 2.6% 攻击加成。",
+                    "Symbol": "刃",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "attack_percent",
+                            "Label": "攻击加成 (%)",
+                            "AmountPerRank": 2.5999999046325684
+                        }
+                    ]
+                },
+                {
+                    "Id": "defense_11",
+                    "Name": "永恒壁垒",
+                    "Description": "每级提升 3.1% 生命加成。",
+                    "Symbol": "盾",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "health_percent",
+                            "Label": "生命加成 (%)",
+                            "AmountPerRank": 3.0999999046325684
+                        }
+                    ]
+                },
+                {
+                    "Id": "arcane_11",
+                    "Name": "无限灵光",
+                    "Description": "每级提升 2.1% 技能加速。",
+                    "Symbol": "灵",
+                    "MaxRank": 0,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "haste_percent",
+                            "Label": "技能加速 (%)",
+                            "AmountPerRank": 2.0999999046325684
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "Id": "major_60",
+            "Name": "大技能 · 60 级 / 终极觉醒",
+            "TierIndex": 0,
+            "RequiredSpentPoints": 60,
+            "RequiredPlayerLevel": 60,
+            "IsMajorSkillRow": true,
+            "Exclusive": true,
+            "Talents": [
+                {
+                    "Id": "major_60_0",
+                    "Name": "星陨审判",
+                    "Description": "解锁主动爆发技，对敌人造成范围打击。（演示只记录技能解锁）",
+                    "Symbol": "斩",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_60_0",
+                            "Label": "星陨审判 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_60_1",
+                    "Name": "永恒守望",
+                    "Description": "解锁主动守护技，获得护盾与减伤。（演示只记录技能解锁）",
+                    "Symbol": "御",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_60_1",
+                            "Label": "永恒守望 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                },
+                {
+                    "Id": "major_60_2",
+                    "Name": "时空裂隙",
+                    "Description": "解锁主动奥术技，触发持续法术领域。（演示只记录技能解锁）",
+                    "Symbol": "术",
+                    "MaxRank": 1,
+                    "PointCostPerRank": 1,
+                    "Effects": [
+                        {
+                            "StatId": "skill_60_2",
+                            "Label": "时空裂隙 已解锁",
+                            "AmountPerRank": 1.0
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "result": "Succeeded",
+  "platform": "StandaloneWindows64",
+  "outputPath": "G:/src/Unity6/PrototypeTesting/Builds/SpaceIncremental/SalvageProtocol.exe",
+  "totalSizeBytes": 248832071,
+  "buildTimeMs": 99781,
+  "totalWarnings": 491,
+  "totalErrors": 0
+}

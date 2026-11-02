@@ -240,7 +240,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e6213b79c2a8604a977057ead088039, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.SupportDirector
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportDirector
   towerSlots:
   - {fileID: 2079175522899884764}
   - {fileID: 6699173972834736869}

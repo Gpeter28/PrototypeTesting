@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: Split
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 2
   displayName: "\u88C2\u53D8\u5F39\u5934"
   description: "\u9996\u6B21\u547D\u4E2D\u4EA7\u751F\u5206\u88C2\u7BAD\uFF0C\u9996\u6B21 {firstCount} \u53D1\uFF0C\u4E4B\u540E\u6BCF\u7EA7 +{value} \u53D1\u3002\u5206\u88C2\u7BAD\u9020\u6210 {splitPercent}% \u4F24\u5BB3\u3002"
@@ -26,3 +26,21 @@ MonoBehaviour:
   projectileTint: {r: 1, g: 0.83, b: 0.38, a: 1}
   splitDamageMultiplier: 0.5
   splitSpread: 50
+  supportPrefab: {fileID: 0}
+  attackMode: 0
+  supportDamage: 5
+  attackInterval: 1
+  supportRange: 24
+  projectileSpeed: 24
+  supportProjectileSprite: {fileID: 0}
+  projectileSize: {x: 0.38, y: 0.1}
+  areaRadius: 2.3
+  chainTargets: 4
+  chainRange: 4
+  chainDamageMultiplier: 0.8
+  unitPrefab: {fileID: 0}
+  unitsPerWave: 3
+  maxUnits: 6
+  spawnInterval: 8
+  unitHealth: 45
+  unitSpeed: 3

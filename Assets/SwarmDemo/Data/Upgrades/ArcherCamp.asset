@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: ArcherCamp
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 13
   displayName: "\u589E\u5EFA \xB7 \u5F13\u5175\u8425\u5730"
   description: "\u589E\u5EFA\u5F13\u5175\u8425\u5730\uFF0C\u6BCF {spawn} \u79D2\u6D3E\u51FA {wave} \u540D\u53CB\u519B\uFF0C\u6BCF\u8425\u5728\u573A\u4E0A\u9650 {cap}\u3002\u5355\u6B21\u4F24\u5BB3 {damage}\uFF0C\u9635\u4EA1\u540E\u8865\u5145\u3002"

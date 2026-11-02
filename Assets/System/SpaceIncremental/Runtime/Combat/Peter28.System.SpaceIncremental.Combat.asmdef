@@ -1,0 +1,10 @@
+{
+    "name": "Peter28.System.SpaceIncremental.Combat",
+    "rootNamespace": "Peter28.System.SpaceIncremental",
+    "references": [
+        "Unity.Entities",
+        "Unity.Collections",
+        "Unity.Mathematics"
+    ],
+    "autoReferenced": true
+}

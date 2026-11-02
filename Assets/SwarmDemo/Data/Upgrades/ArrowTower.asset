@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: ArrowTower
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 9
   displayName: "\u589E\u5EFA \xB7 \u7BAD\u5854"
   description: "\u57CE\u5899\u4E0A\u65B0\u589E 1 \u5EA7\u7BAD\u5854\u3002\u6BCF {interval} \u79D2\u5C04\u51FB\uFF0C\u4F24\u5BB3 {damage}\u3002\u9AD8\u5C04\u901F\uFF0C\u6301\u7EED\u538B\u5236\u3002"

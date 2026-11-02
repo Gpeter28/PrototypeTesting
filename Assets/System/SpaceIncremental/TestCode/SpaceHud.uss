@@ -1,0 +1,224 @@
+.screen
+{
+    flex-grow: 1;
+    color: #eef0e6;
+    -unity-font-definition: url("project://database/Assets/SwarmDemo/Art/DemoChinese.ttf");
+    font-size: 14px;
+}
+.header
+{
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 24px;
+    height: 46px;
+    flex-direction: row;
+    align-items: center;
+    border-bottom-width: 1px;
+    border-bottom-color: #263b46;
+    padding-bottom: 16px;
+}
+.brand
+{
+    color: #9bc8cb;
+    font-size: 15px;
+    -unity-font-style: bold;
+    letter-spacing: 2px;
+}
+.status
+{
+    flex-grow: 1;
+    margin-left: 40px;
+    font-size: 11px;
+    color: #8e9fa7;
+    letter-spacing: 1px;
+}
+.bank
+{
+    color: #f4b46d;
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+.hero
+{
+    position: absolute;
+    left: 42px;
+    top: 125px;
+    width: 470px;
+}
+.eyebrow
+{
+    color: #9bc8cb;
+    letter-spacing: 2px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+.hero-title
+{
+    white-space: normal;
+    -unity-font-style: bold;
+    font-size: 66px;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+.description
+{
+    white-space: normal;
+    color: #a9bbc1;
+    font-size: 17px;
+    margin-bottom: 26px;
+}
+.primary
+{
+    align-self: flex-start;
+    min-width: 210px;
+    height: 48px;
+    border-width: 0;
+    border-radius: 0;
+    margin-left: 0;
+    background-color: #f3af69;
+    color: #111b24;
+    -unity-font-style: bold;
+    font-size: 15px;
+}
+.primary:hover
+{
+    background-color: #ffd299;
+}
+.flight-hero
+{
+    top: 105px;
+}
+.flight-hero .hero-title
+{
+    font-size: 23px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+.flight-hero .description
+{
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+.sidebar
+{
+    position: absolute;
+    right: 32px;
+    top: 98px;
+    bottom: 26px;
+    width: 310px;
+    padding: 20px;
+    background-color: rgba(11, 22, 33, 0.94);
+    border-left-width: 1px;
+    border-left-color: #2d454e;
+}
+.side-title
+{
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+.muted
+{
+    color: #8dabb6;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+.wrap
+{
+    white-space: normal;
+}
+.upgrade-scroll
+{
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 120px;
+    margin-bottom: 14px;
+}
+.upgrade
+{
+    margin: 0 0 6px 0;
+    padding: 10px 12px;
+    min-height: 61px;
+    white-space: normal;
+    -unity-text-align: middle-left;
+    font-size: 12px;
+    background-color: #203a47;
+    color: #e0ebe8;
+    border-width: 0;
+    border-radius: 0;
+}
+.upgrade:hover
+{
+    background-color: #315563;
+}
+.upgrade:disabled
+{
+    color: #8096a0;
+    background-color: #142733;
+}
+.telemetry
+{
+    font-size: 12px;
+    color: #b7cbd0;
+    white-space: normal;
+    padding-top: 14px;
+    border-top-width: 1px;
+    border-top-color: #2b414d;
+}
+.notice
+{
+    font-size: 12px;
+    margin-top: 14px;
+    color: #e7b983;
+}
+.bottom
+{
+    position: absolute;
+    left: 42px;
+    right: 390px;
+    bottom: 26px;
+}
+.meters
+{
+    flex-direction: row;
+    margin-bottom: 14px;
+}
+ProgressBar
+{
+    flex-grow: 1;
+    margin-right: 14px;
+    height: 27px;
+}
+ProgressBar .unity-progress-bar__background
+{
+    border-radius: 0;
+    background-color: #192d39;
+}
+ProgressBar .unity-progress-bar__progress
+{
+    border-radius: 0;
+    background-color: #397e81;
+}
+ProgressBar .unity-progress-bar__title
+{
+    color: #eff2e9;
+    font-size: 11px;
+}
+.hull .unity-progress-bar__progress
+{
+    background-color: #527a97;
+}
+.cargo .unity-progress-bar__progress
+{
+    background-color: #9b7348;
+}
+.controls
+{
+    color: #8ba4af;
+    font-size: 11px;
+    white-space: normal;
+}
+.hidden
+{
+    display: none;
+}

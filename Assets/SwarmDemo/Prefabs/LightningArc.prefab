@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: add198f41e1b52d47bf74c794d57dbc1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.LightningArc
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.LightningArc
   line: {fileID: 4217181955389335873}
   duration: 0.18
 --- !u!120 &4217181955389335873

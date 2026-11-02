@@ -186,7 +186,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0331b7b2e1579184782e8f9796728a33, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.SupportHud
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportHud
   summary: {fileID: 8065611775434138722}
   recruitButton: {fileID: 5060552228572977368}
 --- !u!1 &163506971941572047
@@ -2382,7 +2382,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2814ac41ba2c4bf40878b73d71a71b3d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.DemoHud
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.DemoHud
   health: {fileID: 5471269903311442388}
   healthFill: {fileID: 5988588206198658488}
   timer: {fileID: 3019796759334267870}
@@ -6224,7 +6224,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f60ce5f1c70a0864abca9628f46b174f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.TownHud
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TownHud
   gateHint: {fileID: 2561731380911924085}
   townPanel: {fileID: 979862412950349432}
   returnButton: {fileID: 3087160639611991553}
@@ -7125,7 +7125,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfc139f1faf6d444972728344a92dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeCardView
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
 --- !u!224 &6231387297373876060 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 454647524450371784, guid: c03d505a8b2832d44b50211736e2d70b, type: 3}
@@ -7298,7 +7298,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfc139f1faf6d444972728344a92dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeCardView
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
 --- !u!224 &5881274119799319916 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 454647524450371784, guid: c03d505a8b2832d44b50211736e2d70b, type: 3}
@@ -7471,7 +7471,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cfc139f1faf6d444972728344a92dbe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeCardView
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
 --- !u!224 &7838223265061309006 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 454647524450371784, guid: c03d505a8b2832d44b50211736e2d70b, type: 3}

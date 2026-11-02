@@ -11,6 +11,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9cc9dcea76d22a440abacaf6f77cfc0e, type: 3}
   m_Name: SineTrajectory
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.SineTrajectoryTemplate
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SineTrajectoryTemplate
   amplitude: 0.6
   frequency: 2

@@ -11,4 +11,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 518895efe58f0fc47b7719b1d6a5ce0f, type: 3}
   m_Name: StraightTrajectory
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.StraightTrajectoryTemplate
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.StraightTrajectoryTemplate

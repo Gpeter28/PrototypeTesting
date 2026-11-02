@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5284dbaf7a7cf6943be6b251ff757d45, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.ImpactPulse
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.ImpactPulse
   visual: {fileID: 7985761124160866888}
 --- !u!1 &5679924806238065768
 GameObject:

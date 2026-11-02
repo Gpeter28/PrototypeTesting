@@ -138,7 +138,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a8f1b0f86897654b8d123ce70145f74, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.Projectile
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.Projectile
   view: {fileID: 790618980233047583}
 --- !u!114 &790618980233047583
 MonoBehaviour:
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8797eb626a8d054fa6f559edb77c0d2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.ProjectileView
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.ProjectileView
   body: {fileID: 2814485994540673990}
   tail: {fileID: 191266420313345903}
 --- !u!1 &4498962718194548197

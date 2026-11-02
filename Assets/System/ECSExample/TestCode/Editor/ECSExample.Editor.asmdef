@@ -1,0 +1,13 @@
+{
+    "name": "Peter28.System.ECSExample.Editor",
+    "rootNamespace": "Peter28.System.ECSExample",
+    "references": [
+        "Peter28.System.ECSExample",
+        "Unity.Entities",
+        "Unity.Mathematics",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

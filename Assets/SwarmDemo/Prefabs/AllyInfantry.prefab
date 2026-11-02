@@ -358,7 +358,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4cbcc1b98ce8f474ba5f7e36642f7bcb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.AllyAgent
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.AllyAgent
   body: {fileID: 7772603651373681324}
   weaponPivot: {fileID: 7317933836544665574}
 --- !u!1 &6432530163999025708

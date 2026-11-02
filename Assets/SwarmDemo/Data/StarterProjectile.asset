@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7b87f57122708a94297cf972990bc7e2, type: 3}
   m_Name: StarterProjectile
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.ProjectileDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.ProjectileDefinition
   speed: 18
   lifetime: 2
   maxDistance: 36

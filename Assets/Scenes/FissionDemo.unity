@@ -202,6 +202,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9162369149456207526, guid: a81cd997926f43b4cbb9239d01f1b8bf, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportDirector
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -217,7 +221,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e6213b79c2a8604a977057ead088039, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.SupportDirector
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportDirector
 --- !u!1 &616724806
 GameObject:
   m_ObjectHideFlags: 0
@@ -379,6 +383,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 604538791509510361, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.DemoHud
+      objectReference: {fileID: 0}
     - target: {fileID: 639975890081854167, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4291290861
@@ -394,6 +402,10 @@ PrefabInstance:
     - target: {fileID: 916099345903003435, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 1461177148903979746, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
       objectReference: {fileID: 0}
     - target: {fileID: 1648756932684156986, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -407,6 +419,10 @@ PrefabInstance:
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 2963273726951316928, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
+      objectReference: {fileID: 0}
     - target: {fileID: 3019796759334267870, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4291290861
@@ -418,6 +434,10 @@ PrefabInstance:
     - target: {fileID: 3198875946529063653, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_Name
       value: Hud
+      objectReference: {fileID: 0}
+    - target: {fileID: 3385448926942437360, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
       objectReference: {fileID: 0}
     - target: {fileID: 5096856911411511158, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -515,6 +535,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 6241387150878518754, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportHud
+      objectReference: {fileID: 0}
     - target: {fileID: 6440141539761242934, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4291290861
@@ -570,6 +594,10 @@ PrefabInstance:
     - target: {fileID: 8644223594269828296, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
+      objectReference: {fileID: 0}
+    - target: {fileID: 8860556411886111876, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TownHud
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -586,7 +614,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2814ac41ba2c4bf40878b73d71a71b3d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.DemoHud
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.DemoHud
 --- !u!1 &1354220254
 GameObject:
   m_ObjectHideFlags: 0
@@ -626,6 +654,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1984670236204948320, guid: 739f9b58b68b84346beb4cf0cab1c6e1, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TownVisitController
+      objectReference: {fileID: 0}
+    - target: {fileID: 3836887250692344975, guid: 739f9b58b68b84346beb4cf0cab1c6e1, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.BattlefieldLayout
+      objectReference: {fileID: 0}
+    - target: {fileID: 6061447672118351238, guid: 739f9b58b68b84346beb4cf0cab1c6e1, type: 3}
+      propertyPath: m_EditorClassIdentifier
+      value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.CityGate
+      objectReference: {fileID: 0}
     - target: {fileID: 7650410853299533518, guid: 739f9b58b68b84346beb4cf0cab1c6e1, type: 3}
       propertyPath: m_Name
       value: CitadelWorld
@@ -685,7 +725,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8aa0cdfa3767616488b263358e7228ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.TownVisitController
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.TownVisitController
 --- !u!114 &1409226823 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3836887250692344975, guid: 739f9b58b68b84346beb4cf0cab1c6e1, type: 3}
@@ -696,7 +736,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3b9dc075b58a1a94e8124748f9513982, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.BattlefieldLayout
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.BattlefieldLayout
 --- !u!1 &1573048943
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,7 +766,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0504a0406bff1d14bb438f03970805ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.DemoGame
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.DemoGame
   weaponDefinition: {fileID: 11400000, guid: b720cb4988b796241a8d94c781efcf4d, type: 2}
   arenaCamera: {fileID: 616724807}
   runDuration: 180

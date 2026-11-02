@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a31b81e10a118de488631b18dd2b40f7, type: 3}
+  m_Name: SpaceUpgradeTree
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.UpgradeTreeSystem.UpgradeTreeAsset
+  Title: "\u6253\u635E\u6218\u673A\u6539\u88C5"
+  RootId: space.hull.core
+  Nodes:
+  - Id: space.hull.core
+    Title: "\u6253\u635E\u6267\u7167"
+    Description: "\u57FA\u7840\u6218\u673A\u4E0E\u81EA\u52A8\u56DE\u6536\u534F\u8BAE"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: 0, y: 0}
+    Cost: 45
+    CostGrowth: 1.6
+    MaxLevel: 1
+    StartsUnlocked: 1
+    PrerequisiteMode: 0
+    Prerequisites: []
+    ConditionMode: 0
+    Conditions: []
+    Effects: []
+  - Id: space.weapon.damage
+    Title: "\u78C1\u8F68\u70AE"
+    Description: "\u4F24\u5BB3 +4"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: -240, y: -160}
+    Cost: 24
+    CostGrowth: 1.55
+    MaxLevel: 12
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: damage
+      Amount: 1
+  - Id: space.weapon.cycle
+    Title: "\u5FAA\u73AF\u52A0\u901F"
+    Description: "\u5C04\u901F\u7CFB\u6570 +15%"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: 0, y: -240}
+    Cost: 30
+    CostGrowth: 1.55
+    MaxLevel: 10
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: fireRate
+      Amount: 1
+  - Id: space.cargo
+    Title: "\u6269\u5C55\u8D27\u8231"
+    Description: "\u6253\u635E\u5BB9\u91CF +8"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: 240, y: -160}
+    Cost: 32
+    CostGrowth: 1.55
+    MaxLevel: 12
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: cargo
+      Amount: 1
+  - Id: space.fuel
+    Title: "\u71C3\u6599\u50A8\u5907"
+    Description: "\u51FA\u822A\u65F6\u95F4 +10 \u79D2"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: 240, y: 100}
+    Cost: 38
+    CostGrowth: 1.55
+    MaxLevel: 10
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: fuel
+      Amount: 1
+  - Id: space.armor
+    Title: "\u8239\u4F53\u52A0\u56FA"
+    Description: "\u8239\u4F53\u4E0A\u9650 +20"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: 0, y: 240}
+    Cost: 30
+    CostGrowth: 1.55
+    MaxLevel: 10
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: hull
+      Amount: 1
+  - Id: space.salvage
+    Title: "\u7CBE\u5BC6\u56DE\u6536"
+    Description: "\u6B8B\u9AB8\u4EF7\u503C +15%"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: -240, y: 100}
+    Cost: 44
+    CostGrowth: 1.55
+    MaxLevel: 10
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.hull.core
+      Level: 1
+    ConditionMode: 0
+    Conditions: []
+    Effects:
+    - Stat: salvage
+      Amount: 1
+  - Id: space.drones
+    Title: "\u81EA\u52A8\u50DA\u673A"
+    Description: "\u589E\u52A0\u4E00\u67B6\u81EA\u52A8\u653B\u51FB\u50DA\u673A"
+    Symbol: +
+    Icon: {fileID: 0}
+    Position: {x: -450, y: -160}
+    Cost: 90
+    CostGrowth: 1.55
+    MaxLevel: 3
+    StartsUnlocked: 0
+    PrerequisiteMode: 0
+    Prerequisites:
+    - NodeId: space.weapon.damage
+      Level: 2
+    ConditionMode: 0
+    Conditions:
+    - Kind: 2
+      Label: "\u5B8C\u6210\u4E24\u6B21\u51FA\u822A"
+      Key: completed_runs
+      Amount: 2
+    Effects:
+    - Stat: drones
+      Amount: 1

@@ -1,0 +1,78 @@
+.header {
+    position: absolute;
+    top: 25px;
+    left: 32px;
+    right: 32px;
+    flex-direction: row;
+    justify-content: space-between;
+    color: rgb(223, 216, 194);
+    font-size: 15px;
+}
+.brand {
+    font-size: 23px;
+    -unity-font-style: bold;
+    color: rgb(100, 225, 220);
+}
+.message {
+    position: absolute;
+    top: 78px;
+    left: 32px;
+    color: rgb(197, 205, 202);
+    font-size: 15px;
+}
+.title {
+    font-size: 28px;
+    -unity-font-style: bold;
+    color: rgb(246, 219, 159);
+    margin-bottom: 8px;
+}
+.bottom {
+    position: absolute;
+    bottom: 26px;
+    left: 32px;
+    color: rgb(223, 229, 224);
+    font-size: 15px;
+}
+ProgressBar {
+    width: 300px;
+    height: 26px;
+    margin-bottom: 14px;
+}
+.unity-progress-bar__progress {
+    background-color: rgb(45, 150, 143);
+}
+.unity-progress-bar__background {
+    background-color: rgb(18, 29, 35);
+}
+.compass {
+    position: absolute;
+    right: 32px;
+    bottom: 28px;
+    color: rgb(106, 229, 220);
+    font-size: 20px;
+    -unity-text-align: middle-right;
+}
+.choices {
+    position: absolute;
+    top: 43%;
+    left: 12%;
+    right: 12%;
+    flex-direction: row;
+    justify-content: center;
+}
+.choices Button {
+    width: 240px;
+    height: 125px;
+    margin-left: 10px;
+    margin-right: 10px;
+    background-color: rgb(17, 36, 41);
+    color: rgb(238, 218, 174);
+    border-color: rgb(83, 173, 164);
+    border-width: 2px;
+    border-radius: 6px;
+    font-size: 19px;
+    white-space: normal;
+}
+.choices Button:hover {
+    background-color: rgb(32, 73, 77);
+}

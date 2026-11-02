@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4ef11df4280e09945b256866bbfba214, type: 3}
   m_Name: Multishot
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.UpgradeDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 0
   displayName: "\u6247\u5F62\u5F39\u5E55"
   description: "\u6BCF\u6B21\u5C04\u51FB\u589E\u52A0 {value} \u53D1\u5F29\u77E2\uFF0C\u6247\u5F62\u89D2\u5EA6\u589E\u52A0 {angle} \u5EA6\u3002"
@@ -26,3 +26,21 @@ MonoBehaviour:
   projectileTint: {r: 0.55, g: 0.7, b: 1, a: 1}
   splitDamageMultiplier: 0.5
   splitSpread: 50
+  supportPrefab: {fileID: 0}
+  attackMode: 0
+  supportDamage: 5
+  attackInterval: 1
+  supportRange: 24
+  projectileSpeed: 24
+  supportProjectileSprite: {fileID: 0}
+  projectileSize: {x: 0.38, y: 0.1}
+  areaRadius: 2.3
+  chainTargets: 4
+  chainRange: 4
+  chainDamageMultiplier: 0.8
+  unitPrefab: {fileID: 0}
+  unitsPerWave: 3
+  maxUnits: 6
+  spawnInterval: 8
+  unitHealth: 45
+  unitSpeed: 3

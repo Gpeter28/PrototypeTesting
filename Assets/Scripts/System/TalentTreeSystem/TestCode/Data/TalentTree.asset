@@ -1,0 +1,594 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00d5b04e5ded7ef44a375d0d9cda9bdc, type: 3}
+  m_Name: TalentTree
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.TalentTreeSystem.TalentTreeAsset
+  Data:
+    Version: 1
+    Id: adventurer
+    Name: "\u661F\u706B \xB7 \u5192\u9669\u8005\u5929\u8D4B"
+    MaxPlayerLevel: 70
+    FirstPointLevel: 1
+    PointsPerLevel: 1
+    PointsPerTier: 5
+    NormalTalentMaxRank: 8
+    Tiers:
+    - Id: tier_0
+      Name: "\u7B2C 1 \u5C42 \xB7 \u521D\u71C3"
+      TierIndex: 0
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_0
+        Name: "\u950B\u5203\u8BAD\u7EC3"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.5% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 1.5
+      - Id: defense_0
+        Name: "\u575A\u97E7\u4F53\u9B44"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2
+      - Id: arcane_0
+        Name: "\u7075\u80FD\u611F\u77E5"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1
+    - Id: tier_1
+      Name: "\u7B2C 2 \u5C42 \xB7 \u78E8\u783A"
+      TierIndex: 1
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_1
+        Name: "\u730E\u624B\u76F4\u89C9"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.6% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 1.6
+      - Id: defense_1
+        Name: "\u94C1\u58C1\u59FF\u6001"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.1% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.1
+      - Id: arcane_1
+        Name: "\u6D41\u5149\u6B65\u6CD5"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.1% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.1
+    - Id: major_10
+      Name: "\u5927\u6280\u80FD \xB7 10 \u7EA7 / \u521D\u6B21\u89C9\u9192"
+      TierIndex: 0
+      RequiredSpentPoints: 10
+      RequiredPlayerLevel: 10
+      IsMajorSkillRow: 1
+      Exclusive: 1
+      Talents:
+      - Id: major_10_0
+        Name: "\u75BE\u98CE\u65A9"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u7206\u53D1\u6280\uFF0C\u5BF9\u654C\u4EBA\u9020\u6210\u8303\u56F4\u6253\u51FB\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u65A9"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_10_0
+          Label: "\u75BE\u98CE\u65A9 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_10_1
+        Name: "\u5723\u76FE\u672F"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5B88\u62A4\u6280\uFF0C\u83B7\u5F97\u62A4\u76FE\u4E0E\u51CF\u4F24\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u5FA1"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_10_1
+          Label: "\u5723\u76FE\u672F \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_10_2
+        Name: "\u96F7\u9706\u5370\u8BB0"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5965\u672F\u6280\uFF0C\u89E6\u53D1\u6301\u7EED\u6CD5\u672F\u9886\u57DF\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u672F"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_10_2
+          Label: "\u96F7\u9706\u5370\u8BB0 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+    - Id: tier_2
+      Name: "\u7B2C 3 \u5C42 \xB7 \u8FDC\u884C"
+      TierIndex: 2
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_2
+        Name: "\u7A7F\u7532\u6280\u827A"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.7% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 1.7
+      - Id: defense_2
+        Name: "\u751F\u5B58\u672C\u80FD"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.2% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.2
+      - Id: arcane_2
+        Name: "\u56DE\u54CD\u7B26\u6587"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.2% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.2
+    - Id: tier_3
+      Name: "\u7B2C 4 \u5C42 \xB7 \u805A\u52BF"
+      TierIndex: 3
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_3
+        Name: "\u7834\u6653\u4E4B\u5203"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.8% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 1.8
+      - Id: defense_3
+        Name: "\u78D0\u77F3\u4E4B\u5FC3"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.3% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.3
+      - Id: arcane_3
+        Name: "\u51DD\u795E\u548F\u5531"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.3% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.3
+    - Id: tier_4
+      Name: "\u7B2C 5 \u5C42 \xB7 \u7834\u9635"
+      TierIndex: 4
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_4
+        Name: "\u6218\u610F\u79EF\u84C4"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.9% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 1.9
+      - Id: defense_4
+        Name: "\u91CD\u7532\u7CBE\u901A"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.4% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.4
+      - Id: arcane_4
+        Name: "\u5143\u7D20\u5171\u9E23"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.4% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.4
+    - Id: tier_5
+      Name: "\u7B2C 6 \u5C42 \xB7 \u7CBE\u8FDB"
+      TierIndex: 5
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_5
+        Name: "\u8FC5\u6377\u8FDE\u51FB"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2
+      - Id: defense_5
+        Name: "\u590D\u82CF\u547C\u5438"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.5% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.5
+      - Id: arcane_5
+        Name: "\u6CD5\u529B\u6CC9\u6D8C"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.5% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.5
+    - Id: major_30
+      Name: "\u5927\u6280\u80FD \xB7 30 \u7EA7 / \u8FDB\u9636\u89C9\u9192"
+      TierIndex: 0
+      RequiredSpentPoints: 30
+      RequiredPlayerLevel: 30
+      IsMajorSkillRow: 1
+      Exclusive: 1
+      Talents:
+      - Id: major_30_0
+        Name: "\u6218\u795E\u964D\u4E34"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u7206\u53D1\u6280\uFF0C\u5BF9\u654C\u4EBA\u9020\u6210\u8303\u56F4\u6253\u51FB\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u65A9"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_30_0
+          Label: "\u6218\u795E\u964D\u4E34 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_30_1
+        Name: "\u4E0D\u5C48\u5821\u5792"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5B88\u62A4\u6280\uFF0C\u83B7\u5F97\u62A4\u76FE\u4E0E\u51CF\u4F24\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u5FA1"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_30_1
+          Label: "\u4E0D\u5C48\u5821\u5792 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_30_2
+        Name: "\u5965\u672F\u98CE\u66B4"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5965\u672F\u6280\uFF0C\u89E6\u53D1\u6301\u7EED\u6CD5\u672F\u9886\u57DF\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u672F"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_30_2
+          Label: "\u5965\u672F\u98CE\u66B4 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+    - Id: tier_6
+      Name: "\u7B2C 7 \u5C42 \xB7 \u89C9\u9192"
+      TierIndex: 6
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_6
+        Name: "\u5F31\u70B9\u6D1E\u5BDF"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.1% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.1
+      - Id: defense_6
+        Name: "\u5B88\u62A4\u8A93\u7EA6"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.6% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.6
+      - Id: arcane_6
+        Name: "\u79D8\u672F\u7A7F\u900F"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.6% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.6
+    - Id: tier_7
+      Name: "\u7B2C 8 \u5C42 \xB7 \u94F8\u9B42"
+      TierIndex: 7
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_7
+        Name: "\u70C8\u7130\u950B\u8292"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.2% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.2
+      - Id: defense_7
+        Name: "\u4E0D\u706D\u62A4\u76FE"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.7% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.7
+      - Id: arcane_7
+        Name: "\u65F6\u5E8F\u638C\u63E1"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.7% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.7
+    - Id: tier_8
+      Name: "\u7B2C 9 \u5C42 \xB7 \u661F\u8F68"
+      TierIndex: 8
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_8
+        Name: "\u661F\u9668\u51B2\u51FB"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.3% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.3
+      - Id: defense_8
+        Name: "\u5927\u5730\u5E87\u62A4"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.8% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.8
+      - Id: arcane_8
+        Name: "\u5965\u672F\u6F6E\u6C50"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.8% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.8
+    - Id: tier_9
+      Name: "\u7B2C 10 \u5C42 \xB7 \u65E0\u754F"
+      TierIndex: 9
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_9
+        Name: "\u7EDD\u5883\u53CD\u51FB"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.4% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.4
+      - Id: defense_9
+        Name: "\u8346\u68D8\u58C1\u5792"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.9% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 2.9
+      - Id: arcane_9
+        Name: "\u661F\u754C\u56DE\u54CD"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 1.9% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 1.9
+    - Id: tier_10
+      Name: "\u7B2C 11 \u5C42 \xB7 \u5929\u7A79"
+      TierIndex: 10
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_10
+        Name: "\u88C2\u7A7A\u4E4B\u5203"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.5% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.5
+      - Id: defense_10
+        Name: "\u7FA4\u661F\u5B88\u671B"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 3% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 3
+      - Id: arcane_10
+        Name: "\u7075\u9B42\u5171\u632F"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 2
+    - Id: tier_11
+      Name: "\u7B2C 12 \u5C42 \xB7 \u7EC8\u7130"
+      TierIndex: 11
+      RequiredSpentPoints: -1
+      RequiredPlayerLevel: 1
+      IsMajorSkillRow: 0
+      Exclusive: 0
+      Talents:
+      - Id: offense_11
+        Name: "\u65E0\u5C3D\u6218\u610F"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.6% \u653B\u51FB\u52A0\u6210\u3002"
+        Symbol: "\u5203"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: attack_percent
+          Label: "\u653B\u51FB\u52A0\u6210 (%)"
+          AmountPerRank: 2.6
+      - Id: defense_11
+        Name: "\u6C38\u6052\u58C1\u5792"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 3.1% \u751F\u547D\u52A0\u6210\u3002"
+        Symbol: "\u76FE"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: health_percent
+          Label: "\u751F\u547D\u52A0\u6210 (%)"
+          AmountPerRank: 3.1
+      - Id: arcane_11
+        Name: "\u65E0\u9650\u7075\u5149"
+        Description: "\u6BCF\u7EA7\u63D0\u5347 2.1% \u6280\u80FD\u52A0\u901F\u3002"
+        Symbol: "\u7075"
+        MaxRank: 0
+        PointCostPerRank: 1
+        Effects:
+        - StatId: haste_percent
+          Label: "\u6280\u80FD\u52A0\u901F (%)"
+          AmountPerRank: 2.1
+    - Id: major_60
+      Name: "\u5927\u6280\u80FD \xB7 60 \u7EA7 / \u7EC8\u6781\u89C9\u9192"
+      TierIndex: 0
+      RequiredSpentPoints: 60
+      RequiredPlayerLevel: 60
+      IsMajorSkillRow: 1
+      Exclusive: 1
+      Talents:
+      - Id: major_60_0
+        Name: "\u661F\u9668\u5BA1\u5224"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u7206\u53D1\u6280\uFF0C\u5BF9\u654C\u4EBA\u9020\u6210\u8303\u56F4\u6253\u51FB\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u65A9"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_60_0
+          Label: "\u661F\u9668\u5BA1\u5224 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_60_1
+        Name: "\u6C38\u6052\u5B88\u671B"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5B88\u62A4\u6280\uFF0C\u83B7\u5F97\u62A4\u76FE\u4E0E\u51CF\u4F24\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u5FA1"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_60_1
+          Label: "\u6C38\u6052\u5B88\u671B \u5DF2\u89E3\u9501"
+          AmountPerRank: 1
+      - Id: major_60_2
+        Name: "\u65F6\u7A7A\u88C2\u9699"
+        Description: "\u89E3\u9501\u4E3B\u52A8\u5965\u672F\u6280\uFF0C\u89E6\u53D1\u6301\u7EED\u6CD5\u672F\u9886\u57DF\u3002\uFF08\u6F14\u793A\u53EA\u8BB0\u5F55\u6280\u80FD\u89E3\u9501\uFF09"
+        Symbol: "\u672F"
+        MaxRank: 1
+        PointCostPerRank: 1
+        Effects:
+        - StatId: skill_60_2
+          Label: "\u65F6\u7A7A\u88C2\u9699 \u5DF2\u89E3\u9501"
+          AmountPerRank: 1

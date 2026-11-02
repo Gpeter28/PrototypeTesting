@@ -233,7 +233,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2145bd92d8b698846bfe26f9866028d7, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwarmDemo.EnemyAgent
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.EnemyAgent
   body: {fileID: 554950907834441993}
 --- !u!1 &5267654392121126998
 GameObject:

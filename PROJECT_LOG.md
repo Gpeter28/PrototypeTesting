@@ -174,3 +174,8 @@
 - 在 [AGENTS.md](AGENTS.md) 加入任务导航，建立 [ARCHITECTURE.md](ARCHITECTURE.md) 与 [docs](docs/index.md) 文档目录。整理架构、界面、设计和执行计划入口，并链接现有模块说明。
 - 为 [6 个玩法原型](docs/product-specs/index.md)梳理核心循环、场景与源码入口，为 [18 个系统与技术实验](docs/systems/index.md)记录职责、运行流程、演示或验证入口。
 - 静态检查通过。核对了 21 份 Markdown 的入口可达性、231 个文档和导航内的本地链接及锚点，并用实际模块目录核对覆盖范围。本次工作仅涉及文档，Unity 运行验证未执行。文档交付无待办事项。
+
+### 2026-12-09 · 添加 GitHub 仓库 README
+
+- 新增根目录 [README.md](README.md)，概述 6 个玩法原型与 18 个系统和技术实验，并提供 Unity 打开方式及文档导航。
+- 核对了 README 的 13 个本地链接和项目编辑器版本。仅涉及文档，未运行 Unity，无待办事项。

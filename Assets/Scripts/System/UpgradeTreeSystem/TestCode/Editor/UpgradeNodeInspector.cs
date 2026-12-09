@@ -73,7 +73,7 @@ namespace Peter28.System.UpgradeTreeSystem
             Add(new HelpBox("StoryChapter：到达章节；StoryFlag：完成指定剧情标记；Counter：累计数量。前置组与附加条件组之间始终为 AND。", HelpBoxMessageType.Info));
             Field(data, "Conditions", "附加条件列表");
             Section("每级升级效果");
-            Add(new HelpBox("属性键：efficiency 节能等级；speed 速度等级；radius 范围等级；helpers 钓手人数；energy 每份能量；bait 备用鱼饵数。支持一个节点包含多个效果。", HelpBoxMessageType.Info));
+            Add(new HelpBox("钓鱼属性键：efficiency 节能等级；speed 速度等级；radius 范围等级；helpers 钓手人数；energy 每份能量；bait 备用鱼饵数；population 鱼群容量；restock 补充速度加成（0.25 = +25%）。支持自定义键与一个节点包含多个效果。", HelpBoxMessageType.Info));
             Field(data, "Effects", "效果列表");
             Section("编辑操作");
             Add(new Button(owner.AddChild)

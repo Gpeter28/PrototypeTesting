@@ -47,13 +47,25 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
         public string GetDescription()
         {
+            float damage = supportDamage;
+            if (unitPrefab != null && unitPrefab.MeleeSkill != null)
+            {
+                damage = 0f;
+                foreach (var hit in unitPrefab.MeleeSkill.Hits)
+                {
+                    if (hit != null)
+                    {
+                        damage += hit.Damage;
+                    }
+                }
+            }
             return description.Replace("{value}", valuePerRank.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{percent}", (valuePerRank * 100).ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{base}", baseValue.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{angle}", spreadPerRank.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{firstCount}", (baseValue + valuePerRank).ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{splitPercent}", (splitDamageMultiplier * 100).ToString("0.##", CultureInfo.InvariantCulture))
-                .Replace("{damage}", supportDamage.ToString("0.##", CultureInfo.InvariantCulture))
+                .Replace("{damage}", damage.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{interval}", attackInterval.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{radius}", areaRadius.ToString("0.##", CultureInfo.InvariantCulture))
                 .Replace("{chains}", chainTargets.ToString(CultureInfo.InvariantCulture))

@@ -8,6 +8,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
         [SerializeField] private Transform muzzle;
         private DemoGame game;
         private UpgradeDefinition definition;
+        private CitadelBuildingMotion motion;
         private float cooldown;
         public int ShotsFired { get; private set; }
 
@@ -15,6 +16,17 @@ namespace Peter28.Games.Prototype.SwarmDemo
         {
             game = owner;
             definition = data;
+            if (game.battlefield)
+            {
+                foreach (var renderer in turret.GetComponentsInChildren<SpriteRenderer>())
+                {
+                    if (renderer.enabled && renderer.sprite)
+                    {
+                        motion = new CitadelBuildingMotion(renderer, data.kind);
+                        break;
+                    }
+                }
+            }
         }
 
         private void Update()
@@ -23,6 +35,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
             {
                 return;
             }
+            motion?.Advance(Time.deltaTime);
             cooldown -= Time.deltaTime;
             var target = game.FindTarget(transform.position, definition.supportRange);
             if (!target)
@@ -36,7 +49,10 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 return;
             }
             cooldown = Mathf.Max(.05f, definition.attackInterval);
-            SupportAttack.Fire(game, definition, transform, muzzle.position, target);
+            if (SupportAttack.Fire(game, definition, transform, muzzle.position, target))
+            {
+                motion?.Trigger();
+            }
             ShotsFired++;
         }
     }

@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 using UnityEditor;
 using UnityEngine;
 
@@ -18,6 +18,7 @@ public static class PreviewSupport
         EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
         game.Player.TestInvulnerable = true;
         game.StartRun();
+        game.hud.Guide?.Cancel();
         foreach (var definition in game.upgrades.Where(item => item.supportPrefab))
         {
             if (game.Rank(definition.kind) == 0)

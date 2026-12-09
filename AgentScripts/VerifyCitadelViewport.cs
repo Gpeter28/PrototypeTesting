@@ -1,7 +1,7 @@
 using System;
 using System.Reflection;
 using System.Threading.Tasks;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 using UnityEditor;
 using UnityEngine;
 
@@ -38,7 +38,7 @@ public static class VerifyCitadelViewport
                 if (Mathf.Abs(corners[0].x - viewport.xMin) > 2 || Mathf.Abs(corners[0].y - viewport.yMin) > 2
                     || Mathf.Abs(corners[2].x - viewport.xMax) > 2 || Mathf.Abs(corners[2].y - viewport.yMax) > 2)
                 {
-                    throw new Exception("HUD and battlefield viewport do not align at " + Screen.width + "x" + Screen.height);
+                    throw new Exception($"HUD corners {corners[0]} and {corners[2]} do not align with camera {viewport} at {Screen.width}x{Screen.height}.");
                 }
                 var edge = game.arenaCamera.WorldToViewportPoint(new Vector3(-10.66667f, 0, 0));
                 if (Mathf.Abs(edge.x - .2f) > .002f)

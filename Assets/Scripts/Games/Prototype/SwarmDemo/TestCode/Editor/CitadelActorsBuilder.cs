@@ -5,79 +5,138 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
 {
     public static class CitadelActorsBuilder
     {
+        private const string ArtFolder = "Assets/SwarmDemo/Art/Heraldry/";
+        private static readonly Color BodyTint = new Color(.83f, .85f, .88f);
+
+        [MenuItem("Tools/Swarm Demo/Apply Heraldic Miniatures")]
         public static void Apply()
         {
-            Knight();
-            Enemy("EnemyNormal", new Color(.50f, .27f, .20f));
-            Enemy("EnemyFast", new Color(.58f, .42f, .22f));
-            Enemy("EnemyHeavy", new Color(.34f, .32f, .31f));
-            var projectile = PrefabUtility.LoadPrefabContents("Assets/SwarmDemo/Prefabs/Projectile.prefab");
-            try
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                projectile.transform.Find("Bolt").GetComponent<SpriteRenderer>().color = new Color(.94f, .82f, .47f);
-                projectile.transform.Find("Trail").GetComponent<SpriteRenderer>().color = new Color(.84f, .64f, .30f, .28f);
-                PrefabUtility.SaveAsPrefabAsset(projectile, "Assets/SwarmDemo/Prefabs/Projectile.prefab");
+                throw new global::System.InvalidOperationException("Apply heraldic miniatures in Edit mode.");
             }
-            finally
+
+            Edit("Player", root =>
             {
-                PrefabUtility.UnloadPrefabContents(projectile);
-            }
+                Hide(root, "Shadow", "Shield ring", "Core", "Crimson cloak", "Knight helmet", "Visor slit",
+                    "Helmet crest", "Knight shield", "Weapon pivot/Crossbow limbs", "Weapon pivot/Crossbow string");
+                Paint(root, "Pilot", "StoneoathKnight", Vector2.zero, 1.59f, 4, BodyTint);
+                Paint(root, "Weapon pivot/Barrel", "CastleCrossbow", new Vector2(.46f, 0), .45f, 5, Color.white);
+            });
+
+            Raider("EnemyNormal", "HornedAxeman", 1.29f);
+            Raider("EnemyFast", "DuneRunner", 1.14f);
+            Raider("EnemyHeavy", "BardedReaver", 1.75f);
+            Ally("AllyInfantry", "HouseholdGuard", 1.18f, "Sword", "SideSword", .16f);
+            Ally("AllyArcher", "HouseholdBowman", 1.16f, "Bow", "Longbow", .46f);
+            Ally("AllyGeneral", "HouseholdMarshal", 1.47f, "Sword", "SideSword", .21f);
+
+            Camp("InfantryCamp", "PikeLodge");
+            Camp("ArcherCamp", "BowyersLodge");
+            Camp("GeneralCamp", "MarshalsPavilion");
+
+            Tower("ArrowTower", "PalisadeTower", "Crossbow stock", "TorsionBallista", .92f);
+            Tower("CannonTower", "BombardKeep", "Cannon barrel", "BronzeBombard", .82f);
+            Tower("LightningTower", "StormBelfry", "Lightning crystal", "StormReliquary", 1.05f);
+            Edit("Projectile", root =>
+            {
+                Paint(root, "Bolt", "FletchedBolt", Vector2.zero, .12f, 8, Color.white);
+                root.Find("Trail").GetComponent<SpriteRenderer>().color = new Color(.91f, .74f, .44f, .32f);
+            });
         }
 
-        private static void Knight()
+        private static void Raider(string prefab, string painting, float height)
         {
-            const string path = "Assets/SwarmDemo/Prefabs/Player.prefab";
-            var root = PrefabUtility.LoadPrefabContents(path);
-            try
+            Edit(prefab, root =>
             {
-                if (!root.transform.Find("Knight helmet"))
+                Hide(root, "Shadow", "Eye", "Raider helmet", "Helmet slit", "Raider blade");
+                Paint(root, "Body", painting, Vector2.zero, height, 3, BodyTint);
+            });
+        }
+
+        private static void Ally(string prefab, string painting, float height, string grip, string blade, float bladeHeight)
+        {
+            Edit(prefab, root =>
+            {
+                Hide(root, "Ally ring", "Cloak", "Helmet", "Visor", "Shield");
+                Paint(root, "Body", painting, Vector2.zero, height, 3, BodyTint);
+                Paint(root, "Weapon/" + grip, blade, new Vector2(.44f, 0), bladeHeight, 5, Color.white);
+            });
+        }
+
+        private static void Camp(string prefab, string painting)
+        {
+            Edit(prefab, root =>
+            {
+                Hide(root, "Camp ground", "Tent entrance", "Camp insignia");
+                Paint(root, "Tent", painting, Vector2.zero, 2.05f, -7, Color.white);
+            });
+        }
+
+        private static void Tower(string prefab, string basePainting, string mount, string weaponPainting, float weaponHeight)
+        {
+            Edit(prefab, root =>
+            {
+                Hide(root, "Tower shadow", "Tower inset", "Identity banner", "Turret/Crossbow arms",
+                    "Turret/Bow string", "Turret/Gun carriage", "Turret/Barrel rim", "Turret/Rune ring");
+                Paint(root, "Tower plinth", basePainting, new Vector2(0, -.46f), 2.04f, -9, Color.white);
+                float offset = mount == "Lightning crystal" ? 0 : .18f;
+                Paint(root, "Turret/" + mount, weaponPainting, new Vector2(offset, 0), weaponHeight, 2, Color.white);
+            });
+        }
+
+        private static void Paint(Transform root, string node, string painting, Vector2 position, float height, int order, Color tint)
+        {
+            string path = ArtFolder + painting + ".png";
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            if (!importer)
+            {
+                throw new global::System.InvalidOperationException("Missing heraldic miniature at " + path);
+            }
+            if (importer.textureType != TextureImporterType.Sprite || importer.spriteImportMode != SpriteImportMode.Single
+                || importer.filterMode != FilterMode.Point || importer.mipmapEnabled
+                || importer.textureCompression != TextureImporterCompression.Uncompressed || importer.spritePixelsPerUnit != 64)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.spritePixelsPerUnit = 64;
+                importer.alphaIsTransparency = true;
+                importer.filterMode = FilterMode.Point;
+                importer.mipmapEnabled = false;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+            }
+
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            var renderer = root.Find(node).GetComponent<SpriteRenderer>();
+            renderer.enabled = true;
+            renderer.sprite = sprite;
+            renderer.color = tint;
+            renderer.sortingOrder = order;
+            renderer.transform.localPosition = position;
+            renderer.transform.localRotation = Quaternion.identity;
+            renderer.transform.localScale = Vector3.one * (height / sprite.bounds.size.y);
+        }
+
+        private static void Hide(Transform root, params string[] oldDetails)
+        {
+            foreach (string path in oldDetails)
+            {
+                var old = root.Find(path);
+                if (old)
                 {
-                    root.transform.Find("Pilot").GetComponent<SpriteRenderer>().color = new Color(.66f, .73f, .74f);
-                    root.transform.Find("Core").gameObject.SetActive(false);
-                    root.transform.Find("Shield ring").GetComponent<SpriteRenderer>().color = new Color(.80f, .64f, .32f, .55f);
-                    Add(root.transform, "Crimson cloak", "Diamond", new Vector2(-.12f, -.26f), new Vector2(.8f, 1.0f), new Color(.45f, .10f, .12f), 2);
-                    Add(root.transform, "Knight helmet", "Square", new Vector2(0, .13f), new Vector2(.47f, .47f), new Color(.83f, .85f, .78f), 5);
-                    Add(root.transform, "Visor slit", "Square", new Vector2(.03f, .14f), new Vector2(.35f, .065f), new Color(.12f, .15f, .16f), 6);
-                    Add(root.transform, "Helmet crest", "Square", new Vector2(-.03f, .24f), new Vector2(.09f, .33f), new Color(.65f, .19f, .17f), 7);
-                    Add(root.transform, "Knight shield", "Diamond", new Vector2(-.38f, -.06f), new Vector2(.43f, .63f), new Color(.75f, .57f, .25f), 6);
-                    var pivot = root.transform.Find("Weapon pivot");
-                    pivot.Find("Barrel").GetComponent<SpriteRenderer>().color = new Color(.34f, .21f, .10f);
-                    Add(pivot, "Crossbow limbs", "Square", new Vector2(.5f, 0), new Vector2(.12f, .68f), new Color(.68f, .65f, .51f), 5);
-                    Add(pivot, "Crossbow string", "Square", new Vector2(.32f, 0), new Vector2(.025f, .6f), new Color(.91f, .85f, .63f), 5);
+                    old.GetComponent<SpriteRenderer>().enabled = false;
                 }
-                PrefabUtility.SaveAsPrefabAsset(root, path);
-            }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(root);
             }
         }
 
-        private static void Enemy(string name, Color color)
+        private static void Edit(string name, global::System.Action<Transform> paint)
         {
-            string path = "Assets/SwarmDemo/Prefabs/" + name + ".prefab";
-            var root = PrefabUtility.LoadPrefabContents(path);
-            try
+            string path = PrefabAuthoring.Folder + name + ".prefab";
+            using (var scope = new PrefabUtility.EditPrefabContentsScope(path))
             {
-                root.transform.Find("Body").GetComponent<SpriteRenderer>().color = color;
-                if (!root.transform.Find("Raider helmet"))
-                {
-                    float scale = name == "EnemyHeavy" ? 1.4f : name == "EnemyFast" ? .75f : 1;
-                    Add(root.transform, "Raider helmet", "Square", new Vector2(0, .15f * scale), new Vector2(.44f, .37f) * scale, new Color(.40f, .39f, .34f), 4);
-                    Add(root.transform, "Helmet slit", "Square", new Vector2(0, .16f * scale), new Vector2(.30f, .055f) * scale, new Color(.08f, .09f, .07f), 5);
-                    Add(root.transform, "Raider blade", "Square", new Vector2(.40f, -.05f) * scale, new Vector2(.10f, .65f) * scale, new Color(.62f, .62f, .53f), 4);
-                }
-                PrefabUtility.SaveAsPrefabAsset(root, path);
+                paint(scope.prefabContentsRoot.transform);
             }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(root);
-            }
-        }
-
-        private static void Add(Transform parent, string name, string sprite, Vector2 position, Vector2 size, Color color, int order)
-        {
-            DemoArtBuilder.Sprite(name, parent, PrefabAuthoring.Sprite(sprite), position, size, color, order);
         }
     }
 }

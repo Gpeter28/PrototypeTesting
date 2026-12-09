@@ -1,3 +1,4 @@
+using Peter28.System.UILayoutSystem;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,9 +11,10 @@ namespace Peter28.Games.Prototype.SwarmDemo
         [SerializeField] private Button returnButton;
         private DemoGame game;
 
-        private void Start()
+        public void Initialize(DemoGame owner, UILayoutManager layouts)
         {
-            game = FindAnyObjectByType<DemoGame>();
+            game = owner;
+            layouts.Register(nameof(RunPhase.Town), townPanel, UILayoutMode.StackCover);
             returnButton.onClick.AddListener(game.ReturnToBattle);
         }
 
@@ -22,8 +24,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
             {
                 return;
             }
-            gateHint.SetActive(game.Running);
-            townPanel.SetActive(game.Phase == RunPhase.Town);
+            gateHint.SetActive(game.Running && game.AllowsInput(CitadelTutorial.FreeBattle));
         }
     }
 }

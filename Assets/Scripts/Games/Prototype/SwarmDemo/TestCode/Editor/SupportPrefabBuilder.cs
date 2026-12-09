@@ -1,3 +1,4 @@
+using Peter28.System.SkillSystem;
 using UnityEditor;
 using UnityEngine;
 
@@ -100,6 +101,11 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             }
             PrefabAuthoring.Set(unit, "body", body);
             PrefabAuthoring.Set(unit, "weaponPivot", weapon);
+            if (general)
+            {
+                var skill = AssetDatabase.LoadAssetAtPath<SkillDefinition>("Assets/System/SkillSystem/TestCode/Skills/CitadelHammer.asset");
+                PrefabAuthoring.Set(unit, "meleeSkill", skill);
+            }
             return PrefabAuthoring.Save(root, name).GetComponent<AllyAgent>();
         }
 

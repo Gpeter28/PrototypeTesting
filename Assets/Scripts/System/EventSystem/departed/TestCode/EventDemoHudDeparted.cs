@@ -44,13 +44,13 @@ namespace Peter28.System.EventSystem
 
         private void OnHealthChanged(int previousHealth, int currentHealth)
         {
-            DisplayedHealth = currentHealth;
+            DisplayedHealth = demo.Damage.Health;
             Notifications++;
         }
 
         private void OnPanelChanged(bool isOpen)
         {
-            DisplayedPanelOpen = isOpen;
+            DisplayedPanelOpen = demo.PanelOpen;
             Notifications++;
         }
 

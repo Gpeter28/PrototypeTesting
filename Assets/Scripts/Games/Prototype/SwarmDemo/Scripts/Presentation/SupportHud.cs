@@ -7,6 +7,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
     public sealed class SupportHud : MonoBehaviour
     {
         [SerializeField] private TMP_Text summary;
+        [SerializeField] private GameObject rosterPanel;
         [SerializeField] private Button recruitButton;
         private DemoGame game;
 
@@ -45,9 +46,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
                         break;
                 }
             }
-            summary.text = $"城防  箭塔 {support.Rank(UpgradeKind.ArrowTower)}  炮塔 {support.Rank(UpgradeKind.CannonTower)}  雷塔 {support.Rank(UpgradeKind.LightningTower)}\n我方  步兵 {infantry}  弓兵 {archers}  将军 {generals}";
-            summary.gameObject.SetActive(game.Phase != RunPhase.Ready && game.Phase != RunPhase.Upgrade);
+            summary.text = $"驻营 {support.CampCount}/{support.CampCapacity}   箭塔 {support.Rank(UpgradeKind.ArrowTower)}  炮塔 {support.Rank(UpgradeKind.CannonTower)}  雷塔 {support.Rank(UpgradeKind.LightningTower)}\n我方  步兵 {infantry}  弓兵 {archers}  将军 {generals}";
+            var roster = rosterPanel ? rosterPanel : summary.gameObject;
+            roster.SetActive(game.Running);
             recruitButton.gameObject.SetActive(game.Running);
+            recruitButton.interactable = game.AllowsInput(CitadelTutorial.FreeBattle);
         }
     }
 }

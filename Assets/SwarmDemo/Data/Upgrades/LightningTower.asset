@@ -15,7 +15,7 @@ MonoBehaviour:
   kind: 11
   displayName: "\u589E\u5EFA \xB7 \u95EA\u7535\u5854"
   description: "\u57CE\u5899\u4E0A\u65B0\u589E 1 \u5EA7\u95EA\u7535\u5854\u3002\u6BCF {interval} \u79D2\u653B\u51FB\uFF0C\u521D\u59CB\u4F24\u5BB3 {damage}\uFF0C\u6700\u591A\u547D\u4E2D {chains} \u4E2A\u4E0D\u540C\u654C\u4EBA\uFF0C\u9010\u8DF3\u8870\u51CF\u3002"
-  icon: {fileID: 3244622203517571467, guid: 8253a7dfc29250b4a9ec552dd965460c, type: 3}
+  icon: {fileID: 21300000, guid: 92470f59180d4fa4d90f84ad04ecfd5d, type: 3}
   accent: {r: 0.54, g: 0.69, b: 1, a: 1}
   maxRank: 2
   repeatable: 0

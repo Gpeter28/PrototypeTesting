@@ -1,9 +1,10 @@
+using Peter28.System.SkillSystem;
 using UnityEngine;
 
 namespace Peter28.System.OrbitRogue
 {
     [RequireComponent(typeof(CharacterController))]
-    public sealed class OrbitEnemy : MonoBehaviour
+    public sealed class OrbitEnemy : MonoBehaviour, ISkillHitReceiver
     {
         public OrbitGame Game;
         public OrbitActorView View;
@@ -73,6 +74,17 @@ namespace Peter28.System.OrbitRogue
                 Game.Effect(transform.position, 0.6f, new Color(1f, 0.8f, 0.25f));
                 Destroy(gameObject);
             }
+        }
+
+        public void ReceiveSkillHit(SkillCaster source, SkillHitFrame hit, float damage)
+        {
+            if (Game == null || !Game.IsRunning || Health <= 0 || damage <= 0f)
+            {
+                return;
+            }
+            Vector3 direction = transform.position - source.transform.position;
+            direction.y = 0f;
+            Hit(Mathf.CeilToInt(damage), direction.normalized);
         }
     }
 }

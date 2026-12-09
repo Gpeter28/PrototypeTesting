@@ -78,6 +78,9 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             var root = new GameObject(name);
             var enemy = root.AddComponent<EnemyAgent>();
             float radius = kind == 2 ? .63f : kind == 1 ? .30f : .43f;
+            CircleCollider2D hurtbox = root.AddComponent<CircleCollider2D>();
+            hurtbox.radius = radius;
+            hurtbox.isTrigger = true;
             Color color = kind == 2 ? new Color(.78f, .38f, .96f) : kind == 1 ? new Color(1, .72f, .3f) : DemoVisuals.Orange;
             DemoArtBuilder.Sprite("Shadow", root.transform, Sprite("Disc"), new Vector2(.1f, -.13f), Vector2.one * radius * 2.2f, new Color(0, 0, 0, .45f), 1);
             var body = DemoArtBuilder.Sprite("Body", root.transform, Sprite(kind == 1 ? "Diamond" : "Disc"), Vector2.zero, Vector2.one * radius * 2, color, 3);

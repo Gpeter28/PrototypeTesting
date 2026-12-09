@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a74a1792e97471d98ebb06ed2671516, type: 3}
+  m_Name: CitadelHammer
+  m_EditorClassIdentifier: Assembly-CSharp::Peter28.System.SkillSystem.SkillDefinition
+  DisplayName: "\u77F3\u8A93\u57CE \xB7 \u5C06\u519B\u843D\u9524"
+  FramesPerSecond: 30
+  TotalFrames: 18
+  Animation: {fileID: 0}
+  Hits:
+  - Frame: 6
+    Damage: 30
+    Radius: 1.6
+    Offset: {x: 0.85, y: 0, z: 0}

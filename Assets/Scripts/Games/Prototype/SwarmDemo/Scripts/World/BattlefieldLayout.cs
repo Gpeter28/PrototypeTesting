@@ -4,7 +4,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
 {
     public sealed class BattlefieldLayout : MonoBehaviour
     {
-        public Rect playerBounds = new Rect(-9.7f, -7.4f, 26.4f, 14.8f);
+        public Rect playerBounds = Rect.MinMaxRect(-12.93f, -7.4f, 16.7f, 7.4f);
         public Transform playerStart;
 
         public Vector2 ClampPlayer(Vector2 position)

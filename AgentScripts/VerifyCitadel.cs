@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -42,6 +42,7 @@ public static class VerifyCitadel
         EditorWindow.GetWindow(Type.GetType("UnityEditor.GameView,UnityEditor")).Focus();
         game.Player.TestInvulnerable = true;
         game.StartRun();
+        game.hud.Guide?.Cancel();
         await Task.Delay(400);
         var camera = game.arenaCamera;
         Require(Mathf.Abs(camera.transform.position.x) < .01f, "fixed battle camera");

@@ -1,4 +1,5 @@
 using Peter28.System.UpgradeTreeSystem;
+using Peter28.System.UILayoutSystem;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -8,6 +9,7 @@ namespace Peter28.Games.Prototype.FishingDemo
     public sealed class FishingUpgradeScreen : MonoBehaviour
     {
         public StyleSheet Styles;
+        public StyleSheet Theme;
         private FishingGame game;
         private VisualElement root;
         private UpgradeGraphCanvas graph;
@@ -24,13 +26,26 @@ namespace Peter28.Games.Prototype.FishingDemo
         private string purchaseMessage = "";
         private float refreshAt;
 
-        public bool IsOpen { get; private set; }
+        private const string WorkshopPage = "Workshop";
+        private UILayoutManager layouts;
+
+        public bool IsOpen
+        {
+            get
+            {
+                return layouts != null && layouts.IsOpen(WorkshopPage);
+            }
+        }
         public UpgradeGraphCanvas Graph { get; private set; }
 
         private void Awake()
         {
             root = GetComponent<UIDocument>().rootVisualElement;
             root.styleSheets.Add(Styles);
+            if (Theme != null)
+            {
+                root.styleSheets.Add(Theme);
+            }
             root.AddToClassList("tree-screen");
             root.AddToClassList("tree-hidden");
             VisualElement header = new VisualElement();
@@ -41,7 +56,7 @@ namespace Peter28.Games.Prototype.FishingDemo
             chapter = AddLabel(heading, "从一枚鱼钩开始，把收获变成下一次的可能。", "tree-muted");
             header.Add(heading);
             wallet = AddLabel(header, "0 金币", "tree-wallet");
-            AddButton(header, "返回码头  [Esc]", Close, "tree-button");
+            AddButton(header, "返回小镇  [Esc]", Close, "tree-button");
             root.Add(header);
             VisualElement body = new VisualElement();
             body.AddToClassList("tree-body");
@@ -76,11 +91,27 @@ namespace Peter28.Games.Prototype.FishingDemo
             root.Add(footer);
         }
 
+        internal void RegisterLayout(UILayoutManager manager)
+        {
+            layouts = manager;
+            layouts.Register(WorkshopPage, root, UILayoutMode.StackCover);
+            root.RemoveFromClassList("tree-hidden");
+        }
+
         public void Open(FishingGame owner)
         {
+            if (!owner.CanAct(FishingTutorial.Free))
+            {
+                return;
+            }
             if (owner.Session.Phase != FishingPhase.Harbor && owner.Session.Phase != FishingPhase.Results)
             {
-                owner.Hud.Notify("收竿后可在码头升级装备");
+                owner.Hud.Notify("收竿后回小镇工坊升级装备");
+                return;
+            }
+            if (owner.Town != null && !owner.Town.CanUpgrade)
+            {
+                owner.Town.VisitWorkshop();
                 return;
             }
             game = owner;
@@ -88,10 +119,12 @@ namespace Peter28.Games.Prototype.FishingDemo
             {
                 return;
             }
-            IsOpen = true;
+            layouts.Show(WorkshopPage);
             purchaseMessage = "";
-            root.RemoveFromClassList("tree-hidden");
-            game.Hud.GetComponent<Canvas>().enabled = false;
+            if (game.Town != null)
+            {
+                game.Town.StopWalking();
+            }
             graph.Rules = game.Session.Upgrades;
             graph.Bind(game.Balance.UpgradeTree, true);
             graph.SelectNode(game.Balance.UpgradeTree.Find(selectedId) != null ? selectedId : game.Balance.UpgradeTree.RootId);
@@ -101,14 +134,13 @@ namespace Peter28.Games.Prototype.FishingDemo
 
         public void Close()
         {
-            IsOpen = false;
-            if (root != null)
+            if (IsOpen)
             {
-                root.AddToClassList("tree-hidden");
-            }
-            if (game != null)
-            {
-                game.Hud.GetComponent<Canvas>().enabled = true;
+                layouts.Hide(WorkshopPage);
+                if (game != null && game.Town != null && game.Town.IsVisible)
+                {
+                    game.Town.Hud.Refresh();
+                }
             }
         }
 
@@ -130,7 +162,7 @@ namespace Peter28.Games.Prototype.FishingDemo
             UpgradeTreeRules rules = game.Session.Upgrades;
             UpgradeNode node = rules.Tree.Find(selectedId);
             wallet.text = game.Progress.Coins.ToString("N0") + " 金币";
-            chapter.text = "剧情第 " + rules.State.StoryChapter + " 章  ·  已完成 " + game.Progress.CompletedTrips + " 轮钓鱼";
+            chapter.text = "第 " + rules.State.StoryChapter + " 章  ·  鱼群 " + game.Session.FishPopulation + " 尾  ·  补充 ×" + game.Session.RestockSpeed.ToString("0.00");
             graph.RefreshStates();
             if (node == null)
             {
@@ -147,6 +179,15 @@ namespace Peter28.Games.Prototype.FishingDemo
                     if (effect != null)
                     {
                         bonus.AppendLine(DescribeEffect(effect));
+                        if (effect.Stat == "population" && rules.Level(node) < node.MaxLevel)
+                        {
+                            int after = Mathf.Clamp(game.Session.FishPopulation + Mathf.FloorToInt(effect.Amount), 1, Mathf.Clamp(game.Balance.MaximumFishPopulation, 1, 240));
+                            bonus.AppendLine("鱼群 " + game.Session.FishPopulation + " → " + after + " 尾");
+                        }
+                        if (effect.Stat == "restock" && rules.Level(node) < node.MaxLevel)
+                        {
+                            bonus.AppendLine("补充 ×" + game.Session.RestockSpeed.ToString("0.00") + " → ×" + Mathf.Clamp(game.Session.RestockSpeed + effect.Amount, 1f, 5f).ToString("0.00"));
+                        }
                     }
                 }
             }
@@ -184,6 +225,10 @@ namespace Peter28.Games.Prototype.FishingDemo
                     return "每份鱼饵能量 +" + effect.Amount.ToString("0.#");
                 case "bait":
                     return "每轮备用鱼饵 +" + effect.Amount.ToString("0");
+                case "population":
+                    return "水域鱼群容量 +" + effect.Amount.ToString("0") + " 尾";
+                case "restock":
+                    return "鱼群补充速度 +" + (effect.Amount * 100f).ToString("0") + "%（缩短重生等待）";
                 default:
                     return effect.Stat + " +" + effect.Amount.ToString("0.##");
             }

@@ -17,7 +17,8 @@ MonoBehaviour:
   PassiveDrain: 0.7
   LuringDrain: 1.6
   BaseRadius: 1.9
-  FishPopulation: 34
+  FishPopulation: 18
+  MaximumFishPopulation: 120
   Species:
   - {fileID: 11400000, guid: b5ebd93ebc1b4f347977a56ed01f523e, type: 2}
   - {fileID: 11400000, guid: 9c41e5ff8ae86a54f940ed22bcb144ad, type: 2}
@@ -25,6 +26,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 329145e6904a9e345bb71017262d80bd, type: 2}
   - {fileID: 11400000, guid: 7f197cf529f87a346906820541b6ddfb, type: 2}
   - {fileID: 11400000, guid: 9e0736968ec672e488f1942c3e868e63, type: 2}
+  HookSmoothTime: 0.065
+  HookMoveSpeed: 32
+  CastDuration: 0.65
+  BiteGraceSeconds: 0.35
+  AutoBaitDelay: 0.45
   UpgradeTree: {fileID: 11400000, guid: 3a528e3dfafe6134ea8a568b8ba8b610, type: 2}
   AdvanceDemoChapters: 1
   ChapterTwoTrips: 3

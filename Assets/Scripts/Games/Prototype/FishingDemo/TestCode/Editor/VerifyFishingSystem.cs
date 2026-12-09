@@ -101,15 +101,22 @@ namespace Peter28.Games.Prototype.FishingDemo
             Require(game != null && game.Session != null, "Scene initialized");
             string oldSave = PlayerPrefs.GetString(FishingProgress.SaveKey, "");
             bool hadSave = PlayerPrefs.HasKey(FishingProgress.SaveKey);
+            bool wasGuided = game.Tutorial.Guide.IsActive;
             string originalProgress = JsonUtility.ToJson(game.Progress);
             try
             {
+                game.Tutorial.Guide.Cancel();
                 game.Progress.Levels = new int[4];
                 game.Progress.UpgradeState.Ranks.Clear();
                 game.Progress.UpgradeState.StoryChapter = 1;
                 game.UpgradeScreen.Close();
+                if (game.Town != null)
+                {
+                    game.Town.Player.localPosition = new Vector3(game.Town.DockX, game.Town.GroundY, 0f);
+                }
                 UnityEngine.EventSystems.PointerEventData pointer = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current);
-                UnityEngine.EventSystems.ExecuteEvents.Execute(game.Hud.StartButton.gameObject, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
+                GameObject startControl = game.Town == null ? game.Hud.StartButton.gameObject : game.Town.Hud.InteractButton.gameObject;
+                UnityEngine.EventSystems.ExecuteEvents.Execute(startControl, pointer, UnityEngine.EventSystems.ExecuteEvents.pointerClickHandler);
                 Require(game.Session.Phase == FishingPhase.Casting, "Start button click reaches controller");
                 game.Session.LandHook();
                 FishingFishView[] fish = UnityEngine.Object.FindObjectsByType<FishingFishView>(FindObjectsSortMode.None);
@@ -152,6 +159,10 @@ namespace Peter28.Games.Prototype.FishingDemo
                 Require(game.Session.Phase == FishingPhase.Results && game.Progress.Coins == wallet + game.Session.HaulValue, "Reel button settles the haul");
                 Require(FishingProgress.Load().Coins == game.Progress.Coins, "Settlement persists to disk");
                 game.Progress.Coins = 10000;
+                if (game.Town != null)
+                {
+                    game.Town.Player.localPosition = new Vector3(game.Town.WorkshopX, game.Town.GroundY, 0f);
+                }
                 game.Hud.TreeButton.onClick.Invoke();
                 Require(game.UpgradeScreen.IsOpen && !game.Hud.GetComponent<Canvas>().enabled, "Tree entry opens actual screen");
                 string[] nodes =
@@ -177,7 +188,13 @@ namespace Peter28.Games.Prototype.FishingDemo
                 FishingProgress loaded = FishingProgress.Load();
                 Require(loaded.UpgradeState.StoryChapter == 3 && loaded.UpgradeState.StoryFlags.Contains("verification_letter"), "Story hooks persist and chapters never regress");
                 game.UpgradeScreen.Close();
-                Require(!game.UpgradeScreen.IsOpen && game.Hud.GetComponent<Canvas>().enabled, "Closing tree restores fishing HUD");
+                bool expectedFishingHud = game.Town == null;
+                Require(!game.UpgradeScreen.IsOpen && game.Hud.GetComponent<Canvas>().enabled == expectedFishingHud, "Closing tree restores the current location HUD");
+                if (game.Town != null)
+                {
+                    Require(game.Town.Hud.GetComponent<Canvas>().enabled, "Town HUD restored");
+                    game.Town.Player.localPosition = new Vector3(game.Town.DockX, game.Town.GroundY, 0f);
+                }
                 game.StartTrip();
                 game.UpgradeScreen.Open(game);
                 Require(!game.UpgradeScreen.IsOpen && !game.BuyUpgradeNode("fast_reel"), "Fishing blocks both tree screen and purchases");
@@ -200,6 +217,10 @@ namespace Peter28.Games.Prototype.FishingDemo
                     PlayerPrefs.DeleteKey(FishingProgress.SaveKey);
                 }
                 PlayerPrefs.Save();
+                if (wasGuided)
+                {
+                    game.Tutorial.Guide.Begin();
+                }
             }
         }
 

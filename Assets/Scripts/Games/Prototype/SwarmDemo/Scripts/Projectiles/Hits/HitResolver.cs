@@ -11,12 +11,18 @@ namespace Peter28.Games.Prototype.SwarmDemo
         // 返回是否耗尽穿透。生命周期结束仍由 Projectile 统一执行。
         public bool Resolve(HitContext hit, ProjectileState state)
         {
+            return Resolve(hit, state, out _);
+        }
+
+        public bool Resolve(HitContext hit, ProjectileState state, out DamageResult result)
+        {
             if (!hit.Target || !hit.Target.Alive || hit.Target.Team == hit.Attack.Team || !state.HitTargets.Add(hit.TargetId))
             {
+                result = new DamageResult(0f, false);
                 return false;
             }
 
-            DamageResult result = hit.Target.Hit(hit.Attack.Damage, hit.Direction);
+            result = hit.Target.Hit(hit.Attack.Damage, hit.Direction);
             foreach (var effect in effects)
             {
                 effect.OnHit(hit, state, result);

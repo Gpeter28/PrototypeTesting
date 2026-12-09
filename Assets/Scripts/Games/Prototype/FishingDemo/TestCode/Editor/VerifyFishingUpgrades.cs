@@ -23,7 +23,7 @@ namespace Peter28.Games.Prototype.FishingDemo
                     TotalFish = 20
                 };
                 FishingSession session = new FishingSession(balance, progress);
-                Require(session.Upgrades.ValidationErrors.Count == 0 && balance.UpgradeTree.Nodes.Count == 17, "Valid 17-node demo graph");
+                Require(session.Upgrades.ValidationErrors.Count == 0 && balance.UpgradeTree.Find("fish_school") != null, "Valid graph with fish population branch");
                 Require(!session.Buy(FishingUpgrade.Speed), "Legacy purchase cannot bypass node tree");
                 string[] ids =
                 {
@@ -70,7 +70,7 @@ namespace Peter28.Games.Prototype.FishingDemo
                 FishingSession legacySession = new FishingSession(balance, legacy);
                 Require(Mathf.Approximately(legacySession.CatchSpeed, 1.44f) && legacySession.HelperCount == 1, "Old saves retain already purchased bonuses");
                 Require(legacySession.BuyNode("fast_reel", out _) && Mathf.Approximately(legacySession.CatchSpeed, 1.66f), "New tree adds to legacy bonuses");
-                return "PASS: 17-node graph, six effect types applied to gameplay, resource replacement, atomic trip gate, counters, demo/external chapters, all helpers, reload and legacy saves.";
+                return "PASS: valid graph, equipment effects applied to gameplay, resource replacement, atomic trip gate, counters, demo/external chapters, all helpers, reload and legacy saves.";
             }
             finally
             {

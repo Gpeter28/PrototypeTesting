@@ -8,6 +8,8 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
 {
     public static class SupportSceneBuilder
     {
+        private const float CityScale = .6f;
+
         [MenuItem("Tools/Swarm Demo/Add Support Cards")]
         public static void Apply()
         {
@@ -35,6 +37,42 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             AssetDatabase.SaveAssets();
         }
 
+        [MenuItem("Tools/Swarm Demo/Apply Garrison Layout")]
+        public static void ApplyGarrisonLayout()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                throw new global::System.InvalidOperationException("Apply the garrison layout in Edit mode.");
+            }
+            var definitions = SupportUpgradeAssets.Ensure();
+            string path = AssetDatabase.GetAssetPath(DirectorPrefab(definitions));
+            using (var editing = new PrefabUtility.EditPrefabContentsScope(path))
+            {
+                ConfigureLayout(editing.prefabContentsRoot.GetComponent<SupportDirector>(), definitions);
+            }
+            foreach (var definition in definitions)
+            {
+                int capacity = CampCapacityFor(definition.kind);
+                if (capacity > 0)
+                {
+                    definition.maxRank = capacity;
+                    definition.displayName = GarrisonWording(definition.displayName);
+                    definition.description = GarrisonWording(definition.description);
+                    EditorUtility.SetDirty(definition);
+                }
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        private static string GarrisonWording(string text)
+        {
+            if (!string.IsNullOrEmpty(text) && text.StartsWith("增建", global::System.StringComparison.Ordinal))
+            {
+                return "启用" + text.Substring(2);
+            }
+            return text;
+        }
+
         private static GameObject DirectorPrefab(UpgradeDefinition[] definitions)
         {
             var existing = PrefabAuthoring.Load("SupportDirector");
@@ -44,27 +82,7 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             }
             var root = new GameObject("SupportDirector");
             var director = root.AddComponent<SupportDirector>();
-            Vector2[] positions =
-            {
-                new Vector2(-11.8f, 6.2f),
-                new Vector2(-11.8f, -6.2f),
-                new Vector2(-11.8f, 4.2f),
-                new Vector2(-11.8f, -4.2f),
-                new Vector2(-15.4f, 6.2f),
-                new Vector2(-15.4f, -6.2f)
-            };
-            var towerSlots = new Transform[positions.Length];
-            for (int i = 0; i < positions.Length; i++)
-            {
-                towerSlots[i] = Slot(root.transform, "Tower slot " + i, positions[i]);
-            }
-            var campSlots = new Transform[5];
-            for (int i = 0; i < campSlots.Length; i++)
-            {
-                campSlots[i] = Slot(root.transform, "Camp slot " + i, new Vector2(-8.65f, -5.8f + i * 2.9f));
-            }
-            PrefabAuthoring.SetArray(director, "towerSlots", towerSlots);
-            PrefabAuthoring.SetArray(director, "campSlots", campSlots);
+            ConfigureLayout(director, definitions);
             PrefabAuthoring.SetArray(director, "startingSupport", new UpgradeDefinition[]
             {
                 definitions[0],
@@ -74,12 +92,81 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             return PrefabAuthoring.Save(root, "SupportDirector");
         }
 
+        private static readonly UpgradeKind[] CampRoles =
+        {
+            UpgradeKind.InfantryCamp, UpgradeKind.ArcherCamp,
+            UpgradeKind.InfantryCamp, UpgradeKind.GeneralCamp,
+            UpgradeKind.ArcherCamp, UpgradeKind.InfantryCamp,
+            UpgradeKind.ArcherCamp, UpgradeKind.InfantryCamp
+        };
+
+        internal static int CampCapacityFor(UpgradeKind role)
+        {
+            return CampRoles.Count(kind => kind == role);
+        }
+
+        private static void ConfigureLayout(SupportDirector director, UpgradeDefinition[] definitions)
+        {
+            Vector2[] wallPositions =
+            {
+                new Vector2(-13.844f, 4.687f), new Vector2(-15.481f, -5.515f),
+                new Vector2(-16.502f, 3.411f), new Vector2(-16.693f, -2.901f),
+                new Vector2(-15.970f, 7.322f), new Vector2(-16.502f, 5.855f)
+            };
+            var towers = new Transform[wallPositions.Length];
+            for (int i = 0; i < towers.Length; i++)
+            {
+                towers[i] = Slot(director.transform, "Tower slot " + i, wallPositions[i]);
+            }
+
+            Vector2[] campPositions =
+            {
+                new Vector2(-8.50f, -1.80f), new Vector2(-10.90f, 5.10f),
+                new Vector2(-8.50f, 5.10f), new Vector2(-10.90f, 2.25f),
+                new Vector2(-8.50f, 2.25f), new Vector2(-10.90f, -1.80f),
+                new Vector2(-10.90f, -4.12f), new Vector2(-8.50f, -4.12f)
+            };
+            var camps = new Transform[campPositions.Length];
+            for (int i = 0; i < camps.Length; i++)
+            {
+                camps[i] = Slot(director.transform, "Camp slot " + i, campPositions[i]);
+            }
+            var roster = CampRoles.Select(kind => definitions.First(item => item.kind == kind)).ToArray();
+            PrefabAuthoring.SetArray(director, "towerSlots", towers);
+            PrefabAuthoring.SetArray(director, "campSlots", camps);
+            PrefabAuthoring.SetArray(director, "campRoster", roster);
+            PrefabAuthoring.Set(director, "reserveCanvas", ReserveCanvas());
+        }
+
+        private static Material ReserveCanvas()
+        {
+            const string folder = "Assets/SwarmDemo/Art/Heraldry/";
+            const string path = folder + "ReserveCanvas.mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (!material)
+            {
+                var shader = AssetDatabase.LoadAssetAtPath<Shader>(folder + "ReserveCanvas.shader");
+                if (!shader)
+                {
+                    throw new global::System.InvalidOperationException("The reserve tent shader is missing.");
+                }
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            return material;
+        }
+
         private static Transform Slot(Transform parent, string name, Vector2 position)
         {
-            var root = new GameObject(name).transform;
-            root.SetParent(parent, false);
-            root.localPosition = position;
-            return root;
+            var slot = parent.Find(name);
+            if (!slot)
+            {
+                slot = new GameObject(name).transform;
+                slot.SetParent(parent, false);
+            }
+            slot.SetLocalPositionAndRotation(position, Quaternion.identity);
+            slot.localScale = Vector3.one * CityScale;
+            return slot;
         }
     }
 }

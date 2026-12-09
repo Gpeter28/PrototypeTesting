@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 
 public static class VerifyDemo
 {
@@ -34,6 +34,7 @@ public static class VerifyDemo
         Require(!ProjectileCollision.SegmentHit(Vector2.zero, new Vector2(10, 0), new Vector2(5, 2), .5f, out _), "near miss rejected");
         var game = UnityEngine.Object.FindAnyObjectByType<DemoGame>();
         game.StartRun();
+        game.hud.Guide?.Cancel();
         game.enabled = false;
         game.Player.TestInvulnerable = true;
         game.Player.enabled = false;

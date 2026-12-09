@@ -1,3 +1,4 @@
+using Peter28.System.SkillSystem;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -131,6 +132,7 @@ namespace Peter28.System.OrbitRogue
             controller.radius = 0.35f;
             controller.center = Vector3.up * 0.8f;
             OrbitPlayer player = playerObject.GetComponent<OrbitPlayer>();
+            player.MeleeSkill = AssetDatabase.LoadAssetAtPath<SkillDefinition>("Assets/System/SkillSystem/TestCode/Skills/OrbitSlash.asset");
             GameObject visual = new GameObject("Pixel billboard", typeof(SpriteRenderer));
             visual.transform.SetParent(playerObject.transform, false);
             visual.transform.localPosition = Vector3.up * 0.85f;

@@ -1,3 +1,4 @@
+using Peter28.System.SkillSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,7 +11,10 @@ namespace Peter28.System.OrbitRogue
         public OrbitActorView View;
         public OrbitGame Game;
         public float MoveSpeed = 6f;
-        public int Damage = 25;
+        private const int BaseDamage = 25;
+        public int Damage = BaseDamage;
+        public SkillDefinition MeleeSkill;
+        private SkillCaster skillCaster;
         public int Health { get; private set; } = 100;
         public int MaxHealth { get; private set; } = 100;
         public float DashRemaining
@@ -37,8 +41,16 @@ namespace Peter28.System.OrbitRogue
         {
             if (Game == null || !Game.IsRunning)
             {
+                if (skillCaster != null)
+                {
+                    skillCaster.Cancel();
+                }
                 View.Speed = 0f;
                 return;
+            }
+            if (skillCaster != null)
+            {
+                skillCaster.Tick(Time.deltaTime);
             }
             Keyboard keys = Keyboard.current;
             Mouse mouse = Mouse.current;
@@ -98,7 +110,50 @@ namespace Peter28.System.OrbitRogue
             if (mouse != null && mouse.leftButton.isPressed && !mouse.rightButton.isPressed && Time.time >= nextAttack)
             {
                 nextAttack = Time.time + 0.33f;
-                Game.Attack(transform.position, facing, Damage);
+                Strike(facing);
+            }
+        }
+
+        public void Strike(Vector3 direction)
+        {
+            if (Game == null || !Game.IsRunning || direction.sqrMagnitude < 0.001f)
+            {
+                return;
+            }
+            if (MeleeSkill == null)
+            {
+                Game.Attack(transform.position, direction, Damage);
+                return;
+            }
+            if (skillCaster == null)
+            {
+                skillCaster = GetComponent<SkillCaster>();
+                if (skillCaster == null)
+                {
+                    skillCaster = gameObject.AddComponent<SkillCaster>();
+                }
+                skillCaster.Space = SkillSpace.ThreeD;
+                skillCaster.Skill = MeleeSkill;
+                skillCaster.ManualTick = true;
+                skillCaster.HitFrameReached += ShowStrike;
+            }
+            if (!skillCaster.IsPlaying)
+            {
+                skillCaster.Cast(MeleeSkill, Quaternion.LookRotation(direction, Vector3.up), Damage - BaseDamage);
+            }
+        }
+
+        private void ShowStrike(SkillHitFrame hit, Vector3 center)
+        {
+            center.y = transform.position.y;
+            Game.Effect(center, hit.Radius, new Color(0.35f, 1f, 1f));
+        }
+
+        private void OnDisable()
+        {
+            if (skillCaster != null)
+            {
+                skillCaster.Cancel();
             }
         }
 

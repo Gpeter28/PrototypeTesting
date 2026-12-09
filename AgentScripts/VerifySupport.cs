@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 using UnityEditor;
 using UnityEngine;
 
@@ -56,6 +56,7 @@ public static class VerifySupport
         game.Player.TestInvulnerable = true;
         game.Player.GetComponent<WeaponController>().enabled = false;
         game.StartRun();
+        game.hud.Guide?.Cancel();
         ClearEnemies(game);
         await Task.Delay(180);
         Require(support.Allies.Count == 3, "starting infantry camp sends three units");
@@ -188,7 +189,8 @@ public static class VerifySupport
             }
             Require(game.Rank(definition.kind) == definition.maxRank, "support construction cap");
         }
-        Require(support.TowerCount == 6 && support.CampCount == 5, "all six support types deploy into available slots");
+        Require(support.TowerCount == 6 && support.CampCount == 8 && support.CampCount == support.CampCapacity,
+            "all six support types fill the tower positions and the eight camp berths");
         game.OfferSupportCards();
         Require(game.Running, "exhausted support pool does not freeze game");
         game.TogglePause();

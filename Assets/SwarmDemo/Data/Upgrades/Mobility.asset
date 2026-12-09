@@ -15,7 +15,7 @@ MonoBehaviour:
   kind: 5
   displayName: "\u8F7B\u91CF\u9A71\u52A8"
   description: "\u79FB\u52A8\u901F\u5EA6 +{value}\uFF0C\u66F4\u7075\u6D3B\u5730\u7A7F\u884C\u4E8E\u654C\u7FA4\u4E4B\u95F4\u3002"
-  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  icon: {fileID: 21300000, guid: f8c02292354f24b4bb6f2c605bfdf0d0, type: 3}
   accent: {r: 0.84, g: 0.68, b: 0.35, a: 1}
   maxRank: 3
   repeatable: 0

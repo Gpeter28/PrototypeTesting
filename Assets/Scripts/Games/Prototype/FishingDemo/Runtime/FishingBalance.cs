@@ -12,8 +12,15 @@ namespace Peter28.Games.Prototype.FishingDemo
         [Min(0f)] public float PassiveDrain = 0.7f;
         [Min(0f)] public float LuringDrain = 1.6f;
         [Min(0.1f)] public float BaseRadius = 1.9f;
-        [Min(1)] public int FishPopulation = 34;
+        [Min(1)] public int FishPopulation = 18;
+        [Range(1, 240)] public int MaximumFishPopulation = 120;
         public FishSpecies[] Species;
+        [Header("操作手感")]
+        [Min(0.01f)] public float HookSmoothTime = 0.065f;
+        [Min(1f)] public float HookMoveSpeed = 32f;
+        [Min(0.1f)] public float CastDuration = 0.65f;
+        [Min(0f)] public float BiteGraceSeconds = 0.35f;
+        [Min(0.05f)] public float AutoBaitDelay = 0.45f;
         [Header("节点升级与演示章节")]
         public UpgradeTreeAsset UpgradeTree;
         public bool AdvanceDemoChapters = true;

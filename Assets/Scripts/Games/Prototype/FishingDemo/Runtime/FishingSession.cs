@@ -20,6 +20,31 @@ namespace Peter28.Games.Prototype.FishingDemo
         public string EndReason { get; private set; } = "";
         public UpgradeTreeRules Upgrades { get; }
 
+        public int FishPopulation
+        {
+            get
+            {
+                int maximum = Mathf.Clamp(balance.MaximumFishPopulation, 1, 240);
+                return Mathf.Clamp(balance.FishPopulation + Mathf.FloorToInt(Effect("population")), 1, maximum);
+            }
+        }
+
+        public float RestockSpeed
+        {
+            get
+            {
+                return Mathf.Clamp(1f + Effect("restock"), 1f, 5f);
+            }
+        }
+
+        public float GoldPerMinute
+        {
+            get
+            {
+                return Elapsed >= 1f ? HaulValue * 60f / Elapsed : 0f;
+            }
+        }
+
         public float MaximumEnergy
         {
             get
@@ -98,7 +123,7 @@ namespace Peter28.Games.Prototype.FishingDemo
             }
         }
 
-        public void Tick(float deltaTime, bool luring)
+        public void Tick(float deltaTime, bool luring, bool spendEnergy = true)
         {
             if (Phase != FishingPhase.Fishing)
             {
@@ -106,7 +131,10 @@ namespace Peter28.Games.Prototype.FishingDemo
             }
             float seconds = Mathf.Max(0f, deltaTime);
             Elapsed += seconds;
-            Energy = Mathf.Max(0f, Energy - seconds * (balance.PassiveDrain + (luring ? balance.LuringDrain : 0f)));
+            if (spendEnergy)
+            {
+                Energy = Mathf.Max(0f, Energy - seconds * (balance.PassiveDrain + (luring ? balance.LuringDrain : 0f)));
+            }
             CheckExhaustion();
         }
 

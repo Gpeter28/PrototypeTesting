@@ -1,4 +1,5 @@
 using UnityEngine;
+using Peter28.System.SettingsSystem;
 using Peter28.System.UpgradeTreeSystem;
 
 namespace Peter28.Games.Prototype.FishingDemo
@@ -11,6 +12,22 @@ namespace Peter28.Games.Prototype.FishingDemo
         public int TotalFish;
         public int CompletedTrips;
         public int BestHaul;
+        public const string AutoBaitSetting = "AutoReplaceBait";
+        public static SettingsStore Settings { get; } = new SettingsStore("Fishing");
+        private bool autoReplaceBait;
+
+        public bool AutoReplaceBait
+        {
+            get
+            {
+                return autoReplaceBait;
+            }
+            set
+            {
+                Settings.SetBool(AutoBaitSetting, value);
+                autoReplaceBait = value;
+            }
+        }
         public int[] Levels = new int[4];
         public UpgradeTreeState UpgradeState = new UpgradeTreeState();
 
@@ -19,7 +36,13 @@ namespace Peter28.Games.Prototype.FishingDemo
             FishingProgress progress = null;
             try
             {
-                progress = JsonUtility.FromJson<FishingProgress>(PlayerPrefs.GetString(SaveKey, "{}"));
+                string json = PlayerPrefs.GetString(SaveKey, "{}");
+                progress = JsonUtility.FromJson<FishingProgress>(json);
+                if (progress != null && !Settings.Contains(AutoBaitSetting) && PlayerPrefs.HasKey(SaveKey))
+                {
+                    var legacy = JsonUtility.FromJson<LegacyFishingSettings>(json);
+                    Settings.SetBool(AutoBaitSetting, legacy.AutoReplaceBait);
+                }
             }
             catch (global::System.ArgumentException)
             {
@@ -30,6 +53,7 @@ namespace Peter28.Games.Prototype.FishingDemo
                 progress = new FishingProgress();
             }
             progress.Normalize();
+            progress.autoReplaceBait = Settings.GetBool(AutoBaitSetting);
             return progress;
         }
 

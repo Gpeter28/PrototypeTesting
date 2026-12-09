@@ -368,16 +368,8 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 283691134127387757, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
-      objectReference: {fileID: 0}
-    - target: {fileID: 283691134127387757, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 577389242036857978, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
       objectReference: {fileID: 0}
     - target: {fileID: 577389242036857978, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -388,16 +380,8 @@ PrefabInstance:
       value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.DemoHud
       objectReference: {fileID: 0}
     - target: {fileID: 639975890081854167, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
-      objectReference: {fileID: 0}
-    - target: {fileID: 639975890081854167, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 916099345903003435, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
       objectReference: {fileID: 0}
     - target: {fileID: 916099345903003435, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -406,10 +390,6 @@ PrefabInstance:
     - target: {fileID: 1461177148903979746, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_EditorClassIdentifier
       value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
-      objectReference: {fileID: 0}
-    - target: {fileID: 1648756932684156986, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
       objectReference: {fileID: 0}
     - target: {fileID: 1648756932684156986, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -424,10 +404,6 @@ PrefabInstance:
       value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
       objectReference: {fileID: 0}
     - target: {fileID: 3019796759334267870, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
-      objectReference: {fileID: 0}
-    - target: {fileID: 3019796759334267870, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -438,10 +414,6 @@ PrefabInstance:
     - target: {fileID: 3385448926942437360, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_EditorClassIdentifier
       value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeCardView
-      objectReference: {fileID: 0}
-    - target: {fileID: 5096856911411511158, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
       objectReference: {fileID: 0}
     - target: {fileID: 5096856911411511158, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
@@ -528,10 +500,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5471269903311442388, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
-      objectReference: {fileID: 0}
-    - target: {fileID: 5471269903311442388, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
@@ -540,56 +508,28 @@ PrefabInstance:
       value: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.SupportHud
       objectReference: {fileID: 0}
     - target: {fileID: 6440141539761242934, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
-      objectReference: {fileID: 0}
-    - target: {fileID: 6440141539761242934, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 6793184600839982706, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4291290861
       objectReference: {fileID: 0}
     - target: {fileID: 6793184600839982706, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 7080279626573934058, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
-      objectReference: {fileID: 0}
-    - target: {fileID: 7080279626573934058, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 7788759462402470805, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
       objectReference: {fileID: 0}
     - target: {fileID: 7788759462402470805, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8022855727829785884, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
-      objectReference: {fileID: 0}
-    - target: {fileID: 8022855727829785884, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
     - target: {fileID: 8177733053376814481, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
-      objectReference: {fileID: 0}
-    - target: {fileID: 8177733053376814481, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901
-      objectReference: {fileID: 0}
-    - target: {fileID: 8644223594269828296, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4287736744
       objectReference: {fileID: 0}
     - target: {fileID: 8644223594269828296, guid: 146d79e20ee42da4ebe08df4f235170d, type: 3}
       propertyPath: m_TextStyleHashCode

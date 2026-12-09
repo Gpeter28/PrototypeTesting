@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -56,6 +56,7 @@ public static class VerifyTmpHud
         game.Player.enabled = false;
         game.Player.GetComponent<WeaponController>().enabled = false;
         game.StartRun();
+        game.hud.Guide?.Cancel();
         game.GainExperience(game.NextLevel);
         game.hud.Refresh();
         await Task.Delay(300);

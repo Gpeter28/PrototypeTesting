@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8775, y: 0.8775, z: 0}
+  m_LocalScale: {x: 1.5680001, y: 1.5680001, z: 1.5680001}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8354667606076596283}
@@ -81,8 +81,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1387967432046628578, guid: 0564a7dbc86ab7744bae705e9f8dac95, type: 3}
-  m_Color: {r: 0.72, g: 0.78, b: 0.73, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 205779e1860761b4baa9e8983c94cb91, type: 3}
+  m_Color: {r: 0.83, g: 0.85, b: 0.88, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -132,7 +132,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 770645812058337885}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -224,7 +224,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 927853793746687561}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -316,7 +316,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813199057554849830}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -408,7 +408,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4605294166870504241}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -513,6 +513,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.AllyAgent
   body: {fileID: 2287387985300020898}
   weaponPivot: {fileID: 6976253149165566419}
+  meleeSkill: {fileID: 11400000, guid: 9c5387066aa8e1440bebc23f1e433701, type: 2}
 --- !u!1 &8813708486360994955
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,8 +572,8 @@ Transform:
   m_GameObject: {fileID: 9021146916256128690}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.55, y: 0, z: 0}
-  m_LocalScale: {x: 1.08, y: 0.135, z: 0}
+  m_LocalPosition: {x: 0.44, y: 0, z: 0}
+  m_LocalScale: {x: 0.7073684, y: 0.7073684, z: 0.7073684}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6976253149165566419}
@@ -626,8 +627,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 3f6d2f88aee761049b1037d9ab8d9949, type: 3}
-  m_Color: {r: 0.84, g: 0.85, b: 0.76, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 9f3722078b4840a43bb8c1207a626153, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -677,7 +678,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9091966433367851018}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1

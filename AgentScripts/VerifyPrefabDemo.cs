@@ -7,7 +7,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 
 public static class VerifyPrefabDemo
 {
@@ -59,6 +59,7 @@ public static class VerifyPrefabDemo
         game.hud.Refresh();
         await Click(Reference<Button>(game.hud, "startButton"));
         Require(game.Running, "start button starts gameplay");
+        game.hud.Guide?.Cancel();
         game.enabled = false;
         game.Player.GetComponent<WeaponController>().enabled = false;
         game.Player.enabled = false;

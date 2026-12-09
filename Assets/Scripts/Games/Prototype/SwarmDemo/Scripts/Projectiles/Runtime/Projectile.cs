@@ -27,7 +27,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 return;
             }
 
-            view.Initialize();
+            view.Initialize(game);
             viewInitialized = true;
         }
 
@@ -105,8 +105,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 }
 
                 var hit = new HitContext(contact.Target, Vector2.Lerp(start, end, contact.Fraction), State.Direction, Context);
-                bool exhausted = hits.Resolve(hit, State);
-                view.OnImpact(hit);
+                bool exhausted = hits.Resolve(hit, State, out var damage);
+                if (damage.AppliedDamage > 0f)
+                {
+                    view.OnImpact(hit);
+                }
                 if (!exhausted)
                 {
                     continue;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Peter28.System.SettingsSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -28,13 +29,15 @@ namespace Peter28.Games.Prototype.SwarmDemo
         public PlayerController Player { get; private set; }
         public ProjectilePool Projectiles { get; private set; }
         public ProjectileSpawner ProjectileSpawner { get; private set; }
+        public CitadelAssault Assault { get; private set; }
+        public CitadelCombatFeedback Feedback { get; private set; }
         public RunPhase Phase { get; private set; } = RunPhase.Ready;
 
         public bool Running
         {
             get
             {
-                return Phase == RunPhase.Playing;
+                return Phase == RunPhase.Playing && Weapon != null;
             }
         }
 
@@ -72,6 +75,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
             if (battlefield)
             {
                 Player.transform.position = battlefield.playerStart.position;
+                Assault = new CitadelAssault(this);
+                var effects = new GameObject("Citadel impact effects");
+                effects.transform.SetParent(actors, false);
+                Feedback = effects.AddComponent<CitadelCombatFeedback>();
+                Feedback.Initialize(this);
             }
             if (townVisit)
             {
@@ -86,14 +94,70 @@ namespace Peter28.Games.Prototype.SwarmDemo
             hud.Initialize(this);
         }
 
+        private void OnEnable()
+        {
+            SoundSettings.MuteChanged += ApplyMute;
+            ApplyMute(SoundSettings.Muted);
+#if UNITY_EDITOR
+            // Play 中重编脚本会清空武器和弹池。旧场景须重新初始化才能继续试玩。
+            if (Application.isPlaying && battlefield && Player && Weapon == null)
+            {
+                Restart();
+            }
+#endif
+        }
+
+        private void OnDisable()
+        {
+            SoundSettings.MuteChanged -= ApplyMute;
+        }
+
+        private void ApplyMute(bool muted)
+        {
+            Muted = muted;
+            if (audioSource)
+            {
+                audioSource.mute = muted;
+            }
+        }
+
         void Update()
         {
+            bool freeControls = AllowsInput(CitadelTutorial.FreeBattle);
+            var pad = Gamepad.current;
+            if (freeControls && battlefield && pad != null && pad.startButton.wasPressedThisFrame)
+            {
+                switch (Phase)
+                {
+                    case RunPhase.Ready:
+                        StartRun();
+                        break;
+                    case RunPhase.Won:
+                    case RunPhase.Lost:
+                        Restart();
+                        break;
+                    case RunPhase.Town:
+                        ReturnToBattle();
+                        break;
+                    default:
+                        TogglePause();
+                        break;
+                }
+                return;
+            }
+
+            if (freeControls && battlefield && pad != null && pad.selectButton.wasPressedThisFrame)
+            {
+                ToggleTownVisit();
+                return;
+            }
+
             var keyboard = Keyboard.current;
-            if (keyboard != null)
+            if (freeControls && keyboard != null)
             {
                 if (keyboard.mKey.wasPressedThisFrame)
                 {
-                    Muted = !Muted;
+                    SoundSettings.Muted = !SoundSettings.Muted;
                 }
 
                 if (Phase == RunPhase.Ready && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame))
@@ -118,14 +182,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
                 if (keyboard.tKey.wasPressedThisFrame)
                 {
-                    if (Phase == RunPhase.Town)
-                    {
-                        ReturnToBattle();
-                    }
-                    else if (Running)
-                    {
-                        EnterTown();
-                    }
+                    ToggleTownVisit();
                 }
 
                 if (Phase == RunPhase.Upgrade)
@@ -159,10 +216,25 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 return;
             }
 
+            if (freeControls && Experience >= NextLevel)
+            {
+                OfferUpgrades();
+                if (!Running)
+                {
+                    return;
+                }
+            }
+
             Elapsed += Time.deltaTime;
             if (Elapsed >= runDuration)
             {
                 End(true);
+                return;
+            }
+
+            if (Assault != null)
+            {
+                Assault.Tick(Time.deltaTime);
                 return;
             }
 
@@ -189,6 +261,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
             arenaCamera.transform.position = Vector3.Lerp(arenaCamera.transform.position, new Vector3(p.x, p.y, -10), 1 - Mathf.Exp(-8 * Time.unscaledDeltaTime));
         }
 
+        internal bool AllowsInput(string action)
+        {
+            return !hud.Guide || hud.Guide.AllowsAction(action);
+        }
+
         public void StartRun()
         {
             if (Phase != RunPhase.Ready)
@@ -197,6 +274,16 @@ namespace Peter28.Games.Prototype.SwarmDemo
             }
 
             Phase = RunPhase.Playing;
+            if (hud.Guide)
+            {
+                hud.Guide.BeginIfNew();
+            }
+            if (Assault != null)
+            {
+                Assault.Begin();
+                return;
+            }
+
             for (int i = 0; i < 7; i++)
             {
                 SpawnEnemy();
@@ -205,6 +292,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
         public void TogglePause()
         {
+            if (!AllowsInput(CitadelTutorial.FreeBattle))
+            {
+                return;
+            }
+
             if (Phase == RunPhase.Playing)
             {
                 Phase = RunPhase.Paused;
@@ -219,13 +311,25 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
         public void EnterTown()
         {
-            if (!Running || !townVisit)
+            if (!Running || !townVisit || !AllowsInput(CitadelTutorial.FreeBattle))
             {
                 return;
             }
             Phase = RunPhase.EnteringTown;
             Time.timeScale = 0;
             townVisit.MoveToTown();
+        }
+
+        private void ToggleTownVisit()
+        {
+            if (Phase == RunPhase.Town)
+            {
+                ReturnToBattle();
+            }
+            else if (Running)
+            {
+                EnterTown();
+            }
         }
 
         public void ReturnToBattle()
@@ -254,6 +358,10 @@ namespace Peter28.Games.Prototype.SwarmDemo
         public void End(bool won)
         {
             Phase = won ? RunPhase.Won : RunPhase.Lost;
+            if (hud.Guide && hud.Guide.IsActive)
+            {
+                hud.Guide.Cancel();
+            }
             Time.timeScale = 0;
         }
 
@@ -312,9 +420,17 @@ namespace Peter28.Games.Prototype.SwarmDemo
         public void GainExperience(int amount)
         {
             Experience += amount;
-            if (Running && Experience >= NextLevel)
+            if (Running && Experience >= NextLevel && AllowsInput(CitadelTutorial.FreeBattle))
             {
                 OfferUpgrades();
+            }
+        }
+
+        internal void RallyExperience()
+        {
+            foreach (var orb in actors.GetComponentsInChildren<ExperienceOrb>())
+            {
+                orb.Attract();
             }
         }
 
@@ -327,7 +443,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
         public void OfferSupportCards()
         {
-            if (Running && supportDirector)
+            if (Running && supportDirector && AllowsInput(CitadelTutorial.FreeBattle))
             {
                 ShowUpgradeChoices(true);
             }
@@ -476,7 +592,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
 
         public void GrantDemoCombo()
         {
-            if (DemoComboUsed)
+            if (DemoComboUsed || !AllowsInput(CitadelTutorial.FreeBattle))
             {
                 return;
             }

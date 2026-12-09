@@ -16,7 +16,14 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 return;
             }
             AreaDamage.Apply(game, hit.Position, hit.Attack.BlastRadius, hit.Attack.Damage, hit.Target);
-            game.Pulse(hit.Position, hit.Attack.Tint, hit.Attack.BlastRadius * 2);
+            if (game.Feedback)
+            {
+                game.Feedback.Slam(hit.Position, hit.Attack.BlastRadius);
+            }
+            else
+            {
+                game.Pulse(hit.Position, hit.Attack.Tint, hit.Attack.BlastRadius * 2);
+            }
         }
 
         public void OnKill(HitContext hit, ProjectileState state, DamageResult result)

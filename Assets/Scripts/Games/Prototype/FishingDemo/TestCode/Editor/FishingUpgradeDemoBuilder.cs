@@ -61,7 +61,7 @@ namespace Peter28.Games.Prototype.FishingDemo
             UpgradeTreeAsset tree = ScriptableObject.CreateInstance<UpgradeTreeAsset>();
             tree.Title = "潮汐钓场 · 钓手成长图";
             tree.RootId = "origin";
-            Add(tree, "origin", "初学钓手", "从码头出发。连接中心的四条路线可以自由选择。", "钓", Vector2.zero, null, 0, 1, null, 0f).StartsUnlocked = true;
+            Add(tree, "origin", "初学钓手", "从码头出发。扩充鱼群，并搭配钓具和伙伴提升收获。", "钓", Vector2.zero, null, 0, 1, null, 0f).StartsUnlocked = true;
             Add(tree, "efficient_hook", "轻巧鱼钩", "让每一次咬钩都少消耗一点能量。", "钩", new Vector2(-180f, -115f), "origin", 45, 3, "efficiency", 1f);
             Add(tree, "polished_hook", "精磨钩尖", "钩尖越锋利，鱼饵越耐用。", "钩", new Vector2(-360f, -235f), "efficient_hook", 135, 3, "efficiency", 1f, 2);
             Add(tree, "tide_hook", "潮汐轻钩", "第二章解锁的节能工艺。", "钩", new Vector2(-555f, -295f), "polished_hook", 320, 2, "efficiency", 1f, 2, 2);
@@ -91,8 +91,31 @@ namespace Peter28.Games.Prototype.FishingDemo
                 Stat = "speed",
                 Amount = 0.5f
             });
+            AddPopulationBranch(tree);
             AssetDatabase.CreateAsset(tree, TreePath);
             return tree;
+        }
+
+        public static void AddPopulationBranch(UpgradeTreeAsset tree)
+        {
+            // Explicit migration for existing trees; never replace a designer's edited node.
+            Vector2 origin = tree.Find(tree.RootId).Position;
+            if (tree.Find("fish_school") == null)
+            {
+                Add(tree, "fish_school", "撒饵聚鱼", "每级永久增加 6 尾鱼。鱼群更密集，减少寻找目标的时间。", "鱼", origin + new Vector2(0f, -180f), tree.RootId, 30, 3, "population", 6f);
+            }
+            if (tree.Find("fish_migration") == null)
+            {
+                Add(tree, "fish_migration", "鱼群迁入", "第二章吸引更多鱼群。搭配范围和自动钓手，让密度转化为收获。", "群", origin + new Vector2(0f, -340f), "fish_school", 120, 3, "population", 10f, 3, 2);
+            }
+            if (tree.Find("abundant_bay") == null)
+            {
+                Add(tree, "abundant_bay", "丰饶海湾", "第三章继续扩充鱼群，让整片海湾热闹起来。", "海", origin + new Vector2(0f, -500f), "fish_migration", 380, 2, "population", 15f, 3, 3);
+            }
+            if (tree.Find("living_water") == null)
+            {
+                Add(tree, "living_water", "活水循环", "加快钓起后的鱼群补充，减少高效率钓手等待新鱼的时间。", "潮", origin + new Vector2(-180f, -410f), "fish_school", 90, 3, "restock", 0.25f, 2);
+            }
         }
 
         private static UpgradeNode Add(UpgradeTreeAsset tree, string id, string title, string description, string symbol, Vector2 position, string parent, int cost, int maximum, string stat, float amount, int requiredLevel = 1, int chapter = 0)

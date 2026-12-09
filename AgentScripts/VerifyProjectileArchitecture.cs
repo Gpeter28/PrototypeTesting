@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-using SwarmDemo;
+using Peter28.Games.Prototype.SwarmDemo;
 
 public static class VerifyProjectileArchitecture
 {

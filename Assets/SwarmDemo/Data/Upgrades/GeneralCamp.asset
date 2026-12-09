@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: GeneralCamp
   m_EditorClassIdentifier: Assembly-CSharp::Peter28.Games.Prototype.SwarmDemo.UpgradeDefinition
   kind: 14
-  displayName: "\u589E\u5EFA \xB7 \u5C06\u519B\u8425\u5730"
-  description: "\u589E\u5EFA\u5C06\u519B\u8425\u5730\uFF0C\u6D3E\u51FA 1 \u540D\u91CD\u7532\u5C06\u519B\uFF0C\u8FD1\u6218\u8303\u56F4\u4F24\u5BB3 {damage}\u3002\u5728\u573A\u4E0A\u9650 {cap}\uFF0C\u9635\u4EA1\u540E\u6309 {spawn} \u79D2\u95F4\u9694\u8865\u5145\u3002"
-  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  displayName: "\u542F\u7528 \xB7 \u5C06\u519B\u8425\u5730"
+  description: "\u542F\u7528\u5C06\u519B\u8425\u5730\uFF0C\u6D3E\u51FA 1 \u540D\u91CD\u7532\u5C06\u519B\uFF0C\u8FD1\u6218\u8303\u56F4\u4F24\u5BB3 {damage}\u3002\u5728\u573A\u4E0A\u9650 {cap}\uFF0C\u9635\u4EA1\u540E\u6309 {spawn} \u79D2\u95F4\u9694\u8865\u5145\u3002"
+  icon: {fileID: 21300000, guid: 9b404a896104d904892e9e28b47fe575, type: 3}
   accent: {r: 0.94, g: 0.8, b: 0.39, a: 1}
   maxRank: 1
   repeatable: 0

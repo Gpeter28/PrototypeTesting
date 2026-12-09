@@ -1,4 +1,5 @@
 using UnityEngine;
+using Peter28.System.SettingsSystem;
 
 namespace Peter28.Games.Prototype.FishingDemo
 {
@@ -46,8 +47,28 @@ namespace Peter28.Games.Prototype.FishingDemo
 
         public void ToggleMute()
         {
-            Muted = !Muted;
-            source.mute = Muted;
+            SoundSettings.Muted = !SoundSettings.Muted;
+        }
+
+        private void OnEnable()
+        {
+            if (!source)
+            {
+                source = GetComponent<AudioSource>();
+            }
+            SoundSettings.MuteChanged += ApplyMute;
+            ApplyMute(SoundSettings.Muted);
+        }
+
+        private void OnDisable()
+        {
+            SoundSettings.MuteChanged -= ApplyMute;
+        }
+
+        private void ApplyMute(bool muted)
+        {
+            Muted = muted;
+            source.mute = muted;
         }
 
         private void OnDestroy()

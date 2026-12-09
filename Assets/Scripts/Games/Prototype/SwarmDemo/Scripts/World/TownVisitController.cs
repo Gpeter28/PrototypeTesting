@@ -6,6 +6,8 @@ namespace Peter28.Games.Prototype.SwarmDemo
     {
         [SerializeField] private Transform battleView;
         [SerializeField] private Transform townView;
+        [SerializeField] private SpriteRenderer gateMap;
+        [SerializeField] private SpriteRenderer townMap;
         [SerializeField, Min(.1f)] private float travelDuration = .85f;
         private DemoGame game;
         private Vector3 origin;
@@ -18,6 +20,8 @@ namespace Peter28.Games.Prototype.SwarmDemo
             game = owner;
             destination = battleView.position;
             game.arenaCamera.transform.position = destination;
+            CitadelCityView.Attach(gateMap, game, false);
+            CitadelCityView.Attach(townMap, game, true);
         }
 
         public void MoveToTown()

@@ -9,6 +9,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
         private readonly List<AllyAgent> units = new List<AllyAgent>();
         private DemoGame game;
         private UpgradeDefinition definition;
+        private CitadelBuildingMotion motion;
         private float cooldown;
         public int LivingCount
         {
@@ -22,6 +23,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
         {
             game = owner;
             definition = data;
+            var tent = transform.Find("Tent");
+            if (game.battlefield && tent && tent.TryGetComponent<SpriteRenderer>(out var canvas) && canvas.sprite)
+            {
+                motion = new CitadelBuildingMotion(canvas, data.kind);
+            }
         }
 
         private void Update()
@@ -30,6 +36,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
             {
                 return;
             }
+            motion?.Advance(Time.deltaTime);
             units.RemoveAll(unit => !unit || !unit.Alive);
             cooldown -= Time.deltaTime;
             if (cooldown > 0)
@@ -45,6 +52,10 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 unit.Initialize(game, definition, position);
                 units.Add(unit);
                 game.supportDirector.Allies.Add(unit);
+            }
+            if (count > 0)
+            {
+                motion?.Trigger();
             }
         }
     }

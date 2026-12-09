@@ -129,6 +129,15 @@ namespace Peter28.System.EventSystem
             EventSystemDemo demo = UnityEngine.Object.FindAnyObjectByType<EventSystemDemo>();
             Require(demo != null, "demo loaded");
             demo.Damage.Heal(100);
+            using (demo.Events.Subscribe<DamageAppliedEvent>(message =>
+            {
+                demo.Damage.Heal(5);
+            }))
+            {
+                demo.Damage.ApplyDamage(20);
+                Require(demo.Damage.Health == 85 && demo.Hud.DisplayedHealth == 85, "nested heal cannot restore a stale HUD value");
+            }
+            demo.Damage.Heal(100);
             demo.Damage.ApplyDamage(15);
             Require(demo.Damage.Health == 85 && demo.Hud.DisplayedHealth == 85, "damage updates state and HUD");
             demo.ToggleHud();

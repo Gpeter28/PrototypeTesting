@@ -1,5 +1,8 @@
+using Peter28.System.TutorialSystem;
+using Peter28.System.UILayoutSystem;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace Peter28.Games.Prototype.SwarmDemo
@@ -27,13 +30,24 @@ namespace Peter28.Games.Prototype.SwarmDemo
         [SerializeField] private Button restartButton;
         [SerializeField] private UpgradeCardView[] cards;
         private DemoGame game;
+        private readonly UILayoutManager layouts = new UILayoutManager();
         private RunPhase? displayedPhase;
         private int displayedLevel;
         private int displayedChoiceRevision;
+        public TutorialGuide Guide { get; private set; }
 
         public void Initialize(DemoGame owner)
         {
             game = owner;
+            layouts.Register(nameof(RunPhase.Ready), readyPanel, UILayoutMode.StackCover);
+            layouts.Register(nameof(RunPhase.Upgrade), upgradePanel, UILayoutMode.StackCover);
+            layouts.Register(nameof(RunPhase.Paused), pausePanel, UILayoutMode.StackCover);
+            layouts.Register("Result", resultPanel, UILayoutMode.StackCover);
+            var town = GetComponentInChildren<TownHud>(true);
+            if (town != null)
+            {
+                town.Initialize(owner, layouts);
+            }
             startButton.onClick.AddListener(game.StartRun);
             resumeButton.onClick.AddListener(game.TogglePause);
             restartButton.onClick.AddListener(game.Restart);
@@ -41,12 +55,21 @@ namespace Peter28.Games.Prototype.SwarmDemo
             {
                 cards[i].Initialize(game, i);
             }
+            var tutorial = GetComponentInChildren<CitadelTutorial>(true);
+            if (tutorial)
+            {
+                tutorial.gameObject.SetActive(game.battlefield != null);
+                if (game.battlefield)
+                {
+                    Guide = tutorial.Initialize(game);
+                }
+            }
             Refresh();
         }
 
         private void Update()
         {
-            if (game)
+            if (game && game.Weapon != null)
             {
                 Refresh();
             }
@@ -70,10 +93,22 @@ namespace Peter28.Games.Prototype.SwarmDemo
             displayedPhase = game.Phase;
             displayedLevel = game.Level;
             displayedChoiceRevision = game.ChoiceRevision;
-            readyPanel.SetActive(game.Phase == RunPhase.Ready);
-            upgradePanel.SetActive(game.Phase == RunPhase.Upgrade);
-            pausePanel.SetActive(game.Phase == RunPhase.Paused);
-            resultPanel.SetActive(game.Phase == RunPhase.Won || game.Phase == RunPhase.Lost);
+            switch (game.Phase)
+            {
+                case RunPhase.Ready:
+                case RunPhase.Upgrade:
+                case RunPhase.Paused:
+                case RunPhase.Town:
+                    layouts.Replace(game.Phase.ToString());
+                    break;
+                case RunPhase.Won:
+                case RunPhase.Lost:
+                    layouts.Replace("Result");
+                    break;
+                default:
+                    layouts.CloseTop();
+                    break;
+            }
             if (game.Phase == RunPhase.Upgrade)
             {
                 upgradeLevel.text = game.SupportSelection ? "城防征募 / 支援卡测试 · 按 1 / 2 / 3 或点击选择"
@@ -85,6 +120,10 @@ namespace Peter28.Games.Prototype.SwarmDemo
                     {
                         cards[i].Display(game.Choices[i]);
                     }
+                }
+                if (Gamepad.current != null && game.Choices.Count > 0)
+                {
+                    cards[0].GetComponentInChildren<Button>().Select();
                 }
             }
             resultTitle.text = game.Phase == RunPhase.Won ? "城门仍在 / 守城成功" : "守卫倒下 / 本局结束";

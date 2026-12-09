@@ -10,8 +10,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
         private Color bodyTint;
         private Color trailTint;
         private Vector3 bodySize;
-        public void Initialize()
+        private DemoGame game;
+
+        public void Initialize(DemoGame owner = null)
         {
+            game = owner;
             fallback = body.sprite;
             bodyTint = body.color;
             trailTint = tail.color;
@@ -33,9 +36,12 @@ namespace Peter28.Games.Prototype.SwarmDemo
             transform.rotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
         }
 
-        // 命中动画/音效扩展点；现有 Demo 的目标受击表现仍由目标处理。
         public void OnImpact(HitContext hit)
         {
+            if (game && game.Feedback && hit.Attack.BlastRadius <= 0f)
+            {
+                game.Feedback.ArrowImpact(hit.Position, hit.Direction);
+            }
         }
 
         public void OnRelease(ProjectileReleaseReason reason)

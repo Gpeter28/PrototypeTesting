@@ -77,14 +77,16 @@ events.UnregisterAll(this);
 主场景：`Assets/Scenes/EventSystemDemo.unity`。
 保留场景：`Assets/Scenes/EventSystemDemoDeparted.unity`。
 
-两版均可点击伤害、治疗、面板开关、暂停/恢复 HUD。正式 SwarmDemo 战斗逻辑尚未迁移。
+两版均可点击伤害、治疗、面板开关、暂停或恢复 HUD。伤害监听器可以同步治疗；界面显示当前业务血量，因此嵌套派发返回后仍显示治疗后的值。
+
+实际游戏中的订阅示例见[星际打捞会话](../../../System/SpaceIncremental/Runtime/Domain/SpaceSession.cs)和[机库 HUD](../../../System/SpaceIncremental/Runtime/SpaceHud.cs)。HUD 禁用时释放会话和按钮订阅，重新启用后根据当前 UI Toolkit 视图树绑定并同步最新状态。可在 Play 模式通过 `Tools > Peter28 > Space Incremental > Verify integration in Play Mode` 复验禁用后的点击、重新绑定和出航事件。守城与钓鱼场景通过 Unity 的 `UnityEngine.EventSystems.EventSystem` 处理指针输入。
 
 在对应场景的 Play 模式执行：
 
 ```powershell
-unity command run_script --file Assets/System/EventSystem/TestCode/Editor/VerifyEventSystem.cs --entry Peter28.System.EventSystem.VerifyEventSystem.Main --project-path G:/src/Unity6/PrototypeTesting --format json
-unity command run_script --file Assets/System/EventSystem/departed/TestCode/Editor/VerifyEventSystemDeparted.cs --entry Peter28.System.EventSystem.VerifyEventSystemDeparted.Main --project-path G:/src/Unity6/PrototypeTesting --format json
-unity command run_script --file Assets/System/EventSystem/Old/TestCode/Editor/VerifyEventSystemOld.cs --entry Peter28.System.EventSystem.VerifyEventSystemOld.Main --project-path G:/src/Unity6/PrototypeTesting --format json
+unity command eval 'return Peter28.System.EventSystem.VerifyEventSystem.Main();' --project-path G:/src/Unity6/PrototypeTesting --result-only
+unity command eval 'return Peter28.System.EventSystem.VerifyEventSystemDeparted.Main();' --project-path G:/src/Unity6/PrototypeTesting --result-only
+unity command eval 'return Peter28.System.EventSystem.VerifyEventSystemOld.Main();' --project-path G:/src/Unity6/PrototypeTesting --result-only
 ```
 
 ## 保留版直接传参
@@ -113,4 +115,4 @@ subscription.Dispose();
 
 三版区别：主版本是强类型事件 + 可选 owner；Old 是强类型事件 + Delegate[]；departed 是字符串 ID + 直接参数。
 
-本次 Unity CLI 验证：主版本 25 项通过；Old 版本 9 项通过；departed 版本 30 项通过。主版本与 departed 均完成 Play 模式下的伤害/UI 集成验证。
+历次验证结果见[项目操作记录](../../../../PROJECT_LOG.md)。

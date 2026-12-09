@@ -1,0 +1,97 @@
+.tree-screen,
+.upgrade-graph
+{
+    background-color: rgb(26, 71, 105);
+    color: rgb(255, 245, 218);
+}
+
+.tree-header,
+.tree-footer,
+.tree-detail
+{
+    border-color: rgb(77, 133, 156);
+    border-width: 0;
+}
+
+.tree-header
+{
+    border-bottom-width: 2px;
+}
+
+.tree-footer
+{
+    border-top-width: 2px;
+}
+
+.tree-detail
+{
+    border-left-width: 2px;
+}
+
+.upgrade-node-ring
+{
+    border-width: 3px;
+    border-color: rgb(90, 140, 159);
+    background-color: rgb(33, 83, 115);
+}
+
+.upgrade-node.available .upgrade-node-ring
+{
+    border-color: rgb(255, 210, 112);
+    background-color: rgb(39, 117, 128);
+}
+
+.upgrade-node.owned .upgrade-node-ring
+{
+    border-color: rgb(255, 239, 185);
+    background-color: rgb(255, 210, 112);
+}
+
+.upgrade-node.selected .upgrade-node-ring
+{
+    border-width: 4px;
+    border-color: rgb(255, 249, 230);
+}
+
+.tree-button
+{
+    border-radius: 14px;
+    border-width: 2px;
+    border-color: rgb(16, 55, 78);
+    background-color: rgb(47, 116, 137);
+    color: rgb(255, 245, 218);
+}
+
+.tree-button:hover
+{
+    background-color: rgb(56, 147, 160);
+}
+
+.tree-purchase
+{
+    background-color: rgb(255, 210, 112);
+    color: rgb(16, 55, 78);
+}
+
+.tree-purchase:hover
+{
+    background-color: rgb(255, 229, 158);
+}
+
+.tree-purchase:disabled
+{
+    background-color: rgb(37, 87, 117);
+    color: rgb(151, 182, 190);
+}
+
+.tree-muted,
+.tree-section-label
+{
+    color: rgb(172, 211, 214);
+}
+
+.tree-description,
+.tree-conditions
+{
+    color: rgb(221, 236, 220);
+}

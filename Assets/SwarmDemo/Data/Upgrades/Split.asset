@@ -15,7 +15,7 @@ MonoBehaviour:
   kind: 2
   displayName: "\u88C2\u53D8\u5F39\u5934"
   description: "\u9996\u6B21\u547D\u4E2D\u4EA7\u751F\u5206\u88C2\u7BAD\uFF0C\u9996\u6B21 {firstCount} \u53D1\uFF0C\u4E4B\u540E\u6BCF\u7EA7 +{value} \u53D1\u3002\u5206\u88C2\u7BAD\u9020\u6210 {splitPercent}% \u4F24\u5BB3\u3002"
-  icon: {fileID: 3244622203517571467, guid: 8253a7dfc29250b4a9ec552dd965460c, type: 3}
+  icon: {fileID: 21300000, guid: 5fc89e21d93224d49a4387cafba743d9, type: 3}
   accent: {r: 0.84, g: 0.68, b: 0.35, a: 1}
   maxRank: 3
   repeatable: 0

@@ -10,6 +10,7 @@ namespace Peter28.System.SpaceIncremental
     public sealed class SpaceHud : MonoBehaviour
     {
         public SpaceGame Game;
+        private UIDocument document;
         private VisualElement root;
         private VisualElement hero;
         private Label bank;
@@ -30,9 +31,22 @@ namespace Peter28.System.SpaceIncremental
         private float nextRefresh;
         private bool dirty = true;
 
-        private void Start()
+        private void Awake()
         {
-            root = GetComponent<UIDocument>().rootVisualElement;
+            document = GetComponent<UIDocument>();
+        }
+
+        private void OnEnable()
+        {
+            if (Game != null && Game.Session != null)
+            {
+                RefreshBinding();
+            }
+        }
+
+        private void Bind(VisualElement currentRoot)
+        {
+            root = currentRoot;
             bank = root.Q<Label>("bank");
             heading = root.Q<Label>("heading");
             description = root.Q<Label>("description");
@@ -72,6 +86,7 @@ namespace Peter28.System.SpaceIncremental
                 }
             }
             Refresh();
+            dirty = false;
         }
 
         private void OnLaunch()
@@ -91,8 +106,22 @@ namespace Peter28.System.SpaceIncremental
             dirty = true;
         }
 
+        private void RefreshBinding()
+        {
+            VisualElement currentRoot = document.isActiveAndEnabled ? document.rootVisualElement : null;
+            if (currentRoot != root)
+            {
+                Unbind();
+                if (currentRoot != null && Game != null)
+                {
+                    Bind(currentRoot);
+                }
+            }
+        }
+
         private void Update()
         {
+            RefreshBinding();
             if (root == null || Time.unscaledTime < nextRefresh)
             {
                 return;
@@ -166,9 +195,15 @@ namespace Peter28.System.SpaceIncremental
             }
         }
 
-        private void OnDestroy()
+        private void OnDisable()
+        {
+            Unbind();
+        }
+
+        private void Unbind()
         {
             subscription?.Dispose();
+            subscription = null;
             if (launch != null)
             {
                 launch.clicked -= OnLaunch;
@@ -177,6 +212,15 @@ namespace Peter28.System.SpaceIncremental
             {
                 returnButton.clicked -= OnReturn;
             }
+            foreach (Button button in upgradeButtons)
+            {
+                button.RemoveFromHierarchy();
+            }
+            upgradeButtons.Clear();
+            nodes.Clear();
+            launch = null;
+            returnButton = null;
+            root = null;
         }
     }
 }

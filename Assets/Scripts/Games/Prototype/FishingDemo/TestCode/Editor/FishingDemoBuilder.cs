@@ -57,6 +57,9 @@ namespace Peter28.Games.Prototype.FishingDemo
             game.Hud = hud;
             game.Sound = game.GetComponent<FishingSound>();
             FishingUpgradeDemoBuilder.Install(game);
+            FishingCartoonArt.Apply(game);
+            FishingVfxBuilder.Install(game);
+            FishingTownBuilder.Install(game);
             EditorSceneManager.SaveScene(scene, ScenePath);
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = game.gameObject;

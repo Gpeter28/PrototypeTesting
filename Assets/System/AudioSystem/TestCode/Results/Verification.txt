@@ -1,0 +1,19 @@
+PASS: 17 lifecycle scenarios
+PASS: same-event instances, shared load, independent callbacks and reentrant Play
+PASS: preload lease pins resources; release is idempotent
+PASS: cancel during shared async load does not cancel another request
+PASS: all waiters cancelled: late resource is released without playback
+PASS: expired one-shot never starts
+PASS: pending Seek/Pause and independent channel pause
+PASS: stop acknowledgement holds resource; finalize exactly once
+PASS: destroyed owner with asynchronous Stop still finishes
+PASS: master/channel/instance volume composition and options copied
+PASS: failed load completes explicitly and can be retried
+PASS: voice creation failure rolls back the resource lease
+PASS: request budget reports failure without evicting existing voice
+PASS: latest music request wins even if old load completes later
+PASS: failed music replacement preserves current music
+PASS: speech priority, non-interruptible slot and speaker cooldown
+PASS: shutdown handles completed-but-unpolled loads and pending requests
+PASS: a completion callback can dispose the manager safely
+PASS: native PlayMode — completion, pause/resume, stop, spatial position, pooling, Resources async cancellation, music switching

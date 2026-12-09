@@ -13,6 +13,11 @@ namespace Peter28.Games.Prototype.SwarmDemo
             value = amount;
         }
 
+        public void Attract()
+        {
+            attracted = true;
+        }
+
         void Update()
         {
             if (!game.Running)

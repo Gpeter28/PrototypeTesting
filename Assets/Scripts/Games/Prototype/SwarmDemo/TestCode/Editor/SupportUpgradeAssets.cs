@@ -30,8 +30,8 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
             bool camp = kind == UpgradeKind.InfantryCamp || kind == UpgradeKind.ArcherCamp || kind == UpgradeKind.GeneralCamp;
             var definition = ScriptableObject.CreateInstance<UpgradeDefinition>();
             definition.kind = kind;
-            definition.displayName = "增建 · " + name;
-            definition.maxRank = kind == UpgradeKind.GeneralCamp ? 1 : 2;
+            definition.displayName = (camp ? "启用 · " : "增建 · ") + name;
+            definition.maxRank = camp ? SupportSceneBuilder.CampCapacityFor(kind) : 2;
             definition.attackMode = mode;
             definition.accent = accent;
             definition.supportDamage = damage;
@@ -54,8 +54,8 @@ namespace Peter28.Games.Prototype.SwarmDemo.Editor
                 definition.unitHealth = general ? 220 : archer ? 28 : 45;
                 definition.unitSpeed = general ? 2.7f : archer ? 2.8f : 3.2f;
                 definition.areaRadius = general ? 1.6f : 0;
-                definition.description = general ? "增建将军营地，派出 1 名重甲将军，近战范围伤害 {damage}。在场上限 {cap}，阵亡后按 {spawn} 秒间隔补充。"
-                    : "增建" + name + "，每 {spawn} 秒派出 {wave} 名友军，每营在场上限 {cap}。单次伤害 {damage}，阵亡后补充。";
+                definition.description = general ? "启用将军营地，派出 1 名重甲将军，近战范围伤害 {damage}。在场上限 {cap}，阵亡后按 {spawn} 秒间隔补充。"
+                    : "启用" + name + "，每 {spawn} 秒派出 {wave} 名友军，每营在场上限 {cap}。单次伤害 {damage}，阵亡后补充。";
             }
             else
             {

@@ -1,4 +1,5 @@
 using global::System;
+using Peter28.System.SkillSystem;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -10,6 +11,8 @@ namespace Peter28.System.CinematicSystem
     {
         public const string StylePath = "Assets/Scripts/System/CinematicSystem/Runtime/UI/CinematicEditor.uss";
         [SerializeField] private CinematicDirector director;
+        [SerializeField] private SkillDefinition alignmentSkill;
+        [SerializeField] private float skillStartSeconds;
         private CinematicEditorPanel editor;
         private double lastTime;
         private bool oldToolsHidden;
@@ -98,8 +101,98 @@ namespace Peter28.System.CinematicSystem
             };
             editor.SaveRequested = Save;
             editor.LoadRequested = Load;
+            rootVisualElement.Add(CreateSkillAlignment());
             rootVisualElement.Add(editor);
             editor.ShowMessage("Scene 使用 W/E 手柄调整位置/旋转；点击记录写入当前秒。保存只写入演出资源，预览姿态会还原。");
+        }
+
+        private Foldout CreateSkillAlignment()
+        {
+            var foldout = new Foldout
+            {
+                text = "技能命中帧对齐",
+                value = false,
+                viewDataKey = "cinematic-skill-alignment"
+            };
+            var skill = new ObjectField("技能资源")
+            {
+                objectType = typeof(SkillDefinition),
+                allowSceneObjects = false,
+                value = alignmentSkill
+            };
+            var start = new FloatField("起招时间（秒）")
+            {
+                value = skillStartSeconds
+            };
+            var choose = new Button(ChooseHitFrame)
+            {
+                text = "选择命中帧并定位…"
+            };
+            choose.SetEnabled(alignmentSkill != null);
+            skill.RegisterValueChangedCallback(evt =>
+            {
+                alignmentSkill = evt.newValue as SkillDefinition;
+                choose.SetEnabled(alignmentSkill != null);
+            });
+            start.RegisterValueChangedCallback(evt =>
+            {
+                skillStartSeconds = float.IsFinite(evt.newValue) ? Mathf.Max(0f, evt.newValue) : 0f;
+                start.SetValueWithoutNotify(skillStartSeconds);
+            });
+            foldout.Add(skill);
+            foldout.Add(start);
+            foldout.Add(choose);
+            return foldout;
+        }
+
+        private void ChooseHitFrame()
+        {
+            if (alignmentSkill == null || editor == null)
+            {
+                return;
+            }
+            var menu = new GenericMenu();
+            var hits = alignmentSkill.Hits;
+            if (hits == null || hits.Count == 0)
+            {
+                menu.AddDisabledItem(new GUIContent("这个技能还没有命中帧"));
+            }
+            else
+            {
+                for (int i = 0; i < hits.Count; i++)
+                {
+                    SkillHitFrame hit = hits[i];
+                    if (hit == null)
+                    {
+                        menu.AddDisabledItem(new GUIContent($"标记 {i + 1}（空）"));
+                        continue;
+                    }
+                    string label = $"标记 {i + 1} · 第 {hit.Frame} 帧";
+                    if (!TryGetHitTime(alignmentSkill, hit, skillStartSeconds, director.EditableSequence.Duration, out float seconds))
+                    {
+                        menu.AddDisabledItem(new GUIContent(label + "（超出范围）"));
+                        continue;
+                    }
+                    menu.AddItem(new GUIContent($"{label} → {seconds:0.###} 秒"), false, () =>
+                    {
+                        editor.Seek(seconds);
+                        SceneView.RepaintAll();
+                    });
+                }
+            }
+            menu.ShowAsContext();
+        }
+
+        internal static bool TryGetHitTime(SkillDefinition skill, SkillHitFrame hit, float start, float duration, out float seconds)
+        {
+            seconds = 0f;
+            if (skill == null || hit == null || skill.FramesPerSecond < 1 || hit.Frame < 0 || hit.Frame >= skill.TotalFrames ||
+                !float.IsFinite(start) || !float.IsFinite(duration) || start < 0f)
+            {
+                return false;
+            }
+            seconds = start + hit.Frame / (float)skill.FramesPerSecond;
+            return seconds <= duration;
         }
 
         public void Bind(CinematicDirector value)

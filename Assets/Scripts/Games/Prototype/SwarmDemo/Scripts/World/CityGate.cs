@@ -22,7 +22,8 @@ namespace Peter28.Games.Prototype.SwarmDemo
             bool hovered = false;
             var mouse = Mouse.current;
             if (game && game.Running && mouse != null
-                && (!EventSystem.current || !EventSystem.current.IsPointerOverGameObject()))
+                && (!game.hud.Guide || game.hud.Guide.AllowsPointer(CitadelTutorial.FreeBattle, mouse.position.ReadValue()))
+                && (!EventSystem.current || !EventSystem.current.IsPointerOverGameObject(mouse.deviceId)))
             {
                 var point = game.arenaCamera.ScreenToWorldPoint(mouse.position.ReadValue());
                 hovered = clickArea.OverlapPoint(point);

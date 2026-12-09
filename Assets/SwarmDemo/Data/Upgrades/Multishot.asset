@@ -15,7 +15,7 @@ MonoBehaviour:
   kind: 0
   displayName: "\u6247\u5F62\u5F39\u5E55"
   description: "\u6BCF\u6B21\u5C04\u51FB\u589E\u52A0 {value} \u53D1\u5F29\u77E2\uFF0C\u6247\u5F62\u89D2\u5EA6\u589E\u52A0 {angle} \u5EA6\u3002"
-  icon: {fileID: 4004708080983207187, guid: b018d3828e0f31f4499dbaba8a9226fb, type: 3}
+  icon: {fileID: 21300000, guid: bfe272925488f614883455a3f5fdad00, type: 3}
   accent: {r: 0.84, g: 0.68, b: 0.35, a: 1}
   maxRank: 3
   repeatable: 0

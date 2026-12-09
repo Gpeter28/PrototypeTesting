@@ -4,27 +4,37 @@ namespace Peter28.Games.Prototype.SwarmDemo
 {
     public static class SupportAttack
     {
-        public static void Fire(DemoGame game, UpgradeDefinition definition, Transform owner, Vector2 origin, EnemyAgent target)
+        public static bool Fire(DemoGame game, UpgradeDefinition definition, Transform owner, Vector2 origin, EnemyAgent target)
         {
             if (!game.Running || !target || !target.Alive)
             {
-                return;
+                return false;
             }
             if (definition.attackMode == SupportAttackMode.Lightning)
             {
-                ChainLightningAttack.Fire(game, definition, origin, target);
-                return;
+                return ChainLightningAttack.Fire(game, definition, origin, target) > 0;
             }
             if (definition.attackMode == SupportAttackMode.Melee)
             {
                 Vector2 center = target.Position;
-                target.Hit(definition.supportDamage, (center - origin).normalized);
+                Vector2 direction = (center - origin).normalized;
+                var damage = target.Hit(definition.supportDamage, direction);
                 if (definition.areaRadius > 0)
                 {
                     AreaDamage.Apply(game, center, definition.areaRadius, definition.supportDamage, target);
                 }
-                game.Pulse(center, definition.accent, definition.areaRadius > 0 ? definition.areaRadius * 2 : .65f);
-                return;
+                if (game.Feedback)
+                {
+                    if (damage.AppliedDamage > 0f)
+                    {
+                        game.Feedback.Slash(center, direction, definition.areaRadius > 0f);
+                    }
+                }
+                else
+                {
+                    game.Pulse(center, definition.accent, definition.areaRadius > 0 ? definition.areaRadius * 2 : .65f);
+                }
+                return damage.AppliedDamage > 0f;
             }
             float distance = definition.supportRange + 3;
             var context = new ProjectileContext(owner, CombatTeam.Player, definition.supportDamage,
@@ -32,7 +42,13 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 0, 0, 1, new StraightTrajectory(), definition.supportProjectileSprite, definition.accent,
                 blastRadius: definition.attackMode == SupportAttackMode.Explosion ? definition.areaRadius : 0,
                 size: definition.projectileSize);
-            game.ProjectileSpawner.Spawn(new SpawnRequest(origin, target.Position - origin, context));
+            Vector2 aim = target.Position - origin;
+            var projectile = game.ProjectileSpawner.Spawn(new SpawnRequest(origin, aim, context));
+            if (projectile && game.Feedback && definition.attackMode != SupportAttackMode.Explosion)
+            {
+                game.Feedback.Loose(origin, aim);
+            }
+            return projectile != null;
         }
     }
 }

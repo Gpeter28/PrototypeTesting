@@ -30,7 +30,7 @@ namespace Peter28.Games.Prototype.SwarmDemo
                 : definition.repeatable ? "立即生效" : $"强化等级  {game.Rank(definition.kind)} → {game.Rank(definition.kind) + 1}";
             icon.sprite = definition.icon;
             icon.enabled = definition.icon;
-            icon.color = definition.accent;
+            icon.color = Color.white;
             accent.color = definition.accent;
         }
 

@@ -21,5 +21,5 @@ MonoBehaviour:
   MaximumDepth: 9.6
   Size: 0.865
   Tint: {r: 0.94509804, g: 0.8156863, b: 0.46666667, a: 1}
-  Sprite: {fileID: 21300000, guid: 3a4655f7b60710d42aaf0b1c4e4fcb57, type: 3}
-  Material: {fileID: 2100000, guid: 233f7283d24b4b748a97e5eb64078e98, type: 2}
+  Sprite: {fileID: 583184000, guid: 8a2f4222df1eb5942ab38f10522ab430, type: 3}
+  Material: {fileID: 2100000, guid: 3fafb11a7abe9d34296755afadf980c3, type: 2}

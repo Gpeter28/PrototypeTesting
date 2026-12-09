@@ -21566,6 +21566,7 @@ MonoBehaviour:
   Game: {fileID: 831968377}
   MoveSpeed: 6
   Damage: 25
+  MeleeSkill: {fileID: 11400000, guid: 61078f6aa9b712e41a9f35d67d82c015, type: 2}
 --- !u!114 &1798891950
 MonoBehaviour:
   m_ObjectHideFlags: 0

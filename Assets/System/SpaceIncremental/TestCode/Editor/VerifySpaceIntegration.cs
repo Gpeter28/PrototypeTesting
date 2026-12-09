@@ -8,6 +8,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.UIElements;
 
 namespace Peter28.System.SpaceIncremental
 {
@@ -60,6 +61,7 @@ namespace Peter28.System.SpaceIncremental
                 VerifyFrameBudget(game);
                 VerifyEntityScale(game);
                 VerifyKeyboardInput(game, savePath);
+                VerifyHudLifecycle(game);
                 Check(template.SpawnPerSecond == sourceSpawnRate && template.FuelSeconds == sourceFuelSeconds
                     && template.EnemyCap == sourceEnemyCap, "The source balance remains unchanged after clone overrides.");
                 return "SPACE_INTEGRATION_VERIFICATION_OK: " + checks
@@ -75,6 +77,52 @@ namespace Peter28.System.SpaceIncremental
                 Application.runInBackground = previousBackground;
                 DeleteTemporarySave(savePath);
                 DeleteTemporarySave(savePath + ".bak");
+            }
+        }
+
+        private static void VerifyHudLifecycle(SpaceGame game)
+        {
+            const string folder = "Assets/System/SpaceIncremental/TestCode/";
+            GameObject view = new GameObject("Temporary Shipyard HUD");
+            try
+            {
+                view.SetActive(false);
+                UIDocument document = view.AddComponent<UIDocument>();
+                document.panelSettings = AssetDatabase.LoadAssetAtPath<PanelSettings>(folder + "SpacePanel.asset");
+                document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(folder + "SpaceHud.uxml");
+                SpaceHud hud = view.AddComponent<SpaceHud>();
+                hud.Game = game;
+                view.SetActive(true);
+                hud.SendMessage("Update");
+                Button original = document.rootVisualElement.Q<Button>("launch");
+                int count = document.rootVisualElement.Q("upgrades").childCount;
+                Check(count > 0, "HUD has upgrade controls.");
+                hud.enabled = false;
+                Submit(original);
+                Check(game.Session.Phase == SpacePhase.Hangar, "Disabled HUD no longer receives button events.");
+                hud.enabled = true;
+                hud.SendMessage("Update");
+                Check(document.rootVisualElement.Q("upgrades").childCount == count, "Re-enabling HUD creates no duplicate upgrades.");
+                view.SetActive(false);
+                view.SetActive(true);
+                hud.SendMessage("Update");
+                Check(document.rootVisualElement.Q("upgrades").childCount == count, "Reactivated document binds its upgrade controls.");
+                Submit(document.rootVisualElement.Q<Button>("launch"));
+                Check(game.Session.Phase == SpacePhase.Flying, "Launch on the reactivated visual tree reaches the game.");
+                Check(game.Return(), "HUD verification returns to hangar.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(view);
+            }
+        }
+
+        private static void Submit(Button button)
+        {
+            using (NavigationSubmitEvent submit = NavigationSubmitEvent.GetPooled())
+            {
+                submit.target = button;
+                button.SendEvent(submit);
             }
         }
 
